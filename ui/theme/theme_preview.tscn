@@ -210,10 +210,11 @@ func _build_item(item_data: Dictionary, parent: TreeItem) -> void:
 "
 
 [node name="PanelContainer" type="PanelContainer" unique_id=1642237110]
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 381.0
-offset_bottom = 395.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="DefaultThemePreview" type="MarginContainer" parent="." unique_id=2126345621]
 layout_mode = 2
@@ -238,6 +239,11 @@ text = "Label"
 [node name="Button" type="Button" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=2021850266]
 layout_mode = 2
 text = "Button"
+
+[node name="MainMenuButton" type="Button" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=928483869]
+layout_mode = 2
+theme_type_variation = &"MainMenuButton"
+text = "Main Menu Button"
 
 [node name="Button2" type="Button" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=185184330]
 layout_mode = 2

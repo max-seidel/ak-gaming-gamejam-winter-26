@@ -27,16 +27,21 @@ layout_mode = 2
 
 [node name="PlayButton" type="Button" parent="ButtonsMarginContainer/ButtonsHBoxContainer" unique_id=1319819699]
 layout_mode = 2
+theme = ExtResource("1_uhj5c")
+theme_type_variation = &"MainMenuButton"
 text = "Play"
 
 [node name="OptionsButton" type="Button" parent="ButtonsMarginContainer/ButtonsHBoxContainer" unique_id=1150651218]
 layout_mode = 2
+theme_type_variation = &"MainMenuButton"
 text = "Options"
 
 [node name="CreditsButton" type="Button" parent="ButtonsMarginContainer/ButtonsHBoxContainer" unique_id=1331449768]
 layout_mode = 2
+theme_type_variation = &"MainMenuButton"
 text = "Credits"
 
 [node name="QuitButton" type="Button" parent="ButtonsMarginContainer/ButtonsHBoxContainer" unique_id=489860921]
 layout_mode = 2
+theme_type_variation = &"MainMenuButton"
 text = "Quit"
