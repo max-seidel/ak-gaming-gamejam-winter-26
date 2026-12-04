@@ -1,0 +1,405 @@
+[gd_scene format=3 uid="uid://dq4kgbau0gljv"]
+
+[sub_resource type="GDScript" id="GDScript_x8a04"]
+script/source = "@tool
+extends Tree
+
+func _ready() -> void:
+	clear()
+	var data: Dictionary = {
+\"column_titles\": [\"\"],
+\"columns\": 1,
+\"hide_root\": false,
+\"root\": {
+\"cells\": [{
+\"checked\": false,
+\"editable\": false,
+\"has_icon\": false,
+\"indeterminate\": false,
+\"mode\": 0,
+\"range\": 0.0,
+\"range_config\": {
+\"expr\": false,
+\"max\": 100.0,
+\"min\": 0.0,
+\"step\": 1.0
+},
+\"selectable\": true,
+\"text\": \"Tree\"
+}],
+\"children\": [{
+\"cells\": [{
+\"checked\": false,
+\"editable\": false,
+\"has_icon\": false,
+\"indeterminate\": false,
+\"mode\": 0,
+\"range\": 0.0,
+\"range_config\": {
+\"expr\": false,
+\"max\": 100.0,
+\"min\": 0.0,
+\"step\": 1.0
+},
+\"selectable\": true,
+\"text\": \"Item\"
+}],
+\"children\": [],
+\"collapsed\": false,
+\"custom_minimum_height\": 0,
+\"disable_folding\": false,
+\"visible\": true
+}, {
+\"cells\": [{
+\"checked\": false,
+\"editable\": true,
+\"has_icon\": false,
+\"indeterminate\": false,
+\"mode\": 0,
+\"range\": 0.0,
+\"range_config\": {
+\"expr\": false,
+\"max\": 100.0,
+\"min\": 0.0,
+\"step\": 1.0
+},
+\"selectable\": true,
+\"text\": \"Editable Item\"
+}],
+\"children\": [],
+\"collapsed\": false,
+\"custom_minimum_height\": 0,
+\"disable_folding\": false,
+\"visible\": true
+}, {
+\"cells\": [{
+\"checked\": false,
+\"editable\": false,
+\"has_icon\": false,
+\"indeterminate\": false,
+\"mode\": 0,
+\"range\": 0.0,
+\"range_config\": {
+\"expr\": false,
+\"max\": 100.0,
+\"min\": 0.0,
+\"step\": 1.0
+},
+\"selectable\": true,
+\"text\": \"Subtree\"
+}],
+\"children\": [{
+\"cells\": [{
+\"checked\": true,
+\"editable\": true,
+\"has_icon\": false,
+\"indeterminate\": false,
+\"mode\": 1,
+\"range\": 0.0,
+\"range_config\": {
+\"expr\": false,
+\"max\": 100.0,
+\"min\": 0.0,
+\"step\": 1.0
+},
+\"selectable\": true,
+\"text\": \"Check Item\"
+}],
+\"children\": [],
+\"collapsed\": false,
+\"custom_minimum_height\": 0,
+\"disable_folding\": false,
+\"visible\": true
+}, {
+\"cells\": [{
+\"checked\": false,
+\"editable\": true,
+\"has_icon\": false,
+\"indeterminate\": false,
+\"mode\": 2,
+\"range\": 6.5,
+\"range_config\": {
+\"expr\": false,
+\"max\": 20.0,
+\"min\": 0.0,
+\"step\": 0.1
+},
+\"selectable\": true,
+\"text\": \"\"
+}],
+\"children\": [],
+\"collapsed\": false,
+\"custom_minimum_height\": 0,
+\"disable_folding\": false,
+\"visible\": true
+}, {
+\"cells\": [{
+\"checked\": false,
+\"editable\": true,
+\"has_icon\": false,
+\"indeterminate\": false,
+\"mode\": 2,
+\"range\": 1.0,
+\"range_config\": {
+\"expr\": false,
+\"max\": 2.0,
+\"min\": 0.0,
+\"step\": 0.0
+},
+\"selectable\": true,
+\"text\": \"Has,Many,Options\"
+}],
+\"children\": [],
+\"collapsed\": false,
+\"custom_minimum_height\": 0,
+\"disable_folding\": false,
+\"visible\": true
+}],
+\"collapsed\": false,
+\"custom_minimum_height\": 0,
+\"disable_folding\": false,
+\"visible\": true
+}],
+\"collapsed\": false,
+\"custom_minimum_height\": 0,
+\"disable_folding\": false,
+\"visible\": true
+}
+}
+	columns = data.get(\"columns\", 1)
+	hide_root = data.get(\"hide_root\", false)
+	var col_titles: Array = data.get(\"column_titles\", [])
+	for c in mini(columns, col_titles.size()):
+		set_column_title(c, col_titles[c])
+	var root_data: Dictionary = data.get(\"root\", {})
+	if not root_data.is_empty():
+		_build_item(root_data, null)
+
+
+func _build_item(item_data: Dictionary, parent: TreeItem) -> void:
+	var item := create_item(parent)
+	item.collapsed = item_data.get(\"collapsed\", false)
+	item.disable_folding = item_data.get(\"disable_folding\", false)
+	item.visible = item_data.get(\"visible\", true)
+	var min_h: int = item_data.get(\"custom_minimum_height\", 0)
+	if min_h > 0:
+		item.custom_minimum_height = min_h
+
+	var cells: Array = item_data.get(\"cells\", [])
+	for c in mini(columns, cells.size()):
+		var cell: Dictionary = cells[c]
+		var mode: int = cell.get(\"mode\", TreeItem.CELL_MODE_STRING)
+		item.set_cell_mode(c, mode)
+		item.set_text(c, cell.get(\"text\", \"\"))
+		if mode == TreeItem.CELL_MODE_CHECK:
+			item.set_checked(c, cell.get(\"checked\", false))
+			item.set_indeterminate(c, cell.get(\"indeterminate\", false))
+		elif mode == TreeItem.CELL_MODE_RANGE:
+			var cfg: Dictionary = cell.get(\"range_config\", {})
+			if not cfg.is_empty():
+				item.set_range_config(c, cfg.get(\"min\", 0.0), cfg.get(\"max\", 100.0), cfg.get(\"step\", 1.0), cfg.get(\"expr\", false))
+			item.set_range(c, cell.get(\"range\", 0.0))
+		item.set_editable(c, cell.get(\"editable\", false))
+		item.set_selectable(c, cell.get(\"selectable\", true))
+		if cell.get(\"has_icon\", false) and Engine.is_editor_hint() and Engine.has_singleton(&\"EditorInterface\"):
+			var editor_ui: Control = Engine.get_singleton(&\"EditorInterface\").get_base_control()
+			item.set_icon(c, editor_ui.get_theme_icon(&\"File\", &\"EditorIcons\"))
+
+	for child_data in item_data.get(\"children\", []):
+		_build_item(child_data, item)
+"
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1642237110]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 381.0
+offset_bottom = 395.0
+
+[node name="DefaultThemePreview" type="MarginContainer" parent="." unique_id=2126345621]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DefaultThemePreview" unique_id=1413751764]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DefaultThemePreview/HBoxContainer" unique_id=467145440]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=593728421]
+layout_mode = 2
+text = "Label"
+
+[node name="Button" type="Button" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=2021850266]
+layout_mode = 2
+text = "Button"
+
+[node name="Button2" type="Button" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=185184330]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "Toggle Button"
+
+[node name="Button3" type="Button" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=169947252]
+layout_mode = 2
+disabled = true
+text = "Disabled Button"
+
+[node name="Button4" type="Button" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=1115170278]
+layout_mode = 2
+text = "Flat Button"
+flat = true
+
+[node name="CheckButton" type="CheckButton" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=1332134522]
+layout_mode = 2
+text = "CheckButton"
+
+[node name="CheckBox" type="CheckBox" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=1024166513]
+layout_mode = 2
+text = "CheckBox"
+
+[node name="MenuButton" type="MenuButton" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=1407024871]
+layout_mode = 2
+text = "MenuButton"
+item_count = 10
+popup/item_0/text = "Item"
+popup/item_0/id = 0
+popup/item_1/text = "Disabled Item"
+popup/item_1/id = 1
+popup/item_2/id = 2
+popup/item_3/text = "Check Item"
+popup/item_3/id = 3
+popup/item_4/text = "Checked Item"
+popup/item_4/id = 4
+popup/item_5/id = 5
+popup/item_6/text = "Radio Item"
+popup/item_6/id = 6
+popup/item_7/text = "Checked Radio Item"
+popup/item_7/id = 7
+popup/item_8/text = "Named Separator"
+popup/item_8/id = 8
+popup/item_9/text = "Submenu"
+popup/item_9/id = 9
+
+[node name="OptionButton" type="OptionButton" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=294316456]
+layout_mode = 2
+selected = 0
+item_count = 5
+popup/item_0/text = "OptionButton"
+popup/item_0/id = 0
+popup/item_1/id = 1
+popup/item_2/text = "Has"
+popup/item_2/id = 2
+popup/item_3/text = "Many"
+popup/item_3/id = 3
+popup/item_4/text = "Options"
+popup/item_4/id = 4
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=1890200997]
+custom_minimum_size = Vector2(0, 29.333334)
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="DefaultThemePreview/HBoxContainer" unique_id=1940876720]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="LineEdit" type="LineEdit" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2" unique_id=666620885]
+layout_mode = 2
+text = "LineEdit"
+caret_blink = true
+caret_blink_interval = 0.5
+
+[node name="LineEdit2" type="LineEdit" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2" unique_id=923605476]
+layout_mode = 2
+text = "Disabled LineEdit"
+editable = false
+caret_blink = true
+caret_blink_interval = 0.5
+
+[node name="TextEdit" type="TextEdit" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2" unique_id=243800030]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "TextEdit"
+
+[node name="SpinBox" type="SpinBox" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2" unique_id=467969540]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2" unique_id=1401206324]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="VSlider" type="VSlider" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1825000198]
+layout_mode = 2
+
+[node name="VScrollBar" type="VScrollBar" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1924175452]
+layout_mode = 2
+page = 25.0
+
+[node name="VSeparator" type="VSeparator" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1880948438]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=827276840]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HSlider" type="HSlider" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1455425315]
+layout_mode = 2
+value = 10.0
+
+[node name="HScrollBar" type="HScrollBar" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1867937467]
+layout_mode = 2
+page = 25.0
+
+[node name="HSlider2" type="HSlider" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1669617941]
+layout_mode = 2
+editable = false
+
+[node name="HSeparator" type="HSeparator" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1679204811]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1222264259]
+layout_mode = 2
+value = 50.0
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="DefaultThemePreview/HBoxContainer" unique_id=1950828703]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="TabContainer" type="TabContainer" parent="DefaultThemePreview/HBoxContainer/VBoxContainer3" unique_id=621138338]
+custom_minimum_size = Vector2(0, 135)
+layout_mode = 2
+current_tab = 0
+tab_2/disabled = true
+
+[node name="Tab 1" type="Control" parent="DefaultThemePreview/HBoxContainer/VBoxContainer3/TabContainer" unique_id=346453411]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Tab 2" type="Control" parent="DefaultThemePreview/HBoxContainer/VBoxContainer3/TabContainer" unique_id=1448161729]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Tab 3" type="Control" parent="DefaultThemePreview/HBoxContainer/VBoxContainer3/TabContainer" unique_id=1955076837]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Tree" type="Tree" parent="DefaultThemePreview/HBoxContainer/VBoxContainer3" unique_id=437249569]
+custom_minimum_size = Vector2(0, 175)
+layout_mode = 2
+script = SubResource("GDScript_x8a04")
+
+[node name="@Timer@164226" type="Timer" parent="DefaultThemePreview/HBoxContainer/VBoxContainer3/Tree" unique_id=1458215127]
+one_shot = true
+
+[node name="Timer" type="Timer" parent="DefaultThemePreview/HBoxContainer/VBoxContainer3/Tree" unique_id=1649503670]
+one_shot = true
