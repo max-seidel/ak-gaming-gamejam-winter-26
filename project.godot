@@ -27,6 +27,7 @@ window/stretch/mode="canvas_items"
 
 [editor]
 
+script/templates_search_path="res://.godot/script_templates"
 naming/script_name_casing=2
 
 [physics]
