@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://y1ffqn7882x"]
+
+[node name="ArcadeScene" type="Node3D" unique_id=707654231]
+
+[node name="Machine" type="CSGBox3D" parent="." unique_id=266657200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47278005, 0)
+
+[node name="Machine2" type="CSGBox3D" parent="Machine" unique_id=2090863233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8759765, -0.107421875)
+size = Vector3(1, 0.8930664, 0.78515625)
+
+[node name="Machine3" type="CSGBox3D" parent="Machine" unique_id=774637070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017700195, 0.005493164, 0.30151367)
+operation = 2
+size = Vector3(0.7331543, 0.720459, 0.39697266)
+
+[node name="Desk" type="CSGBox3D" parent="." unique_id=1976215426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0244968, 0.41357422, 0)
+size = Vector3(1.6442261, 0.82714844, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Desk" unique_id=1446709379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.091552734, 0)
+operation = 2
+size = Vector3(1.3388672, 0.64404297, 1)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=972767406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.036153, 0.8808379, -0.15136188)
+size = Vector3(0.7357178, 0.13232422, 0.5291748)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=1736074789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27472043, -0.05606079)
+size = Vector3(0.5703125, 0.46081543, 0.41705322)
