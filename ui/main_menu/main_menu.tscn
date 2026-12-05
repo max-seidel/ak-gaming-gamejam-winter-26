@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dbi8wc6mbbt8b" path="res://util/component/on_pressed_load_scene_component.gd" id="2_omy8q"]
 [ext_resource type="Script" uid="uid://m3sqp5kjlmy2" path="res://util/component/on_pressed_set_visible_component.gd" id="3_omy8q"]
 [ext_resource type="Script" uid="uid://c4nnlnp8wlwlh" path="res://util/component/on_pressed_quit_game_component.gd" id="4_i5wg5"]
+[ext_resource type="PackedScene" uid="uid://brpbu1628emdc" path="res://ui/credits_screen/credits_screen.tscn" id="5_3c04x"]
 
 [node name="MainMenu" type="Control" unique_id=2058152784]
 layout_mode = 3
@@ -55,8 +56,9 @@ layout_mode = 2
 theme_type_variation = &"MainMenuButton"
 text = "Credits"
 
-[node name="OnPressedSetVisibleComponent" type="Node" parent="ButtonsMarginContainer/ButtonsHBoxContainer/CreditsButton" unique_id=1398872373]
+[node name="OnPressedSetVisibleComponent" type="Node" parent="ButtonsMarginContainer/ButtonsHBoxContainer/CreditsButton" unique_id=1398872373 node_paths=PackedStringArray("nodes_to_set_visibility")]
 script = ExtResource("3_omy8q")
+nodes_to_set_visibility = [NodePath("../../../../CreditsScreen")]
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://m3sqp5kjlmy2"
 
@@ -69,3 +71,6 @@ text = "Quit"
 script = ExtResource("4_i5wg5")
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://c4nnlnp8wlwlh"
+
+[node name="CreditsScreen" parent="." unique_id=1992693790 instance=ExtResource("5_3c04x")]
+layout_mode = 1
