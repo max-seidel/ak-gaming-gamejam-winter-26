@@ -27,11 +27,8 @@ func jump() -> void:
 
 ## Called every physics frame, moving the character sideways depending on the inputs
 func move_sideways() -> void:
-	print(velocity.x)
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if is_zero_approx(direction):
-		print("new vel %s" % [move_toward(velocity.x, 0.0, sideways_acceleration)])
 		velocity.x = move_toward(velocity.x, 0.0, sideways_acceleration)
 	else:
-		print("new vel %s" % [clampf(velocity.x + direction * sideways_acceleration, -sideways_max_velocity, sideways_max_velocity)])
 		velocity.x = clampf(velocity.x + direction * sideways_acceleration, -sideways_max_velocity, sideways_max_velocity)
