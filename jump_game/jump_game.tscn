@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://ylgugm5a2tac"]
+
+[ext_resource type="Script" uid="uid://cnestcamt3xkc" path="res://jump_game/character/character.gd" id="1_jxa76"]
+[ext_resource type="Texture2D" uid="uid://bex37kohqgfsq" path="res://icon.svg" id="1_rxwxx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v2ds7"]
+size = Vector2(124, 126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uegmi"]
+size = Vector2(238, 20)
+
+[node name="JumpGame" type="Node2D" unique_id=148837836]
+
+[node name="Character" type="CharacterBody2D" parent="." unique_id=1280662263]
+script = ExtResource("1_jxa76")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Character" unique_id=48670502]
+shape = SubResource("RectangleShape2D_v2ds7")
+
+[node name="Sprite2D" type="Sprite2D" parent="Character" unique_id=29306193]
+texture = ExtResource("1_rxwxx")
+region_rect = Rect2(0, 0, 100, 100)
+
+[node name="Platform" type="StaticBody2D" parent="." unique_id=1768328455]
+position = Vector2(0, 202)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=998555302]
+shape = SubResource("RectangleShape2D_uegmi")
+
+[node name="Sprite2D" type="Sprite2D" parent="Platform" unique_id=734275328]
+scale = Vector2(1.84375, 0.140625)
+texture = ExtResource("1_rxwxx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1207027920]

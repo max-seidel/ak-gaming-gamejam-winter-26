@@ -10,9 +10,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8759765, -0.107421875)
 size = Vector3(1, 0.8930664, 0.78515625)
 
 [node name="Machine3" type="CSGBox3D" parent="Machine" unique_id=774637070]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017700195, 0.005493164, 0.30151367)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017700195, 0.005493164, 0.4368286)
 operation = 2
-size = Vector3(0.7331543, 0.720459, 0.39697266)
+size = Vector3(0.7331543, 0.720459, 0.12634277)
 
 [node name="Desk" type="CSGBox3D" parent="." unique_id=1976215426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0244968, 0.41357422, 0)
