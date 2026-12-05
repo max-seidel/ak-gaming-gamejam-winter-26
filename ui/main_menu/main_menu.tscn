@@ -73,4 +73,5 @@ parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://c4nnlnp8wlwlh"
 
 [node name="CreditsScreen" parent="." unique_id=1992693790 instance=ExtResource("5_3c04x")]
+visible = false
 layout_mode = 1
