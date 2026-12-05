@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 Game="*uid://d1qcuymk8ib68"
 
+[autoload]
+
+Game="*uid://d1qcuymk8ib68"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=1
