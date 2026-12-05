@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cnestcamt3xkc" path="res://jump_game/character/character.gd" id="1_jxa76"]
 [ext_resource type="Texture2D" uid="uid://bex37kohqgfsq" path="res://icon.svg" id="1_rxwxx"]
+[ext_resource type="Script" uid="uid://cyedfmymmgkdq" path="res://platform_spawner/platform_spawner.gd" id="3_vcdog"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v2ds7"]
 size = Vector2(58, 62)
@@ -72,3 +73,14 @@ scale = Vector2(0.564, 0.041)
 texture = ExtResource("1_rxwxx")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1207027920]
+
+[node name="PlatformSpawner" type="Node2D" parent="." unique_id=468914142 node_paths=PackedStringArray("from", "to")]
+script = ExtResource("3_vcdog")
+from = NodePath("From")
+to = NodePath("To")
+
+[node name="From" type="Marker2D" parent="PlatformSpawner" unique_id=1941787874]
+position = Vector2(-1072, -29)
+
+[node name="To" type="Marker2D" parent="PlatformSpawner" unique_id=1418433283]
+position = Vector2(-1072, -29)

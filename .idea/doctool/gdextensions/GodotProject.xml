@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="GodotProject" inherits="Node" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+	</brief_description>
+	<description>
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="add_server" qualifiers="const">
+			<return type="void" />
+			<param index="0" name="server" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="authenticate_server" qualifiers="const">
+			<return type="void" />
+			<param index="0" name="server" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="can_create_merge_preview_branch" qualifiers="const">
+			<return type="bool" />
+			<description>
+			</description>
+		</method>
+		<method name="can_create_revert_preview_branch" qualifiers="const">
+			<return type="bool" />
+			<param index="0" name="head" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="cancel_authenticate" qualifiers="const">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="change_server" qualifiers="const">
+			<return type="void" />
+			<param index="0" name="server" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="check_in_local_changes" qualifiers="const">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="checkout_branch" qualifiers="const">
+			<return type="void" />
+			<param index="0" name="id" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="clear_fs_cache" qualifiers="const">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="clear_project">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="confirm_preview_branch" qualifiers="const">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="create_branch" qualifiers="const">
+			<return type="void" />
+			<param index="0" name="name" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="create_merge_preview_branch" qualifiers="const">
+			<return type="int" enum="Error" />
+			<description>
+			</description>
+		</method>
+		<method name="create_revert_preview_branch" qualifiers="const">
+			<return type="int" enum="Error" />
+			<param index="0" name="head" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="deauthenticate_server" qualifiers="const">
+			<return type="void" />
+			<param index="0" name="server" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="discard_local_changes" qualifiers="const">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="discard_preview_branch" qualifiers="const">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="dump_current_branch" qualifiers="const">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="get_available_servers" qualifiers="const">
+			<return type="PackedStringArray" />
+			<description>
+			</description>
+		</method>
+		<method name="get_branch" qualifiers="const">
+			<return type="Variant" />
+			<param index="0" name="id" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="get_branch_history" qualifiers="const">
+			<return type="PackedStringArray" />
+			<description>
+			</description>
+		</method>
+		<method name="get_change" qualifiers="const">
+			<return type="Variant" />
+			<param index="0" name="hash" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="get_checked_out_branch" qualifiers="const">
+			<return type="Variant" />
+			<description>
+			</description>
+		</method>
+		<method name="get_current_ref_string" qualifiers="const">
+			<return type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="get_main_branch" qualifiers="const">
+			<return type="Variant" />
+			<description>
+			</description>
+		</method>
+		<method name="get_project_id" qualifiers="const">
+			<return type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="get_saved_server" qualifiers="const">
+			<return type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="get_sync_status" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+			</description>
+		</method>
+		<method name="get_user_name" qualifiers="const">
+			<return type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="has_project" qualifiers="const">
+			<return type="bool" />
+			<description>
+			</description>
+		</method>
+		<method name="has_user_name" qualifiers="const">
+			<return type="bool" />
+			<description>
+			</description>
+		</method>
+		<method name="is_branch_loaded" qualifiers="const">
+			<return type="bool" />
+			<param index="0" name="id" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="is_merge_preview_branch_active" qualifiers="const">
+			<return type="bool" />
+			<description>
+			</description>
+		</method>
+		<method name="is_revert_preview_branch_active" qualifiers="const">
+			<return type="bool" />
+			<description>
+			</description>
+		</method>
+		<method name="is_safe_to_merge" qualifiers="const">
+			<return type="bool" />
+			<description>
+			</description>
+		</method>
+		<method name="load_project">
+			<return type="void" />
+			<param index="0" name="id" type="String" />
+			<param index="1" name="server" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="local_changes" qualifiers="const">
+			<return type="PackedStringArray[]" />
+			<description>
+			</description>
+		</method>
+		<method name="new_project">
+			<return type="void" />
+			<param index="0" name="server" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="ping_server" qualifiers="const">
+			<return type="Variant" />
+			<param index="0" name="server" type="String" />
+			<param index="1" name="retry" type="bool" />
+			<description>
+			</description>
+		</method>
+		<method name="print_sync_debug" qualifiers="const">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="remove_server" qualifiers="const">
+			<return type="void" />
+			<param index="0" name="server" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="set_user_name" qualifiers="const">
+			<return type="void" />
+			<param index="0" name="name" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="try_get_default_diff" qualifiers="const">
+			<return type="Variant" />
+			<description>
+			</description>
+		</method>
+		<method name="try_get_diff" qualifiers="const">
+			<return type="Variant" />
+			<param index="0" name="hash" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="validate_server" qualifiers="const">
+			<return type="Variant" />
+			<param index="0" name="server" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="webviewer_url" qualifiers="const">
+			<return type="String" />
+			<description>
+			</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="auth_status_changed">
+			<param index="0" name="auth_status" type="String" />
+			<description>
+			</description>
+		</signal>
+		<signal name="server_status_changed">
+			<description>
+			</description>
+		</signal>
+		<signal name="start_status_changed">
+			<param index="0" name="start_status" type="Dictionary" />
+			<description>
+			</description>
+		</signal>
+		<signal name="state_changed">
+			<description>
+			</description>
+		</signal>
+		<signal name="sync_status_changed">
+			<description>
+			</description>
+		</signal>
+	</signals>
+</class>

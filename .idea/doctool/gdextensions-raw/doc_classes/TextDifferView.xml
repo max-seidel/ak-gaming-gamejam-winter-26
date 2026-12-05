@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="TextDifferView" inherits="RichTextLabel" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+	</brief_description>
+	<description>
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="get_diff_dict" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+			</description>
+		</method>
+		<method name="get_text_diff_view" qualifiers="static">
+			<return type="TextDifferView" />
+			<param index="0" name="diff" type="Dictionary" />
+			<param index="1" name="split_view" type="bool" />
+			<description>
+			</description>
+		</method>
+		<method name="get_unified_diff_text" qualifiers="const">
+			<return type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="is_split_view" qualifiers="const">
+			<return type="bool" />
+			<description>
+			</description>
+		</method>
+		<method name="set_diff_dict">
+			<return type="void" />
+			<param index="0" name="diff" type="Dictionary" />
+			<description>
+			</description>
+		</method>
+		<method name="set_split_view">
+			<return type="void" />
+			<param index="0" name="split_view" type="bool" />
+			<description>
+			</description>
+		</method>
+	</methods>
+</class>

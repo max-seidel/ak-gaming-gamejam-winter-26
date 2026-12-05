@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="DiffInspectorSection" inherits="Container" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+	</brief_description>
+	<description>
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="add_old_and_new">
+			<return type="void" />
+			<param index="0" name="change_type" type="String" />
+			<param index="1" name="prop_name" type="String" />
+			<param index="2" name="old_prop_value" type="Variant" />
+			<param index="3" name="new_prop_value" type="Variant" />
+			<param index="4" name="label" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="add_resource_diff">
+			<return type="void" />
+			<param index="0" name="change_type" type="String" />
+			<param index="1" name="file_path" type="String" />
+			<param index="2" name="old_resource" type="Variant" />
+			<param index="3" name="new_resource" type="Variant" />
+			<description>
+			</description>
+		</method>
+		<method name="fold">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="get_bg_color" qualifiers="const">
+			<return type="Color" />
+			<description>
+			</description>
+		</method>
+		<method name="get_label" qualifiers="const">
+			<return type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="get_object" qualifiers="const">
+			<return type="Object" />
+			<description>
+			</description>
+		</method>
+		<method name="get_section" qualifiers="const">
+			<return type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="get_type" qualifiers="const">
+			<return type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="get_vbox" qualifiers="const">
+			<return type="VBoxContainer" />
+			<description>
+			</description>
+		</method>
+		<method name="instance_property_diff" qualifiers="static">
+			<return type="EditorProperty" />
+			<param index="0" name="object" type="Object" />
+			<param index="1" name="path" type="String" />
+			<param index="2" name="wide" type="bool" />
+			<description>
+			</description>
+		</method>
+		<method name="is_folded" qualifiers="const">
+			<return type="bool" />
+			<description>
+			</description>
+		</method>
+		<method name="on_mouse_entered">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="on_mouse_exited">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="set_bg_color">
+			<return type="void" />
+			<param index="0" name="p_bg_color" type="Color" />
+			<description>
+			</description>
+		</method>
+		<method name="set_label">
+			<return type="void" />
+			<param index="0" name="p_label" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="set_type">
+			<return type="void" />
+			<param index="0" name="p_type" type="String" />
+			<description>
+			</description>
+		</method>
+		<method name="setup">
+			<return type="void" />
+			<param index="0" name="p_section" type="String" />
+			<param index="1" name="p_label" type="String" />
+			<param index="2" name="p_object" type="Object" />
+			<param index="3" name="p_bg_color" type="Color" />
+			<param index="4" name="p_foldable" type="bool" />
+			<param index="5" name="p_indent_depth" type="int" />
+			<param index="6" name="p_level" type="int" />
+			<description>
+			</description>
+		</method>
+		<method name="unfold">
+			<return type="void" />
+			<description>
+			</description>
+		</method>
+		<method name="update_color_rect" qualifiers="static">
+			<return type="void" />
+			<param index="0" name="change_type" type="String" />
+			<param index="1" name="color_rect" type="ColorRect" />
+			<description>
+			</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="box_clicked">
+			<param index="0" name="section" type="String" />
+			<description>
+			</description>
+		</signal>
+		<signal name="section_mouse_entered">
+			<param index="0" name="section" type="String" />
+			<description>
+			</description>
+		</signal>
+		<signal name="section_mouse_exited">
+			<param index="0" name="section" type="String" />
+			<description>
+			</description>
+		</signal>
+	</signals>
+</class>
