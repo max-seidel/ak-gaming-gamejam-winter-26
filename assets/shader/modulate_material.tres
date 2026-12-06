@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ctoq2cj4d0f2m"]
+
+[ext_resource type="Shader" uid="uid://cvjeuvp4nx6a1" path="res://assets/shader/modulate.gdshader" id="1_swjfv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_swjfv")

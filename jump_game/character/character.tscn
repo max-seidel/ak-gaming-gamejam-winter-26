@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bq1n2003thr1a"]
+
+[ext_resource type="Script" uid="uid://cnestcamt3xkc" path="res://jump_game/character/character.gd" id="1_5tu8k"]
+[ext_resource type="Texture2D" uid="uid://bex37kohqgfsq" path="res://icon.svg" id="2_lydkp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v2ds7"]
+size = Vector2(58, 62)
+
+[node name="Character" type="CharacterBody2D" unique_id=1032260719 node_paths=PackedStringArray("kill_zone")]
+script = ExtResource("1_5tu8k")
+jump_velocity = 900.0
+sideways_acceleration = 40.0
+sideways_max_velocity = 500.0
+kill_zone = NodePath("")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2088984081]
+shape = SubResource("RectangleShape2D_v2ds7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=454506083]
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("2_lydkp")

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://riq6yop4kims"]
+
+[ext_resource type="Theme" uid="uid://b8xji4wbp7nk7" path="res://ui/theme/jump_game_theme.tres" id="1_o1fjs"]
+[ext_resource type="Script" uid="uid://coitrbtk2fi1s" path="res://jump_game/ui/game_over_screen.gd" id="2_brx5k"]
+
+[node name="GameOverScreen" type="CenterContainer" unique_id=1228114856 node_paths=PackedStringArray("score_label")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_o1fjs")
+script = ExtResource("2_brx5k")
+score_label = NodePath("VBoxContainer/HBoxContainer/Score")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=675196589]
+layout_mode = 2
+
+[node name="GameOverTitle" type="Label" parent="VBoxContainer" unique_id=278857469]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "Game Over"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=946332547]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=136688389]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Score: "
+
+[node name="Score" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=470264989]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "12345"
