@@ -23,10 +23,7 @@ var _max_coin_count: int = 999
 signal game_over()
 
 ## Whether the player has died
-var is_game_over: bool = true:
-	set(f):
-		is_game_over = f
-		print("game over: ", is_game_over)
+var is_game_over: bool = true
 
 ## The score the player achieved in the current or most recent
 var score: float:

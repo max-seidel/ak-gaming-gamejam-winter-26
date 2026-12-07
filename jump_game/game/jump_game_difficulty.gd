@@ -35,7 +35,7 @@ static var difficulty: float:
 #region Platform spawning difficulty
 
 const START_PLATFORM_SPAWNING_INTERVAL: float = 25
-const END_PLATFORM_SPAWNING_INTERVAL: float = 150
+const END_PLATFORM_SPAWNING_INTERVAL: float = 75
 
 ## Returns the intervals on which platform spawning is attempted
 static func get_platform_spawning_interval() -> float:
@@ -44,7 +44,7 @@ static func get_platform_spawning_interval() -> float:
 
 
 const START_PLATFORM_SPAWNING_PROBABILITY: float = 0.8
-const END_PLATFORM_SPAWNING_PROBABILITY: float = 0.4
+const END_PLATFORM_SPAWNING_PROBABILITY: float = 0.5
 
 ## Returns the probability with which a [Platform] is spawned on a spawn attempt
 static func get_platform_spawning_probability() -> float:
@@ -63,11 +63,17 @@ static func get_coin_spawning_probability() -> float:
     var shaped_difficulty: float = difficulty**2
     return lerp(START_COIN_SPAWNING_PROBABILITY, END_COIN_SPAWNING_PROBABILITY, shaped_difficulty)
 
+const START_COIN_SPAWNING_COUNT: float = 1.0
+const END_COIN_SPAWNING_COUNT: float = 6.0
+
 ## Returns the amount of coins a collected coin awards per collected coin.
 ## Calculated this way to not award less coins on higher platforms, due to decrease in platforms.
 static func get_current_coin_count_per_platform() -> int:
+    var current_coin_count_per_platform: float = lerp(START_COIN_SPAWNING_COUNT, END_COIN_SPAWNING_COUNT, difficulty)
+    
     var platform_count_per_pixel_on_start: float = START_PLATFORM_SPAWNING_PROBABILITY / START_PLATFORM_SPAWNING_INTERVAL
     var platform_count_per_pixel_now: float = get_platform_spawning_probability() / get_platform_spawning_interval()
-    return int(platform_count_per_pixel_on_start / platform_count_per_pixel_now)
+    current_coin_count_per_platform *= platform_count_per_pixel_on_start / platform_count_per_pixel_now
+    return roundi(current_coin_count_per_platform)
 
 #endregion
