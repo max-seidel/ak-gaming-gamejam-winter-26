@@ -6,7 +6,7 @@ extends _BASE_
 class_name _CLASS_
 
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
     pass
@@ -19,4 +19,4 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
     pass
 
-# endregion
+#endregion

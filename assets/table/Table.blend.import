@@ -39,7 +39,35 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"box": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/table_box.tres",
+"use_external/path": "uid://w54mn4bnmx2w"
+},
+"box_door": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/table_box_door.tres",
+"use_external/path": "uid://cxhi8rx2lxjix"
+},
+"box_feet": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/table_box_feets.tres",
+"use_external/path": "uid://igw521clmhl7"
+},
+"table": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/table.tres",
+"use_external/path": "uid://bjplwbwwv3qr8"
+},
+"table_feet": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/table_feets.tres",
+"use_external/path": "uid://b25c7j7vngwga"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true

@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://b8xji4wbp7nk7" path="res://ui/theme/jump_game_theme.tres" id="1_o1fjs"]
 [ext_resource type="Script" uid="uid://coitrbtk2fi1s" path="res://jump_game/ui/game_over_screen.gd" id="2_brx5k"]
+[ext_resource type="Script" uid="uid://cs6iy1hbnjcx1" path="res://util/component/forward_emit_component.gd" id="3_il1ov"]
 
 [node name="GameOverScreen" type="CenterContainer" unique_id=1228114856 node_paths=PackedStringArray("score_label")]
 anchors_preset = 15
@@ -34,4 +35,18 @@ text = "Score: "
 [node name="Score" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=470264989]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
-text = "12345"
+text = "0"
+
+[node name="ReloadGameButton" type="Button" parent="VBoxContainer" unique_id=1165204456]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"LargeButton"
+text = "Try again"
+
+[node name="ReloadGameForward" type="Node" parent="VBoxContainer/ReloadGameButton" unique_id=1253476804]
+script = ExtResource("3_il1ov")
+autoload_name = &"GlobalEventBus"
+autoload_signal_name = &"reload_jump_game"
+parent_signal_name = &"pressed"
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://cs6iy1hbnjcx1"

@@ -4,13 +4,13 @@ class_name HoverModulateComponent
 ## A [Component] that modulates a list of [MeshInstance3D]s when it's [member parent] is hovered, [br]
 ## using [signal CollisionObject.mouse_on] and [signal CollisionObject.mouse_off]. [member parent] must be a [CollisionObject3D]
 
-# region Constant
+#region Constant
 
 const MODULATE_MATERIAL: Material = preload("uid://ctoq2cj4d0f2m")
 
-# endregion
+#endregion
 
-# region Member
+#region Member
 
 ## The color that is modulated with.
 @export_color_no_alpha() var modulate_color: Color = Color.WHITE
@@ -40,9 +40,9 @@ var _is_hovered: bool = false :
 func get_required_parent_class() -> String:
 	return "CollisionObject3D"
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
 	super._enter_tree()
@@ -59,9 +59,9 @@ func _process(_delta: float) -> void:
 	pass
 
 
-# endregion
+#endregion
 
-# region Connect Signals and Populate meshes
+#region Connect Signals and Populate meshes
 
 ## Connect mouse down and up signals
 func _connect_signals() -> void:
@@ -79,9 +79,9 @@ func _populate_modulate_meshes() -> void:
 		
 		stack.append_array(current_node.get_children())
 
-# endregion
+#endregion
 
-# region Modulate
+#region Modulate
 
 ## According to [member _is_hovered] sets the modulate material as overlay
 func _update_modulate() -> void:
@@ -92,4 +92,4 @@ func _update_modulate() -> void:
 		else:
 			mesh_instance.material_overlay = null
 
-# endregion
+#endregion

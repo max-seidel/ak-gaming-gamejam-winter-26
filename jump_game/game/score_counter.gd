@@ -9,7 +9,7 @@ class_name ScoreCounter
 ## The height difference that warrants one score point
 @export var score_height: float = 5.0
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
 	pass
@@ -26,9 +26,9 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	increase_score()
 
-# endregion
+#endregion
 
-# region Score
+#region Score
 
 ## Called every physics frame to check if the change in height warrants a score increase
 func increase_score() -> void:
@@ -40,4 +40,4 @@ func increase_score() -> void:
 	Game.score += height_difference / score_height
 	
 
-# endregion
+#endregion

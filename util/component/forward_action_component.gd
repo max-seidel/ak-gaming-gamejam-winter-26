@@ -5,7 +5,7 @@ class_name ForwardActionComponent
 ## performed while the [CollisionObject3D] is hovered.
 
 
-# region Member
+#region Member
 
 ## Name of the function to be called.
 @export var function_name: StringName
@@ -31,9 +31,9 @@ var _is_hovered: bool = false :
 func get_required_parent_class() -> String:
 	return "CollisionObject3D"
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
 	super._enter_tree()
@@ -60,20 +60,20 @@ func _input(event: InputEvent) -> void:
 			_forward_click()
 
 
-# endregion
+#endregion
 
-# region Connect Signals
+#region Connect Signals
 
 ## Connect mouse entered exited signals
 func connect_signals() -> void:
 	(parent as CollisionObject3D).mouse_entered.connect(func() -> void: _is_hovered = true)
 	(parent as CollisionObject3D).mouse_exited.connect(func() -> void: _is_hovered = false)
 
-# endregion
+#endregion
 
-# region forward click
+#region forward click
 
 func _forward_click() -> void:
 	parent.call(function_name)
 
-# endregion
+#endregion

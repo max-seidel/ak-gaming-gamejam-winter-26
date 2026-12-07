@@ -6,11 +6,13 @@
 [ext_resource type="Script" uid="uid://6ewhegupi413" path="res://util/component/follow_mouse_component.gd" id="4_704n3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e41nt"]
+margin = 0.01
 size = Vector3(0.019226074, 0.058273315, 0.08074951)
 
 [node name="Cartridge" type="RigidBody3D" unique_id=1731266796 node_paths=PackedStringArray("follow_mouse_component")]
 mass = 0.2
 can_sleep = false
+lock_rotation = true
 continuous_cd = true
 script = ExtResource("1_gdl5s")
 follow_mouse_component = NodePath("FollowMouseComponent")

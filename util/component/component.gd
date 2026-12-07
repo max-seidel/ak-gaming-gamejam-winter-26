@@ -5,7 +5,7 @@ class_name Component
 ## A base class for all components. 
 ## Components are used to add functionality to their parent_path node.
 
-# region Members
+#region Members
 
 ## Path to the objects parent node
 @export_node_path("Node") var parent_path: NodePath:
@@ -23,9 +23,9 @@ var parent: Node:
 func get_required_parent_class() -> String:
 	return ""
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
 	pass
@@ -38,9 +38,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-# endregion
+#endregion
 
-# region Editor warnings
+#region Editor warnings
 
 ## Issues a warning for the Scene Tree if the [Component] has not [member parent_path] assigned
 func _get_configuration_warnings() -> PackedStringArray:
@@ -51,4 +51,4 @@ func _get_configuration_warnings() -> PackedStringArray:
 		warnings.append("parent_path is not {0}".format([get_required_parent_class()]))
 	return warnings
 
-# endregion
+#endregion

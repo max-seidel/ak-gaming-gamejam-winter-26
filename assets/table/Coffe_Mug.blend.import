@@ -39,7 +39,25 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Handle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/mug_handle.tres",
+"use_external/path": "uid://dyrewb4gyu5bt"
+},
+"Inside": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/mus_inside.tres",
+"use_external/path": "uid://c6pf1u1v6h1e4"
+},
+"Mug": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/Mug.tres",
+"use_external/path": "uid://dko05iek254qm"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true

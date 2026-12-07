@@ -3,7 +3,7 @@ extends OnPressedActionComponent
 class_name OnPressedSetVisibleComponent
 ## A [OnPressedActionComponent] that sets the visibility of the [Node]s defined in [member nodes_to_set_visibility] when the [BaseButton] is pressed.
 
-# region Constants
+#region Constants
 
 enum VisibilitySetMode {
     SHOW, ## SHOW: Sets the visibility of the [member nodes_to_set_visibility] to true.
@@ -11,9 +11,9 @@ enum VisibilitySetMode {
     TOGGLE, ## TOGGLE: Toggles the visibility of the [member nodes_to_set_visibility], reading the first node's visibility and setting the rest accordingly.
 }
 
-# endregion
+#endregion
 
-# region Members
+#region Members
 
 ## The mode to set the visibility of the [Node]s defined in [member nodes_to_set_visibility] when the [BaseButton] is pressed.
 @export var mode: VisibilitySetMode = VisibilitySetMode.TOGGLE
@@ -21,9 +21,9 @@ enum VisibilitySetMode {
 ## The list of [Node]s to set the visibility of when the [BaseButton] is pressed.
 @export var nodes_to_set_visibility: Array[Node] = []
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
     super._enter_tree()
@@ -39,17 +39,17 @@ func _process(_delta: float) -> void:
     super._process(_delta)
     pass
 
-# endregion
+#endregion
 
-# region Button Pressed Signal
+#region Button Pressed Signal
 
 ## Called when the [BaseButton] is pressed. Sets the visibility of the defined [Node]s.
 func on_button_pressed() -> void:
     set_visibility()
 
-# endregion
+#endregion
 
-# region Load Scene
+#region Load Scene
 
 ## Sets the visibility of the defined [Node]s after a delay defined in [member delay].
 func set_visibility() -> void:
@@ -69,4 +69,4 @@ func set_visibility() -> void:
     for node in nodes_to_set_visibility:
         node.visible = new_visibility
 
-# endregion
+#endregion

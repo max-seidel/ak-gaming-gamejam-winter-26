@@ -3,14 +3,14 @@ extends OnPressedActionComponent
 class_name OnPressedLoadSceneComponent
 ## A [OnPressedActionComponent] that loads a scene when the [BaseButton] is pressed.
 
-# region Members
+#region Members
 
 ## The path to the scene to load when the [BaseButton] is pressed.
 @export_file("*.tscn") var scene: String
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
 		super._enter_tree()
@@ -26,17 +26,17 @@ func _process(_delta: float) -> void:
 		super._process(_delta)
 		pass
 
-# endregion
+#endregion
 
-# region Button Pressed Signal
+#region Button Pressed Signal
 
 ## Called when the [BaseButton] is pressed. Loads the scene defined in [member scene].
 func on_button_pressed() -> void:
 		load_scene()
 
-# endregion
+#endregion
 
-# region Load Scene
+#region Load Scene
 
 ## Loads the scene defined in [member scene] after a delay defined in [member delay].
 func load_scene() -> void:
@@ -44,9 +44,9 @@ func load_scene() -> void:
 				print("Loading scene: {0}".format([scene]))
 				get_tree().change_scene_to_file(scene)
 
-# endregion
+#endregion
 
-# region Editor warnings
+#region Editor warnings
 
 ## Issues a warning for the Scene Tree if the [OnPressedLoadSceneComponent] has not [member scene] assigned
 func _get_configuration_warnings() -> PackedStringArray:
@@ -55,5 +55,5 @@ func _get_configuration_warnings() -> PackedStringArray:
 				warnings.append("scene is null")
 		return warnings
 
-# endregion
+#endregion
 

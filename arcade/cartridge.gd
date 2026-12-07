@@ -2,61 +2,61 @@ extends RigidBody3D
 class_name Cartridge
 ## Represents the in world [Cartridge] that is picked up, dragged around and slotted into the machine. [br]
 
-# region Member
+#region Member
 
 ## The cartridge data
-@export var cartridge_data: CartridgeData 
+@export var data: CartridgeData 
 
 ## A child [FollowMouseComponent]
 @export var follow_mouse_component: FollowMouseComponent
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
-    set_cartridge(false)
+	set_cartridge(false)
 
 
 func _ready() -> void:
-    pass
+	pass
 
 
 func _process(_delta: float) -> void:
-    pass
+	pass
 
 
 func _input(event: InputEvent) -> void:
-    try_putting_down(event)
+	try_putting_down(event)
 
-# endregion
+#endregion
 
-# region Pick up / Set down
+#region Pick up / Set down
 
 func pick_up() -> void:
-    follow_mouse_component.is_following = true
-    freeze = true
-    # TODO: Taken from machine?
+	follow_mouse_component.is_following = true
+	freeze = true
+	# TODO: Taken from machine?
 
 
 func try_putting_down(event: InputEvent) -> void:
-    if event.is_action("click") and event.is_released():
-        put_down()
+	if event.is_action("click") and event.is_released():
+		put_down()
 
 
 func put_down() -> void:
-    follow_mouse_component.is_following = false
-    freeze = false
-    # TODO: Slots into machine?
+	follow_mouse_component.is_following = false
+	freeze = false
+	# TODO: Slots into machine?
 
-# endregion
+#endregion
 
-# region Cartridge movement
+#region Cartridge movement
 
 # Enables or disables physics for the cartridge (usually until parcel is destroyed)
 func set_cartridge(enabled: bool) -> void:
-    visible = enabled
-    process_mode = PROCESS_MODE_ALWAYS if enabled else PROCESS_MODE_DISABLED
-    reset_physics_interpolation()
+	visible = enabled
+	process_mode = PROCESS_MODE_ALWAYS if enabled else PROCESS_MODE_DISABLED
+	reset_physics_interpolation()
 
-# endregion
+#endregion

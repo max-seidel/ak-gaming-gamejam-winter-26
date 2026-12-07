@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cnbbiwcnlrrrp"]
+
+[ext_resource type="Script" uid="uid://iq3rwpj7e7lr" path="res://jump_game/platform/coin.gd" id="1_s12dq"]
+[ext_resource type="Shader" uid="uid://c5q5h8j3sf2xx" path="res://assets/shader/rotate_effect.gdshader" id="2_nhbxg"]
+[ext_resource type="Texture2D" uid="uid://bex37kohqgfsq" path="res://icon.svg" id="3_paldc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m210l"]
+radius = 80.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b4p5q"]
+shader = ExtResource("2_nhbxg")
+shader_parameter/speed = 1.0
+
+[node name="Coin" type="Area2D" unique_id=1926234108]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_s12dq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2139659102]
+shape = SubResource("CircleShape2D_m210l")
+
+[node name="CoinSprite" type="Sprite2D" parent="." unique_id=51894088]
+material = SubResource("ShaderMaterial_b4p5q")
+texture = ExtResource("3_paldc")

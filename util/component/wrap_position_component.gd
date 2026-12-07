@@ -3,7 +3,7 @@ extends Component
 class_name WrapPositionComponent
 ## A [Component] that wraps its parent transform to be within the provided bounds.
 
-# region Member
+#region Member
 
 @export var limit: Rect2:
 	set(new_limit):
@@ -14,9 +14,9 @@ class_name WrapPositionComponent
 func get_required_parent_class() -> String:
 	return "Node2D"
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
 	super._enter_tree()
@@ -34,9 +34,9 @@ func _physics_process(_delta: float) -> void:
 		return
 	wrap_inside_limit()
 
-# endregion
+#endregion
 
-# region Bump up
+#region Bump up
 
 func wrap_inside_limit() -> void:
 	if (parent as Node2D).global_position.x < limit.position.x:
@@ -55,4 +55,4 @@ func wrap_inside_limit() -> void:
 		
 	
 
-# endregion
+#endregion

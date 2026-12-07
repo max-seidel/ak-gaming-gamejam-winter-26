@@ -1,37 +1,115 @@
 extends Marker3D
 class_name PackageSpawner
 
-@export var package_queue = [CartridgeData]
-var cartridge_scene = load("uid://bdaqx00yle6m7")
+#region Members
 
-## Spawns packages that were bought
-func _enter_tree():
-	var test_cartridge = CartridgeData
-	package_queue.append(test_cartridge)
-	start_timer()
-	# orrrr here, give the attributes to the geos?
-	#pass
+## The queue of bough cartridges, to be spawned in world as part of a [ParcelWithCartridge], linked to its [Cartridge]
+@export var cartridge_queue: Array[CartridgeData] = [CartridgeData.new()]
 
-func start_timer() -> void:
-	if package_queue != null:
-		var timer = Timer.new()
-		timer.set_wait_time(2.0)
-		timer.set_one_shot(true)
-		timer.connect("timeout", self._spawn_package)
-		add_child(timer)
-		timer.start()
-	# timer gets started after shop is closed and after package is spawned
+## [ParcelWithCartridge] scene
+const PARCEL_WITH_CARTRIDGE_SCENE: PackedScene = preload("uid://bdaqx00yle6m7")
+
+## Reference to Spawn Blocking Area
+@export var spawn_blocking_area: Area3D
+
+## List of Cartridges inside the parcel spawn area.
+var _spawn_blocking_cartridges: Array[Cartridge]
+
+## The current package spawned
+var _current_package: Parcel
+
+@export var _spawn_area_blocked_indicator: Node3D
+
+#endregion
+
+#region Notifications
+
+func _enter_tree() -> void:
+	empty_cartridge_queue() # For debugging spawn on start
+	_connect_spawn_block_signals()
+	
+#endregion
+
+#region Spawn Packages
+
+## Spawns packages until there are no cartridges left in [member cartridge_queue].
+## Called on shop close and when cartridge is taken from desk.
+func empty_cartridge_queue() -> void:
+	if cartridge_queue.is_empty():
+		return
+	if _get_is_spawn_blocked():
+		return
+	
+	_spawn_package()
+	
 	
 func _spawn_package() -> void:
-	var data = package_queue[0]
-	#package_queue[0].on_spawn(self.position)
-	var cartridge_instance = cartridge_scene.instantiate()
-	cartridge_instance.data = data
-	add_child(cartridge_instance)
+	var parcel_cartridge_instance: ParcelWithCartridge = PARCEL_WITH_CARTRIDGE_SCENE.instantiate()
+	parcel_cartridge_instance.cartridge.data = cartridge_queue.pop_front()
+	_current_package = parcel_cartridge_instance.parcel
+	_current_package.parcel_destroyed.connect(_on_package_destroyed)
+	add_child(parcel_cartridge_instance)
+	
+#endregion
 
-#func _on_cartridge_picked_up(body):
-	## what happens when a cartridge is dragged out of the spawner area
-	#if body.type() == Cartridge:
-		#if package_queue != null:
-			#start_timer()
-		
+#region Spawn blocking
+
+## Connects entered and exit signals for [member spawn_blocking_area]
+func _connect_spawn_block_signals() -> void:
+	spawn_blocking_area.body_entered.connect(_on_spawn_blocking_area_body_entered)
+	spawn_blocking_area.body_exited.connect(_on_spawn_blocking_area_body_exited)
+
+
+## Called when a body enters [member spawn_blocking_area]. If its a cartridge, adds it to [member _spawn_blocking_cartridges]
+func _on_spawn_blocking_area_body_entered(body: Node3D) -> void:
+	if not body is Cartridge:
+		return
+	var cartridge: Cartridge = body as Cartridge
+	
+	if _spawn_blocking_cartridges.has(cartridge):
+		return
+	_append_spawn_blocking_cartridge(cartridge)
+
+
+## Called when a body enters [member spawn_blocking_area]. If its a cartridge, removes it from [member _spawn_blocking_cartridges] and tries emptying the queue.
+func _on_spawn_blocking_area_body_exited(body: Node3D) -> void:
+	if not body is Cartridge:
+		return
+	var cartridge: Cartridge = body as Cartridge
+
+	if not _spawn_blocking_cartridges.has(cartridge):
+		return
+	_erase_spawn_blocking_cartridge(cartridge)
+	
+	empty_cartridge_queue()
+
+
+## Use this method instead of [code]_spawn_blocking_cartridges.append(cartridge)[/code] [br]
+## Additionally updates [member is_spawn_blocked]
+func _append_spawn_blocking_cartridge(cartridge: Cartridge) -> void:
+	_spawn_blocking_cartridges.append(cartridge)
+	_update_spawn_area_blocked_indicator_visibility()
+
+
+## Use this method instead of [code]_spawn_blocking_cartridges.erase(cartridge)[/code] [br]
+## Additionally updates [member is_spawn_blocked]
+func _erase_spawn_blocking_cartridge(cartridge: Cartridge) -> void:
+	_spawn_blocking_cartridges.erase(cartridge)
+	_update_spawn_area_blocked_indicator_visibility()
+
+
+func _on_package_destroyed() -> void:
+	_current_package = null
+	_update_spawn_area_blocked_indicator_visibility()
+
+
+## Called to update [member _is_spawn_blocked]
+func _get_is_spawn_blocked() -> bool:
+	return not _spawn_blocking_cartridges.is_empty() or _current_package != null
+
+
+## Sets the visibility of the [_spawn_area_blocked_indicator], depending on if [member _is_spawn_blocked].
+func _update_spawn_area_blocked_indicator_visibility() -> void:
+	_spawn_area_blocked_indicator.visible = _get_is_spawn_blocked() and not cartridge_queue.is_empty()
+
+#endregion

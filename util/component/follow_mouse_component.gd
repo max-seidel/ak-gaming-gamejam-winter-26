@@ -3,7 +3,7 @@ extends Component
 class_name FollowMouseComponent
 ## A [Component] that makes [member parent] follows the position where a ray from camera through cursor intersects.
 
-# region Member
+#region Member
 
 ## Which objects the ray collides with to guide the z-depth while following
 @export_flags_3d_physics() var ray_collision_mask: int = 1
@@ -16,9 +16,9 @@ class_name FollowMouseComponent
 func get_required_parent_class() -> String:
 	return "Node3D"
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
 	super._enter_tree()
@@ -36,9 +36,9 @@ func _physics_process(_delta: float) -> void:
 		return
 	follow()
 
-# endregion
+#endregion
 
-# region follow cursor
+#region follow cursor
 
 ## Called every physics frame to set the position of [member parent] the cursor position
 func follow() -> void:
@@ -65,4 +65,4 @@ func _get_follow_position() -> Vector3:
 		return result["position"] - 0.2*(end - origin).normalized()
 	return end - 0.2*(end - origin).normalized()
 
-# endregion
+#endregion

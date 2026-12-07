@@ -3,7 +3,7 @@ extends Component
 class_name BumpUpComponent
 ## A [Component] that follows a [Node2D] ([member follow]) vertically, but only upwards, not following downwards.
 
-# region Member
+#region Member
 
 ## The [Node2D] that bumps up this [BumpUpComponent]s parent.
 @export var follow: Node2D : 
@@ -15,9 +15,9 @@ class_name BumpUpComponent
 func get_required_parent_class() -> String:
 	return "Node2D"
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
 	super._enter_tree()
@@ -35,9 +35,9 @@ func _physics_process(_delta: float) -> void:
 		return
 	bump_up_spawner()
 
-# endregion
+#endregion
 
-# region Bump up
+#region Bump up
 
 func bump_up_spawner() -> void:
 	if parent.global_position.y <= follow.global_position.y:
@@ -45,9 +45,9 @@ func bump_up_spawner() -> void:
 
 	parent.global_position.y = follow.global_position.y
 
-# endregion
+#endregion
 
-# region Editor warnings
+#region Editor warnings
 
 ## Issues a warning for the Scene Tree if the [Component] has not [member parent_path] assigned
 func _get_configuration_warnings() -> PackedStringArray:
@@ -58,4 +58,4 @@ func _get_configuration_warnings() -> PackedStringArray:
 		warnings.append("follow is not {0}".format(["Node2D"]))
 	return warnings
 
-# endregion
+#endregion

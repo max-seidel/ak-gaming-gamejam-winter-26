@@ -240,6 +240,11 @@ text = "Label"
 layout_mode = 2
 text = "Button"
 
+[node name="LargeButton" type="Button" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=1958330304]
+layout_mode = 2
+theme_type_variation = &"LargeButton"
+text = "Large Button"
+
 [node name="MainMenuButton" type="Button" parent="DefaultThemePreview/HBoxContainer/VBoxContainer" unique_id=928483869]
 layout_mode = 2
 theme_type_variation = &"MainMenuButton"

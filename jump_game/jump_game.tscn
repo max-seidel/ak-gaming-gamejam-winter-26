@@ -1,14 +1,18 @@
 [gd_scene format=3 uid="uid://ylgugm5a2tac"]
 
+[ext_resource type="Script" uid="uid://b8eltdgmkwp8r" path="res://jump_game/game/jump_game.gd" id="1_30dsw"]
 [ext_resource type="PackedScene" uid="uid://bq1n2003thr1a" path="res://jump_game/character/character.tscn" id="1_epi7u"]
 [ext_resource type="PackedScene" uid="uid://bc0q0igmcuw2l" path="res://jump_game/platform/platform_spawner.tscn" id="2_1guod"]
 [ext_resource type="PackedScene" uid="uid://cis45yloimbc5" path="res://jump_game/platform/platform.tscn" id="3_1guod"]
 [ext_resource type="Script" uid="uid://cywgapxdpbave" path="res://util/component/wrap_position_component.gd" id="3_fw1vs"]
 [ext_resource type="Script" uid="uid://u81uekatcjym" path="res://util/component/bump_up_component.gd" id="4_epi7u"]
+[ext_resource type="Script" uid="uid://d11lyvvijofpf" path="res://jump_game/jump_game_camera.gd" id="6_ebfkt"]
 [ext_resource type="PackedScene" uid="uid://riq6yop4kims" path="res://jump_game/ui/game_over_screen.tscn" id="6_ebfvk"]
-[ext_resource type="Script" uid="uid://x8wmtb3jdpcp" path="res://jump_game/score_counter.gd" id="7_t8akt"]
+[ext_resource type="Script" uid="uid://x8wmtb3jdpcp" path="res://jump_game/game/score_counter.gd" id="7_t8akt"]
+[ext_resource type="PackedScene" uid="uid://bs7g6a8chdlak" path="res://jump_game/ui/jump_game_hud.tscn" id="8_t8akt"]
 
 [node name="JumpGame" type="Node2D" unique_id=148837836]
+script = ExtResource("1_30dsw")
 
 [node name="Character" parent="." unique_id=1032260719 node_paths=PackedStringArray("kill_zone") instance=ExtResource("1_epi7u")]
 kill_zone = NodePath("../Killzone/KillzoneMarker")
@@ -28,6 +32,7 @@ follow = NodePath("../../Character")
 parent_path = NodePath("..")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1207027920]
+script = ExtResource("6_ebfkt")
 
 [node name="BumpUpComponent" type="Node" parent="Camera2D" unique_id=124455398 node_paths=PackedStringArray("follow")]
 script = ExtResource("4_epi7u")
@@ -51,6 +56,7 @@ metadata/_custom_type_script = "uid://u81uekatcjym"
 
 [node name="ScoreCounter" type="Node2D" parent="." unique_id=1244079999]
 script = ExtResource("7_t8akt")
+score_height = -5.0
 
 [node name="BumpUpComponent" type="Node" parent="ScoreCounter" unique_id=353770098 node_paths=PackedStringArray("follow")]
 script = ExtResource("4_epi7u")
@@ -58,4 +64,8 @@ follow = NodePath("../../Character")
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://u81uekatcjym"
 
-[node name="GameOverScreen" parent="." unique_id=730849637 instance=ExtResource("6_ebfvk")]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1381063266]
+
+[node name="GameOverScreen" parent="CanvasLayer" unique_id=730849637 instance=ExtResource("6_ebfvk")]
+
+[node name="JumpGameHUD" parent="CanvasLayer" unique_id=128618327 instance=ExtResource("8_t8akt")]

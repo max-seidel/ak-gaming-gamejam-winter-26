@@ -2,17 +2,17 @@ extends CenterContainer
 class_name GameOverScreen
 ## Screen that shows up on GameOver
 
-# region Members
+#region Members
 
 ## The Label to write the score into
 @export var score_label: Label
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
-	visible = false
+	visible = Game.is_game_over
 	Game.game_over.connect(_on_game_over)
 
 
@@ -23,13 +23,13 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-# endregion
+#endregion
 
-# region Game Over
+#region Game Over
 
 func _on_game_over() -> void:
 	visible = true
 
 	score_label.text = str(int(Game.score))
 
-# endregion
+#endregion

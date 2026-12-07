@@ -1,11 +1,13 @@
-[gd_scene format=3 uid="uid://bdaqx00yle6m7"]
+[gd_scene format=3 uid="uid://b8a8vag1lv5xu"]
 
-[ext_resource type="Script" uid="uid://cj5lxgcynos7h" path="res://arcade/cartridge3d.gd" id="1_xc6j3"]
+[ext_resource type="Script" uid="uid://idq7esgtnt61" path="res://arcade/parcel_with_cartridge.gd" id="1_kl8i2"]
 [ext_resource type="PackedScene" uid="uid://ejq3ne2xj8eq" path="res://arcade/parcel.tscn" id="2_kl8i2"]
 [ext_resource type="PackedScene" uid="uid://de1vxpxghqlv8" path="res://arcade/cartridge.tscn" id="3_kl8i2"]
 
-[node name="ParcelWithCartridge" type="Node3D" unique_id=847945122]
-script = ExtResource("1_xc6j3")
+[node name="ParcelWithCartridge" type="Node3D" unique_id=847945122 node_paths=PackedStringArray("parcel", "cartridge")]
+script = ExtResource("1_kl8i2")
+parcel = NodePath("Parcel")
+cartridge = NodePath("Cartridge")
 
 [node name="Parcel" parent="." unique_id=779539953 node_paths=PackedStringArray("cartridge") instance=ExtResource("2_kl8i2")]
 cartridge = NodePath("../Cartridge")
