@@ -1,0 +1,26 @@
+extends RigidBody3D
+class_name Parcel
+## The in world [Parcel] spawned and destroyed to reveal the cartridge.
+
+# region
+
+@export var cartridge: Cartridge
+
+# endregion
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+    pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+    pass
+
+
+## Called when the parcel is destroyed to reveal the cartridge
+func destroy_parcel() -> void:
+    cartridge.global_position = global_position
+    cartridge.set_cartridge(true)
+    queue_free()
+    

@@ -1,52 +1,26 @@
 [gd_scene format=3 uid="uid://ylgugm5a2tac"]
 
-[ext_resource type="Script" uid="uid://cnestcamt3xkc" path="res://jump_game/character/character.gd" id="1_jxa76"]
-[ext_resource type="Texture2D" uid="uid://bex37kohqgfsq" path="res://icon.svg" id="1_rxwxx"]
+[ext_resource type="PackedScene" uid="uid://bq1n2003thr1a" path="res://jump_game/character/character.tscn" id="1_epi7u"]
+[ext_resource type="PackedScene" uid="uid://bc0q0igmcuw2l" path="res://jump_game/platform/platform_spawner.tscn" id="2_1guod"]
 [ext_resource type="PackedScene" uid="uid://cis45yloimbc5" path="res://jump_game/platform/platform.tscn" id="3_1guod"]
-[ext_resource type="Script" uid="uid://cyedfmymmgkdq" path="res://jump_game/platform/platform_spawner.gd" id="3_vcdog"]
+[ext_resource type="Script" uid="uid://cywgapxdpbave" path="res://util/component/wrap_position_component.gd" id="3_fw1vs"]
 [ext_resource type="Script" uid="uid://u81uekatcjym" path="res://util/component/bump_up_component.gd" id="4_epi7u"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_v2ds7"]
-size = Vector2(58, 62)
+[ext_resource type="PackedScene" uid="uid://riq6yop4kims" path="res://jump_game/ui/game_over_screen.tscn" id="6_ebfvk"]
+[ext_resource type="Script" uid="uid://x8wmtb3jdpcp" path="res://jump_game/score_counter.gd" id="7_t8akt"]
 
 [node name="JumpGame" type="Node2D" unique_id=148837836]
 
-[node name="Character" type="CharacterBody2D" parent="." unique_id=1280662263]
-script = ExtResource("1_jxa76")
-jump_velocity = 900.0
-sideways_acceleration = 40.0
-sideways_max_velocity = 500.0
+[node name="Character" parent="." unique_id=1032260719 node_paths=PackedStringArray("kill_zone") instance=ExtResource("1_epi7u")]
+kill_zone = NodePath("../Killzone/KillzoneMarker")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Character" unique_id=48670502]
-shape = SubResource("RectangleShape2D_v2ds7")
+[node name="WrapPositionComponent" type="Node" parent="Character" unique_id=1641204741]
+script = ExtResource("3_fw1vs")
+limit = Rect2(-960, inf_neg, 1920, inf)
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://cywgapxdpbave"
 
-[node name="Sprite2D" type="Sprite2D" parent="Character" unique_id=29306193]
-scale = Vector2(0.46, 0.46)
-texture = ExtResource("1_rxwxx")
-
-[node name="Platform" parent="." unique_id=191383686 instance=ExtResource("3_1guod")]
-position = Vector2(-57, 78)
-
-[node name="Platform2" parent="." unique_id=798829767 instance=ExtResource("3_1guod")]
-position = Vector2(-1, -134)
-
-[node name="Platform3" parent="." unique_id=1263431620 instance=ExtResource("3_1guod")]
-position = Vector2(95, -43)
-
-[node name="Platform4" parent="." unique_id=1323189258 instance=ExtResource("3_1guod")]
-position = Vector2(-63, -34)
-
-[node name="PlatformSpawner" type="Node2D" parent="." unique_id=468914142 node_paths=PackedStringArray("from", "to")]
+[node name="PlatformSpawner" parent="." unique_id=812702432 instance=ExtResource("2_1guod")]
 position = Vector2(0, 1295)
-script = ExtResource("3_vcdog")
-from = NodePath("From")
-to = NodePath("To")
-
-[node name="From" type="Marker2D" parent="PlatformSpawner" unique_id=1941787874]
-position = Vector2(-1055, -667)
-
-[node name="To" type="Marker2D" parent="PlatformSpawner" unique_id=1418433283]
-position = Vector2(1041, -667)
 
 [node name="BumpUpComponent" type="Node" parent="PlatformSpawner" unique_id=113284104 node_paths=PackedStringArray("follow")]
 script = ExtResource("4_epi7u")
@@ -60,3 +34,28 @@ script = ExtResource("4_epi7u")
 follow = NodePath("../../Character")
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://u81uekatcjym"
+
+[node name="StartPlatform" parent="." unique_id=191383686 instance=ExtResource("3_1guod")]
+position = Vector2(-1, 224)
+
+[node name="Killzone" type="Node2D" parent="." unique_id=2025440794]
+
+[node name="KillzoneMarker" type="Marker2D" parent="Killzone" unique_id=106932354]
+position = Vector2(0, 554)
+
+[node name="BumpUpComponent" type="Node" parent="Killzone" unique_id=1341372458 node_paths=PackedStringArray("follow")]
+script = ExtResource("4_epi7u")
+follow = NodePath("../../Character")
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://u81uekatcjym"
+
+[node name="ScoreCounter" type="Node2D" parent="." unique_id=1244079999]
+script = ExtResource("7_t8akt")
+
+[node name="BumpUpComponent" type="Node" parent="ScoreCounter" unique_id=353770098 node_paths=PackedStringArray("follow")]
+script = ExtResource("4_epi7u")
+follow = NodePath("../../Character")
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://u81uekatcjym"
+
+[node name="GameOverScreen" parent="." unique_id=730849637 instance=ExtResource("6_ebfvk")]

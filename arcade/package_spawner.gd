@@ -1,11 +1,16 @@
 extends Marker3D
 class_name PackageSpawner
 
-var package_queue = [Cartridge]
+@export var package_queue = [CartridgeData]
+var cartridge_scene = load("uid://bdaqx00yle6m7")
 
 ## Spawns packages that were bought
 func _enter_tree():
-	pass
+	var test_cartridge = CartridgeData
+	package_queue.append(test_cartridge)
+	start_timer()
+	# orrrr here, give the attributes to the geos?
+	#pass
 
 func start_timer() -> void:
 	if package_queue != null:
@@ -18,14 +23,15 @@ func start_timer() -> void:
 	# timer gets started after shop is closed and after package is spawned
 	
 func _spawn_package() -> void:
-	var package = package_queue[0]
-	package_queue[0].on_spawn(self.position) # does it need the coordinates of this?
-	
-func on_cartridge_picked_up() -> void:
-	if package_queue != null:
-		start_timer()
+	var data = package_queue[0]
+	#package_queue[0].on_spawn(self.position)
+	var cartridge_instance = cartridge_scene.instantiate()
+	cartridge_instance.data = data
+	add_child(cartridge_instance)
+
+#func _on_cartridge_picked_up(body):
+	## what happens when a cartridge is dragged out of the spawner area
+	#if body.type() == Cartridge:
+		#if package_queue != null:
+			#start_timer()
 		
-func on_package_opened() -> void:
-	#connect to clicked signal on package geo
-	#despawn package geo, leaving only cartridge geo
-	pass

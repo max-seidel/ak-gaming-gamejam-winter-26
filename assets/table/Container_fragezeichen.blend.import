@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://hexcqv3qn7jh"
-path="res://.godot/imported/Keyboard.blend-61630ee9a7531b009bcff049632b87d9.scn"
+uid="uid://b1ixn7lukxjfy"
+path="res://.godot/imported/Container_fragezeichen.blend-09f623bd811a37fddc178716fedf921e.scn"
 
 [deps]
 
-source_file="res://assets/machine/Keyboard.blend"
-dest_files=["res://.godot/imported/Keyboard.blend-61630ee9a7531b009bcff049632b87d9.scn"]
+source_file="res://assets/table/Container_fragezeichen.blend"
+dest_files=["res://.godot/imported/Container_fragezeichen.blend-09f623bd811a37fddc178716fedf921e.scn"]
 
 [params]
 

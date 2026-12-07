@@ -1,6 +1,8 @@
 # class_name Game
 extends Node
 
+# region members
+
 ## The amount of coins the player has
 signal coin_count_changed(new_coin_count: int)
 
@@ -9,9 +11,35 @@ var _coin_count: int = 0 :
 		_coin_count = new_coin_count
 		coin_count_changed.emit(_coin_count)
 		
-
 ## The maximum amount of coins the player can have
 var _max_coin_count: int = 999
+
+
+## Emits once player dies
+signal game_over()
+
+## Whether the player has died
+var is_game_over: bool = false
+
+
+## The score the player achived in the current or most recent
+var score: float
+
+# endregion
+
+# region Node Notifications
+
+func _enter_tree() -> void:
+	pass
+
+func _ready() -> void:
+	pass
+
+
+func _process(_delta: float) -> void:
+	pass
+
+# endregion
 
 # region coins
 
@@ -34,5 +62,19 @@ func set_coin_count(new_coin_count: int) -> void:
 		return
 
 	_coin_count = new_coin_count
+
+# endregion
+
+# region Game Over
+
+## Handles game over
+func trigger_game_over() -> void:
+	if is_game_over:
+		return
+	is_game_over = true
+	
+	game_over.emit()
+	
+	print("Game Over")
 
 # endregion

@@ -23,6 +23,10 @@ var _autoload: Node :
     set(new_updated_anchor_signal_name):
         updated_anchor_signal_name = new_updated_anchor_signal_name
         update_configuration_warnings()
+        
+
+## The time it takes for the [member parent] to animate towards the anchor.
+@export var animation_duration: float = 1.0
 
 
 ## Enforces the [Component]'s parent to be a [Node2D].
@@ -35,7 +39,8 @@ func get_required_parent_class() -> String:
 
 func _enter_tree() -> void:
     super._enter_tree()
-    
+    if Engine.is_editor_hint():
+        return
     _connect_updated_anchor_signal()
 
 
@@ -64,8 +69,13 @@ func _connect_updated_anchor_signal() -> void:
 
 ## Connected to Autoloads signal on enter tree, called every time the anchor updates.
 func _on_updated_anchor(new_anchor: Marker3D) -> void:
-    (parent as Node3D).global_position = new_anchor.global_position
-    # TODO: Add interpolation
+    if animation_duration <= 0.0:
+        (parent as Node3D).global_position = new_anchor.global_position
+        (parent as Node3D).global_rotation = new_anchor.global_rotation
+    
+    var tween: Tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE).set_parallel()
+    tween.tween_property(parent, "global_position", new_anchor.global_position, animation_duration)
+    tween.tween_property(parent, "global_rotation", new_anchor.global_rotation, animation_duration)
 
 # endregion
 

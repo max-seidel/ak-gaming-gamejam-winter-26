@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://8kxgwwskow7p"
-path="res://.godot/imported/Coin1.blend-b0a4e36f0606c51954f8a7c82f612c8b.scn"
+uid="uid://cls7ce7oav8fe"
+path="res://.godot/imported/Rainforest.blend-2c2fbe37f11507e59da36d784b41e8d8.scn"
 
 [deps]
 
-source_file="res://assets/machine/Coin1.blend"
-dest_files=["res://.godot/imported/Coin1.blend-b0a4e36f0606c51954f8a7c82f612c8b.scn"]
+source_file="res://assets/table/Rainforest.blend"
+dest_files=["res://.godot/imported/Rainforest.blend-2c2fbe37f11507e59da36d784b41e8d8.scn"]
 
 [params]
 

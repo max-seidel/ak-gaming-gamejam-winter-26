@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://b8xji4wbp7nk7"]
+
+[resource]
+default_font_size = 18
+HeaderLarge/font_sizes/font_size = 120
+HeaderMedium/font_sizes/font_size = 70
+HeaderSmall/font_sizes/font_size = 40

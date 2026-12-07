@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ejq3ne2xj8eq"]
+
+[ext_resource type="Script" uid="uid://c6vii863j26wm" path="res://arcade/parcel.gd" id="1_043a3"]
+[ext_resource type="PackedScene" uid="uid://qqewhp0hyktc" path="res://assets/table/Parcel.blend" id="2_x77f2"]
+[ext_resource type="Texture2D" uid="uid://38nilt2l1kd1" path="res://assets/table/Rainforest.png" id="3_gf41t"]
+[ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="4_3v407"]
+[ext_resource type="Script" uid="uid://i81o0gkc43l5" path="res://util/component/hover_modulate_component.gd" id="5_x77f2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4u8t0"]
+size = Vector3(0.15008545, 0.099868774, 0.19915771)
+
+[node name="Parcel" type="RigidBody3D" unique_id=779539953]
+script = ExtResource("1_043a3")
+
+[node name="ParcelCollisionShape" type="CollisionShape3D" parent="." unique_id=2020775149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0002746582, 0.00045013428, 0.00033569336)
+shape = SubResource("BoxShape3D_4u8t0")
+
+[node name="ParcelGeometry" parent="." unique_id=920158068 instance=ExtResource("2_x77f2")]
+
+[node name="Sprite3D" type="Sprite3D" parent="ParcelGeometry" unique_id=1268290983]
+transform = Transform3D(-1.3113416e-09, 0, 0.03, 0, 0.03, 0, -0.03, 0, -1.3113416e-09, 0.07519019, 0, 0)
+texture = ExtResource("3_gf41t")
+
+[node name="DestroyOnClick" type="Node" parent="." unique_id=496316467]
+script = ExtResource("4_3v407")
+function_name = &"destroy_parcel"
+action_name = &"click"
+forward_on_pressed = false
+forward_on_released = true
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://cy8t677p74uul"
+
+[node name="HoverModulateComponent" type="Node" parent="." unique_id=1059574485 node_paths=PackedStringArray("search_nodes")]
+script = ExtResource("5_x77f2")
+modulate_color = Color(1, 0, 1, 1)
+search_nodes = [NodePath("../ParcelGeometry")]
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://i81o0gkc43l5"

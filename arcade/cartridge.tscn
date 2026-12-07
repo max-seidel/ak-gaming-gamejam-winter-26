@@ -1,3 +1,35 @@
-[gd_scene format=3 uid="uid://bdaqx00yle6m7"]
+[gd_scene format=3 uid="uid://de1vxpxghqlv8"]
 
-[node name="Cartridge" type="Node3D" unique_id=847945122]
+[ext_resource type="Script" uid="uid://ccvg8ugopekeo" path="res://arcade/cartridge.gd" id="1_gdl5s"]
+[ext_resource type="PackedScene" uid="uid://d2i2xdcayargb" path="res://assets/machine/cartridge.blend" id="1_vlfx1"]
+[ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="2_xdg71"]
+[ext_resource type="Script" uid="uid://6ewhegupi413" path="res://util/component/follow_mouse_component.gd" id="4_704n3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e41nt"]
+size = Vector3(0.019226074, 0.058273315, 0.08074951)
+
+[node name="Cartridge" type="RigidBody3D" unique_id=1731266796 node_paths=PackedStringArray("follow_mouse_component")]
+mass = 0.2
+can_sleep = false
+continuous_cd = true
+script = ExtResource("1_gdl5s")
+follow_mouse_component = NodePath("FollowMouseComponent")
+
+[node name="CartridgeCollisionShape" type="CollisionShape3D" parent="." unique_id=1827624952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004180908, -0.0049362183, 3.0517578e-05)
+shape = SubResource("BoxShape3D_e41nt")
+
+[node name="CartridgeGeometry" parent="." unique_id=1187935538 instance=ExtResource("1_vlfx1")]
+
+[node name="PickUpOnClick" type="Node" parent="." unique_id=102694659]
+script = ExtResource("2_xdg71")
+function_name = &"pick_up"
+action_name = &"click"
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://cy8t677p74uul"
+
+[node name="FollowMouseComponent" type="Node" parent="." unique_id=1927497980]
+script = ExtResource("4_704n3")
+ray_collision_mask = 65
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://6ewhegupi413"

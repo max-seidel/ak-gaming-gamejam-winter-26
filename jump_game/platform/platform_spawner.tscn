@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bc0q0igmcuw2l"]
+
+[ext_resource type="Script" uid="uid://cyedfmymmgkdq" path="res://jump_game/platform/platform_spawner.gd" id="1_ssodd"]
+
+[node name="PlatformSpawner" type="Node2D" unique_id=812702432 node_paths=PackedStringArray("from", "to", "despawn_marker")]
+script = ExtResource("1_ssodd")
+from = NodePath("FromMarker")
+to = NodePath("FromMarker/ToMarker")
+despawn_marker = NodePath("DespawnMarker")
+
+[node name="FromMarker" type="Marker2D" parent="." unique_id=1276575906]
+position = Vector2(-1055, -667)
+
+[node name="ToMarker" type="Marker2D" parent="FromMarker" unique_id=1476384920]
+position = Vector2(2096, 0)
+
+[node name="DespawnMarker" type="Marker2D" parent="." unique_id=2095156729]
+position = Vector2(0, 1748)

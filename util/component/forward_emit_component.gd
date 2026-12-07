@@ -44,7 +44,8 @@ func get_required_parent_class() -> String:
 
 func _enter_tree() -> void:
 	super._enter_tree()
-	
+	if Engine.is_editor_hint():
+		return
 	_connect_signals()
 
 

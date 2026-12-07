@@ -4,42 +4,84 @@
 [ext_resource type="Script" uid="uid://cctd70krpk32y" path="res://util/component/anchor_snap_component.gd" id="2_sl6cf"]
 [ext_resource type="Script" uid="uid://cs6iy1hbnjcx1" path="res://util/component/forward_emit_component.gd" id="3_vucn1"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uvxym"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_p86g1"]
+sky_material = SubResource("ProceduralSkyMaterial_uvxym")
+
+[sub_resource type="Environment" id="Environment_dubd4"]
+background_mode = 2
+sky = SubResource("Sky_p86g1")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5jh51"]
+size = Vector3(0.44232178, 0.2565918, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gtlb0"]
+size = Vector3(10.052261, 5.222595, 0.2553711)
+
 [node name="ArcadeScene" type="Node3D" unique_id=707654231]
 
-[node name="Machine3" type="CSGBox3D" parent="." unique_id=266657200]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47278005, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1881850099]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
 
-[node name="Machine4" type="CSGBox3D" parent="Machine3" unique_id=2090863233]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1661527745]
+environment = SubResource("Environment_dubd4")
+
+[node name="WorldSketch" type="Node3D" parent="." unique_id=829076238]
+
+[node name="Machine3" type="CSGBox3D" parent="WorldSketch" unique_id=266657200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47278005, 0)
+use_collision = true
+
+[node name="Machine4" type="CSGBox3D" parent="WorldSketch/Machine3" unique_id=2090863233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8759765, -0.107421875)
 size = Vector3(1, 0.8930664, 0.78515625)
 
-[node name="Machine3" type="CSGBox3D" parent="Machine3" unique_id=774637070]
+[node name="Machine3" type="CSGBox3D" parent="WorldSketch/Machine3" unique_id=774637070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017700195, 0.005493164, 0.4368286)
 operation = 2
 size = Vector3(0.7331543, 0.720459, 0.12634277)
 
-[node name="Desk" type="CSGBox3D" parent="." unique_id=1976215426]
+[node name="Desk" type="CSGBox3D" parent="WorldSketch" unique_id=1976215426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0244968, 0.41357422, 0)
+use_collision = true
 size = Vector3(1.6442261, 0.82714844, 1)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Desk" unique_id=1446709379]
+[node name="CSGBox3D2" type="CSGBox3D" parent="WorldSketch/Desk" unique_id=1446709379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.091552734, 0)
 operation = 2
 size = Vector3(1.3388672, 0.64404297, 1)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=972767406]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.036153, 0.8808379, -0.15136188)
+[node name="Computer" type="CSGBox3D" parent="WorldSketch/Desk" unique_id=972767406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011656284, 0.4672637, -0.15136188)
 size = Vector3(0.7357178, 0.13232422, 0.5291748)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=1736074789]
+[node name="CSGBox3D2" type="CSGBox3D" parent="WorldSketch/Desk/Computer" unique_id=1736074789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27472043, -0.05606079)
 size = Vector3(0.5703125, 0.46081543, 0.41705322)
 
+[node name="CSGBox3D" type="CSGBox3D" parent="WorldSketch" unique_id=591821314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(14.477539, 1, 7.6367188)
+
 [node name="PackageSpawner" type="Marker3D" parent="." unique_id=305052398]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6343927, 0.82676655, -0.033851385)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4295588, 1.3388152, -0.033851385)
 script = ExtResource("1_6e5cy")
 
+[node name="Area3D" type="Area3D" parent="PackageSpawner" unique_id=1264242897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.57784116, 0)
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PackageSpawner/Area3D" unique_id=1503070820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0093688965, 0.12976068, 0)
+shape = SubResource("BoxShape3D_5jh51")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=912022938]
+transform = Transform3D(1, 0, 0, 0, 0.87371606, 0.48643628, 0, -0.48643628, 0.87371606, 0, 1.0945201, 3.4268103)
 
 [node name="AnchorSnapComponent" type="Node" parent="Camera3D" unique_id=2075381926]
 script = ExtResource("2_sl6cf")
@@ -79,7 +121,23 @@ parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://cs6iy1hbnjcx1"
 
 [node name="CameraAnchor1" type="Marker3D" parent="." unique_id=1711040968]
-transform = Transform3D(0.8782131, 0, 0.4782696, 0, 1, 0, -0.4782696, 0, 0.8782131, 3.3135347, 0.6721575, 2.2886233)
+transform = Transform3D(0.90212417, 0, -0.4314766, 0, 1, 0, 0.4314766, 0, 0.90212417, 1.3303661, 1.2804921, 0.9814187)
 
 [node name="CameraAnchor2" type="Marker3D" parent="." unique_id=461892383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2570541, 2.7908533)
+
+[node name="FollowMouseWall" type="StaticBody3D" parent="." unique_id=984995313]
+collision_layer = 64
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FollowMouseWall" unique_id=222110018]
+transform = Transform3D(0.96234906, 0, 0.27181673, 0, 1, 0, -0.27181673, 0, 0.96234906, 2.092125, 0.16983032, -0.37231445)
+shape = SubResource("BoxShape3D_gtlb0")
+debug_fill = false
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="FollowMouseWall" unique_id=172919613]
+transform = Transform3D(0.9996686, 0, -0.025744766, 0, 1, 0, 0.025744766, 0, 0.9996686, 2.713369, 0.16983032, -0.19207707)
+shape = SubResource("BoxShape3D_gtlb0")
+debug_fill = false
+
+[connection signal="body_exited" from="PackageSpawner/Area3D" to="PackageSpawner" method="_on_cartridge_picked_up"]

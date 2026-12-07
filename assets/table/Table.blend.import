@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b2ye2n32fnym4"
-path="res://.godot/imported/PC.blend-e22562ade9cbb65804da5feed2c60c85.scn"
+uid="uid://cmp6u7oexo6ry"
+path="res://.godot/imported/Table.blend-9653c3da1ab0f360a12673adebeff7e8.scn"
 
 [deps]
 
-source_file="res://assets/machine/PC.blend"
-dest_files=["res://.godot/imported/PC.blend-e22562ade9cbb65804da5feed2c60c85.scn"]
+source_file="res://assets/table/Table.blend"
+dest_files=["res://.godot/imported/Table.blend-9653c3da1ab0f360a12673adebeff7e8.scn"]
 
 [params]
 

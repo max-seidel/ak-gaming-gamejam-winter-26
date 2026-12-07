@@ -374,6 +374,21 @@ layout_mode = 2
 layout_mode = 2
 value = 50.0
 
+[node name="HeaderLarge" type="Label" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2" unique_id=918572279]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "HeaderLarge"
+
+[node name="HeaderMedium" type="Label" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2" unique_id=1091419391]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "HeaderMedium"
+
+[node name="HeaderSmall" type="Label" parent="DefaultThemePreview/HBoxContainer/VBoxContainer2" unique_id=621479913]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "HeaderSmall"
+
 [node name="VBoxContainer3" type="VBoxContainer" parent="DefaultThemePreview/HBoxContainer" unique_id=1950828703]
 layout_mode = 2
 size_flags_horizontal = 3
