@@ -1,20 +1,62 @@
-extends Resource
+extends RigidBody3D
 class_name Cartridge
-## A [Cartridge] is a [Resource] that can be bought in the shop
-## It can then be ordered, slotted into the machine and applies a game mod. 
+## Represents the in world [Cartridge] that is picked up, dragged around and slotted into the machine. [br]
 
-var price
-var thumbnail = Sprite2D
-var texture3D = Texture3D
-var modifier = GameMod
+#region Member
 
-func on_open_shop() -> Sprite2D:
-	return thumbnail
-	
-func on_buy() -> void:
-	Game.modify_coin_count(-1*price)
-	#PackageSpawner.package_queue.append(self)
-	
-func on_inserted() -> void:
-	# game_script.modifiers.add(modifier)
+## The cartridge data
+@export var data: CartridgeData 
+
+## A child [FollowMouseComponent]
+@export var follow_mouse_component: FollowMouseComponent
+
+#endregion
+
+#region Node Notifications
+
+func _enter_tree() -> void:
+	set_cartridge(false)
+
+
+func _ready() -> void:
 	pass
+
+
+func _process(_delta: float) -> void:
+	pass
+
+
+func _input(event: InputEvent) -> void:
+	try_putting_down(event)
+
+#endregion
+
+#region Pick up / Set down
+
+func pick_up() -> void:
+	follow_mouse_component.is_following = true
+	freeze = true
+	# TODO: Taken from machine?
+
+
+func try_putting_down(event: InputEvent) -> void:
+	if event.is_action("click") and event.is_released():
+		put_down()
+
+
+func put_down() -> void:
+	follow_mouse_component.is_following = false
+	freeze = false
+	# TODO: Slots into machine?
+
+#endregion
+
+#region Cartridge movement
+
+# Enables or disables physics for the cartridge (usually until parcel is destroyed)
+func set_cartridge(enabled: bool) -> void:
+	visible = enabled
+	process_mode = PROCESS_MODE_ALWAYS if enabled else PROCESS_MODE_DISABLED
+	reset_physics_interpolation()
+
+#endregion

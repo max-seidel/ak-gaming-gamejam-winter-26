@@ -39,7 +39,25 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Case": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/keyboard_case.tres",
+"use_external/path": "uid://bm5hnvlf2ftc2"
+},
+"buttons": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/keyboard_buttons.tres",
+"use_external/path": "uid://cl5nyrbct8ol1"
+},
+"feet": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/keyboard_feet.tres",
+"use_external/path": "uid://cew7gqmbyqmeu"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true

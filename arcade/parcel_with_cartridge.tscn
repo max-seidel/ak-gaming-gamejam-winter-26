@@ -1,47 +1,17 @@
-[gd_scene format=3 uid="uid://bdaqx00yle6m7"]
+[gd_scene format=3 uid="uid://b8a8vag1lv5xu"]
 
-[ext_resource type="Script" uid="uid://cj5lxgcynos7h" path="res://arcade/cartridge3d.gd" id="1_xc6j3"]
-[ext_resource type="PackedScene" uid="uid://qqewhp0hyktc" path="res://assets/table/Parcel.blend" id="2_atss3"]
-[ext_resource type="Script" uid="uid://c6vii863j26wm" path="res://arcade/parcel.gd" id="3_xssa2"]
-[ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_click_component.gd" id="4_pa7d4"]
-[ext_resource type="Texture2D" uid="uid://38nilt2l1kd1" path="res://assets/table/Rainforest.png" id="5_arpti"]
-[ext_resource type="PackedScene" uid="uid://d2i2xdcayargb" path="res://assets/machine/cartridge.blend" id="6_56cyj"]
+[ext_resource type="Script" uid="uid://idq7esgtnt61" path="res://arcade/parcel_with_cartridge.gd" id="1_kl8i2"]
+[ext_resource type="PackedScene" uid="uid://ejq3ne2xj8eq" path="res://arcade/parcel.tscn" id="2_kl8i2"]
+[ext_resource type="PackedScene" uid="uid://de1vxpxghqlv8" path="res://arcade/cartridge.tscn" id="3_kl8i2"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4u8t0"]
-size = Vector3(0.15008545, 0.099868774, 0.19915771)
+[node name="ParcelWithCartridge" type="Node3D" unique_id=847945122 node_paths=PackedStringArray("parcel", "cartridge")]
+script = ExtResource("1_kl8i2")
+parcel = NodePath("Parcel")
+cartridge = NodePath("Cartridge")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_e41nt"]
-size = Vector3(0.019226074, 0.058273315, 0.08074951)
+[node name="Parcel" parent="." unique_id=779539953 node_paths=PackedStringArray("cartridge") instance=ExtResource("2_kl8i2")]
+cartridge = NodePath("../Cartridge")
 
-[node name="ParcelWithCartridge" type="Node3D" unique_id=847945122]
-script = ExtResource("1_xc6j3")
+[node name="Cartridge" parent="." unique_id=1731266796 instance=ExtResource("3_kl8i2")]
 
-[node name="Parcel" parent="." unique_id=992563095 instance=ExtResource("2_atss3")]
-script = ExtResource("3_xssa2")
-
-[node name="ParcelBody" type="RigidBody3D" parent="Parcel" unique_id=894989371]
-
-[node name="ParcelCollisionShape" type="CollisionShape3D" parent="Parcel/ParcelBody" unique_id=369609146]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0002746582, 0.00045013428, 0.00033569336)
-shape = SubResource("BoxShape3D_4u8t0")
-
-[node name="ForwardClickComponent" type="Node" parent="Parcel/ParcelBody" unique_id=559582216 node_paths=PackedStringArray("call_receiver")]
-script = ExtResource("4_pa7d4")
-call_receiver = NodePath("../..")
-function_name = &"destroy_parcel"
-parent_path = NodePath("..")
-metadata/_custom_type_script = "uid://cy8t677p74uul"
-
-[node name="Sprite3D" type="Sprite3D" parent="Parcel" unique_id=2100838626]
-transform = Transform3D(-1.3113416e-09, 0, 0.03, 0, 0.03, 0, -0.03, 0, -1.3113416e-09, 0.07519019, 0, 0)
-texture = ExtResource("5_arpti")
-
-[node name="Cartridge" parent="." unique_id=876120945 instance=ExtResource("6_56cyj")]
-
-[node name="CartridgeBody" type="RigidBody3D" parent="Cartridge" unique_id=519112456]
-
-[node name="CartridgeCollisionShape" type="CollisionShape3D" parent="Cartridge/CartridgeBody" unique_id=1192492705]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004180908, -0.0049362183, 3.0517578e-05)
-shape = SubResource("BoxShape3D_e41nt")
-
-[connection signal="input_event" from="Parcel/ParcelBody" to="." method="_on_package_clicked"]
+[connection signal="input_event" from="Parcel" to="." method="_on_package_clicked"]

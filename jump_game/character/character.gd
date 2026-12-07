@@ -2,7 +2,7 @@ class_name Character
 extends CharacterBody2D
 ## The character for the 2d jumping game. Its movement.
 
-# region Members
+#region Members
 
 @export var jump_velocity: float = 1000.0
 @export var sideways_acceleration: float = 50.0
@@ -10,7 +10,7 @@ extends CharacterBody2D
 
 @export var kill_zone: Marker2D
 
-# endregion
+#endregion
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 	check_game_over()
 
 
-# region Movement
+#region Movement
 
 ## Called every time the character touches the floor. Jumps back up.
 func jump() -> void:
@@ -41,15 +41,15 @@ func move_sideways() -> void:
 	else:
 		velocity.x = clampf(velocity.x + direction * sideways_acceleration, -sideways_max_velocity, sideways_max_velocity)
 
-# endregion
+#endregion
 
-# region Control flow
+#region Control flow
 
-## Called every physics frame to check weather the character has reached the kill zone.
+## Called every physics frame to check Whether the character has reached the kill zone.
 func check_game_over() -> void:
 	if global_position.y < kill_zone.global_position.y:
 		return
 	
 	Game.trigger_game_over()
 
-# region
+#region

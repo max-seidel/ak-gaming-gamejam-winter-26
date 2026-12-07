@@ -1,7 +1,7 @@
 # class_name Game
 extends Node
 
-# region members
+#region members
 
 ## The amount of coins the player has
 signal coin_count_changed(new_coin_count: int)
@@ -18,16 +18,16 @@ var _max_coin_count: int = 999
 ## Emits once player dies
 signal game_over()
 
-## Weather the player has died
+## Whether the player has died
 var is_game_over: bool = false
 
 
-## The score the player achived in the current or most recent
+## The score the player achieved in the current or most recent
 var score: float
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
 	pass
@@ -39,9 +39,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-# endregion
+#endregion
 
-# region coins
+#region coins
 
 ## Add or subtract coins from players account. Returns false if the transaction failed. [br]
 ## for example, use [code]Game.modify_coin_count(-5)[/code] to subtract [code]5[/code] coins from the players account.
@@ -63,9 +63,9 @@ func set_coin_count(new_coin_count: int) -> void:
 
 	_coin_count = new_coin_count
 
-# endregion
+#endregion
 
-# region Game Over
+#region Game Over
 
 ## Handles game over
 func trigger_game_over() -> void:
@@ -77,4 +77,4 @@ func trigger_game_over() -> void:
 	
 	print("Game Over")
 
-# endregion
+#endregion

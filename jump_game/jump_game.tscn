@@ -58,4 +58,6 @@ follow = NodePath("../../Character")
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://u81uekatcjym"
 
-[node name="GameOverScreen" parent="." unique_id=730849637 instance=ExtResource("6_ebfvk")]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=292884457]
+
+[node name="GameOverScreen" parent="CanvasLayer" unique_id=730849637 instance=ExtResource("6_ebfvk")]

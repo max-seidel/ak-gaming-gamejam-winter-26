@@ -3,7 +3,7 @@ extends Component
 class_name ForwardEmitComponent
 ## A [Component] that listens for a signal emitted by its [member parent], and forwards it to a signal provided by an autoload.
 
-# region Member
+#region Member
 
 ## The name of the Autoload that holds the signal that is being connected to, to listen for anchor updates.
 @export var autoload_name: StringName :
@@ -38,13 +38,14 @@ func get_required_parent_class() -> String:
 ## The parameter forwarded through the signal
 @export var param: Variant
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
 	super._enter_tree()
-	
+	if Engine.is_editor_hint():
+		return
 	_connect_signals()
 
 
@@ -55,9 +56,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-# endregion
+#endregion
 
-# region Connect Signals
+#region Connect Signals
 
 ## Connects the Autoloads signal to [method ]
 func _connect_signals() -> void:
@@ -70,9 +71,9 @@ func _connect_signals() -> void:
 
 	var parsed_param: Variant = param if not param is NodePath else get_node(param)
 	parent.connect(parent_signal_name, Signal(_autoload, autoload_signal_name).emit.bind(parsed_param))
-# endregion
+#endregion
 
-# region Editor warnings
+#region Editor warnings
 
 ## Issues a warning for the Scene Tree if the [Component] has not [member parent_path] assigned
 func _get_configuration_warnings() -> PackedStringArray:
@@ -85,4 +86,4 @@ func _get_configuration_warnings() -> PackedStringArray:
 		warnings.append("parent_signal_name is not set")
 	return warnings
 
-# endregion
+#endregion

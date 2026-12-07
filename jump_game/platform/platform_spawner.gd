@@ -3,7 +3,7 @@ class_name PlatformSpawner
 ## Responsible for spawning platforms randomly between [member from] and [member to]. [br]
 ## Follows (bumped up) the [member character].
 
-# region Members
+#region Members
 
 ## Forms a line with [member to], along which platforms get spawned randomly.
 @export var from: Marker2D
@@ -33,9 +33,9 @@ var platform_spawning_interval: float = 30
 ## The probability with which a [Platform] is spawned on a spawn attempt
 var platform_spawning_probability: float = 0.8
 
-# endregion Members
+#endregion Members
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
 	pass
@@ -53,9 +53,9 @@ func _physics_process(delta: float) -> void:
 	_attempt_platform_spawning()
 	_attempt_freeing_platform()
 
-# endregion
+#endregion
 
-# region Platform pool
+#region Platform pool
 
 ## Call to add a new [Platform] to the pool with a certain relative [param weight]
 func add_platform_to_pool(platform: Platform, weight: float) -> void:
@@ -69,9 +69,9 @@ func remove_platform_from_pool(platform: Platform) -> void:
 	_platform_pool.pop_at(platform_index)
 	_platform_pool_weight.pop_at(platform_index)
 
-# endregion
+#endregion
 
-# region Platform spawning
+#region Platform spawning
 
 ## Is called initially every physics frame, then until [member _spawn_height] reaches [member from.y]
 func _attempt_platform_spawning() -> void:
@@ -112,4 +112,4 @@ func _free_platform(platform: Platform) -> void:
 	platforms.erase(platform)
 	platform.queue_free()
 
-# endregion
+#endregion

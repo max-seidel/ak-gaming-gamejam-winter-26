@@ -39,7 +39,20 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Mouse": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/mouse.tres",
+"use_external/path": "uid://cviwk6w63p51y"
+},
+"Wheel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/mousewheel.tres",
+"use_external/path": "uid://d2gof167shjyp"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true

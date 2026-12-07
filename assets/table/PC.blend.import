@@ -39,7 +39,20 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Case": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/pc_case.tres",
+"use_external/path": "uid://c2h1waxbi65oo"
+},
+"Screen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/pc_screen.tres",
+"use_external/path": "uid://b30p3hriqxdml"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true

@@ -3,7 +3,7 @@ extends Component
 class_name AnchorSnapComponent
 ## A [Component] that snaps (or interpolates) its [member parent] towards a [Marker3D], provided by an autoloads signal.
 
-# region Member
+#region Member
 
 ## The name of the Autoload that holds the signal that is being connected to, to listen for anchor updates.
 @export var autoload_name: StringName :
@@ -33,13 +33,14 @@ var _autoload: Node :
 func get_required_parent_class() -> String:
     return "Node3D"
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
     super._enter_tree()
-    
+    if Engine.is_editor_hint():
+        return
     _connect_updated_anchor_signal()
 
 
@@ -50,9 +51,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
     pass
 
-# endregion
+#endregion
 
-# region Anchor Signal
+#region Anchor Signal
 
 ## Connects the Autoloads signal to [method ]
 func _connect_updated_anchor_signal() -> void:
@@ -62,9 +63,9 @@ func _connect_updated_anchor_signal() -> void:
     
     _autoload.connect(updated_anchor_signal_name, _on_updated_anchor)
 
-# endregion
+#endregion
 
-# region Anchor Snapping
+#region Anchor Snapping
 
 ## Connected to Autoloads signal on enter tree, called every time the anchor updates.
 func _on_updated_anchor(new_anchor: Marker3D) -> void:
@@ -76,9 +77,9 @@ func _on_updated_anchor(new_anchor: Marker3D) -> void:
     tween.tween_property(parent, "global_position", new_anchor.global_position, animation_duration)
     tween.tween_property(parent, "global_rotation", new_anchor.global_rotation, animation_duration)
 
-# endregion
+#endregion
 
-# region Editor warnings
+#region Editor warnings
 
 ## Issues a warning for the Scene Tree if the [Component] has not [member parent_path] assigned
 func _get_configuration_warnings() -> PackedStringArray:
@@ -89,4 +90,4 @@ func _get_configuration_warnings() -> PackedStringArray:
         warnings.append("updated_anchor_signal_name is not set")
     return warnings
 
-# endregion
+#endregion

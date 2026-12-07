@@ -3,7 +3,7 @@ extends OnPressedActionComponent
 class_name OnPressedQuitGameComponent
 ## A [OnPressedActionComponent] that quits the game when the [BaseButton] is pressed.
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
     super._enter_tree()
@@ -19,20 +19,20 @@ func _process(_delta: float) -> void:
     super._process(_delta)
     pass
 
-# endregion
+#endregion
 
-# region Button Pressed Signal
+#region Button Pressed Signal
 
 ## Called when the [BaseButton] is pressed. Quits the game.
 func on_button_pressed() -> void:
     quit_game()
 
-# endregion
+#endregion
 
-# region Quit Game
+#region Quit Game
 
 ## Quits the game.
 func quit_game() -> void:
     get_tree().quit()
 
-# endregion
+#endregion

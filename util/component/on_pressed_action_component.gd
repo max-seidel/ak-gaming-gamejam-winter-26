@@ -5,15 +5,15 @@ class_name OnPressedActionComponent
 ## A base class for components, child to any [BaseButton].
 ## Allows implementing specific actions when the [BaseButton] is pressed.
 
-# region Members
+#region Members
 
 ## Enforces the [Component]'s parent to be a [BaseButton].
 func get_required_parent_class() -> String:
     return "BaseButton"
 
-# endregion
+#endregion
 
-# region Node Notifications
+#region Node Notifications
 
 func _enter_tree() -> void:
     super._enter_tree()
@@ -29,9 +29,9 @@ func _process(_delta: float) -> void:
     super._process(_delta)
     pass
 
-# endregion
+#endregion
 
-# region Button Pressed Signal
+#region Button Pressed Signal
 
 ## Connect the [BaseButton] pressed signal, calling [on_button_pressed] when the signal is emitted.
 func connect_button_pressed_signal() -> void:
@@ -44,4 +44,4 @@ func connect_button_pressed_signal() -> void:
 func on_button_pressed() -> void:
     pass
 
-# endregion
+#endregion
