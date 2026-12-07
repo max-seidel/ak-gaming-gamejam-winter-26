@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bs7g6a8chdlak"]
+
+[ext_resource type="Theme" uid="uid://b8xji4wbp7nk7" path="res://ui/theme/jump_game_theme.tres" id="1_kv1lo"]
+[ext_resource type="Script" uid="uid://3hxi3sjd40k5" path="res://jump_game/ui/jump_game_hud.gd" id="2_oihb7"]
+[ext_resource type="Texture2D" uid="uid://bex37kohqgfsq" path="res://icon.svg" id="2_v413o"]
+
+[node name="JumpGameHUD" type="MarginContainer" unique_id=128618327 node_paths=PackedStringArray("score_label", "coin_label")]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 136.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme = ExtResource("1_kv1lo")
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("2_oihb7")
+score_label = NodePath("ScoreLabel")
+coin_label = NodePath("HBoxContainer/CoinLabel")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=846168279]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"HeaderMedium"
+text = "0"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=128700889]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 20
+
+[node name="CoinLabel" type="Label" parent="HBoxContainer" unique_id=1507534598]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "0"
+
+[node name="CoinIcon" type="TextureRect" parent="HBoxContainer" unique_id=660918206]
+layout_mode = 2
+texture = ExtResource("2_v413o")
+expand_mode = 3

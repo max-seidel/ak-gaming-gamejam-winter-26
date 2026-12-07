@@ -6,6 +6,10 @@ extends Node
 ## The amount of coins the player has
 signal coin_count_changed(new_coin_count: int)
 
+## The current score of the player has changed
+signal score_changed(new_score: int)
+
+## The amount of coins the player has
 var _coin_count: int = 0 :
 	set(new_coin_count):
 		_coin_count = new_coin_count
@@ -19,11 +23,16 @@ var _max_coin_count: int = 999
 signal game_over()
 
 ## Whether the player has died
-var is_game_over: bool = false
-
+var is_game_over: bool = true:
+	set(f):
+		is_game_over = f
+		print("game over: ", is_game_over)
 
 ## The score the player achieved in the current or most recent
-var score: float
+var score: float:
+	set(new_score):
+		score = new_score
+		score_changed.emit(score)
 
 #endregion
 
@@ -42,6 +51,11 @@ func _process(_delta: float) -> void:
 #endregion
 
 #region coins
+
+## Returns [member _coin_count]
+func get_coin_count() -> int:
+	return _coin_count
+
 
 ## Add or subtract coins from players account. Returns false if the transaction failed. [br]
 ## for example, use [code]Game.modify_coin_count(-5)[/code] to subtract [code]5[/code] coins from the players account.
@@ -62,6 +76,12 @@ func set_coin_count(new_coin_count: int) -> void:
 		return
 
 	_coin_count = new_coin_count
+
+
+## Called when game reloads, disables Game over
+func reload_jump_game() -> void:
+	is_game_over = false
+	score = 0
 
 #endregion
 

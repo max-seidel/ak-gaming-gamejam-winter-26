@@ -10,9 +10,25 @@ extends CharacterBody2D
 
 @export var kill_zone: Marker2D
 
+## If true this character no longer executes physics process
+var _is_dead: bool = false
+
 #endregion
 
-func _physics_process(delta: float) -> void:
+#region Node Notifications
+
+func _enter_tree() -> void:
+	GlobalEventBus.reload_jump_game.connect(kill_player)
+
+
+func _process(delta: float) -> void:
+	pass
+
+
+func _physics_process(delta: float) -> void:	
+	if Game.is_game_over or _is_dead:
+		return
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
@@ -25,6 +41,7 @@ func _physics_process(delta: float) -> void:
 	
 	check_game_over()
 
+#endregion
 
 #region Movement
 
@@ -49,7 +66,15 @@ func move_sideways() -> void:
 func check_game_over() -> void:
 	if global_position.y < kill_zone.global_position.y:
 		return
-	
 	Game.trigger_game_over()
 
 #region
+
+#region Game Over
+
+
+## Called on game_over, kills character
+func kill_player() -> void:
+	_is_dead = true
+
+#endregion

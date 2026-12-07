@@ -2,6 +2,10 @@
 
 [resource]
 default_font_size = 18
+Button/font_sizes/font_size = 16
 HeaderLarge/font_sizes/font_size = 120
 HeaderMedium/font_sizes/font_size = 70
 HeaderSmall/font_sizes/font_size = 40
+LargeButton/base_type = &"Button"
+LargeButton/constants/align_to_largest_stylebox = 0
+LargeButton/font_sizes/font_size = 40

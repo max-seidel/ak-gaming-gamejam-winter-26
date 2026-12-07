@@ -3,9 +3,10 @@ class_name CartridgeData
 ## [CartridgeData] is a [Resource] that can be bought in the shop
 ## It then appears, attached to a [Cartridge] and can be slotted into the machine and applies a game mod. 
 
+var name: String
 var price: int
 var thumbnail: Sprite2D
-var texture3D: Texture3D
+var texture3D: Sprite2D
 var modifier: GameMod
 
 func on_open_shop() -> Sprite2D:

@@ -1,5 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dko05iek254qm"]
 
 [resource]
-albedo_color = Color(0.9059502, 3.080368e-06, 0.5013883, 1)
+transparency = 1
+albedo_color = Color(0.7411765, 0, 0.40784314, 1)
 roughness = 0.45

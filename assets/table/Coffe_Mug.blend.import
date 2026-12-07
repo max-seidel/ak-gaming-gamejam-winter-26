@@ -48,8 +48,8 @@ _subresources={
 },
 "Inside": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/material/mug_inside.tres",
-"use_external/path": "uid://cg1x4gepehr5g"
+"use_external/fallback_path": "res://assets/material/mus_inside.tres",
+"use_external/path": "uid://c6pf1u1v6h1e4"
 },
 "Mug": {
 "use_external/enabled": true,

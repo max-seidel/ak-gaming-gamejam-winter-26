@@ -6,4 +6,7 @@ extends Node
 ## Emitted when the anchor the current camera is meant to be at changes.
 signal updated_camera_anchor(new_anchor: Marker3D)
 
+## Emitted when jump game is told to reload
+signal reload_jump_game()
+
 #endregion

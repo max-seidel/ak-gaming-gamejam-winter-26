@@ -12,7 +12,7 @@ class_name GameOverScreen
 #region Node Notifications
 
 func _enter_tree() -> void:
-	visible = false
+	visible = Game.is_game_over
 	Game.game_over.connect(_on_game_over)
 
 

@@ -61,6 +61,8 @@ jump_game_right={
 
 [physics]
 
+jolt_physics_3d/simulation/velocity_steps=16
+jolt_physics_3d/simulation/position_steps=4
 2d/default_gravity=1500.0
 common/physics_interpolation=true
 

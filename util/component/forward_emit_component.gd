@@ -70,7 +70,10 @@ func _connect_signals() -> void:
 		return
 
 	var parsed_param: Variant = param if not param is NodePath else get_node(param)
-	parent.connect(parent_signal_name, Signal(_autoload, autoload_signal_name).emit.bind(parsed_param))
+	if parsed_param == null:
+		parent.connect(parent_signal_name, Signal(_autoload, autoload_signal_name).emit)
+	else:
+		parent.connect(parent_signal_name, Signal(_autoload, autoload_signal_name).emit.bind(parsed_param))
 #endregion
 
 #region Editor warnings
