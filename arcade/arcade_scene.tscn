@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://6r8cottqbj7n" path="res://arcade/package_spawner.gd" id="1_6e5cy"]
 [ext_resource type="Script" uid="uid://cctd70krpk32y" path="res://util/component/anchor_snap_component.gd" id="2_sl6cf"]
-[ext_resource type="Script" uid="uid://cn5n83wkehy6w" path="res://arcade/cartridge_data.gd" id="2_uvxym"]
+[ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="2_uvxym"]
 [ext_resource type="Script" uid="uid://cs6iy1hbnjcx1" path="res://util/component/forward_emit_component.gd" id="3_vucn1"]
+[ext_resource type="PackedScene" uid="uid://ylgugm5a2tac" path="res://jump_game/jump_game.tscn" id="5_p86g1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uvxym"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -15,17 +16,6 @@ sky_material = SubResource("ProceduralSkyMaterial_uvxym")
 [sub_resource type="Environment" id="Environment_dubd4"]
 background_mode = 2
 sky = SubResource("Sky_p86g1")
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_p86g1"]
-_surfaces = [{
-"aabb": AABB(-7.2387695, -1.47278, -3.8183594, 14.477539, 2.7952898, 7.6367188),
-"attribute_data": PackedByteArray("AACAPwAAgD8AAIA/YPzePAAAAABg/N48AGBiPwDQWj8AwBo+ANBaPwAAgD8dCHk/AAAAAAAAgD8dCHk/AACAPx0IeT8AAAAAAGBiPwDQWj8AAIA/HQh5PwAAgD8AAAAAAAAAAAAAAAAAAAAAAABJPx0IeT8AAAAAAAAAAAAAST8AAAAAAACAPx0IeT8AAAAAAGBiPwDQWj8AAIA/AAAAAABgYj8AgAk+AGBiPwCACT4AAIA/AAAAAADAGj4AgAk+AABcPgAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAgD8dCHk/AACAPx0IeT8AAAAAAMAaPgDQWj8AAAAAHQh5PwAAgD8dCHk/AMAaPgDQWj8AAAAAAAAAAAAAAAAdCHk/AACAPwAAgD8AAAAAYPzePAAAAAAAAIA/AAAAAAAAgD8dCHk/AAAAAAAAAAAAAFw+AAAAAAAAXD4dCHk/AAAAAAAAAAAAAAAAAMAaPgDQWj8AwBo+AIAJPgAAAAAAAAAAAABcPgAAgD8AAFw+AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAADAGj4AgAk+AACAP13NoT0AAAAAXc2hPQAAgD8AAIA/VMZrPwAAAAAAAAAAAAAAAAAAAAAAAIA/VMZrPwAAAAAAAAAAAACAP1TGaz8AAIA/AACAP1TGaz8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/VMZrPwAAgD9Uxms/AAAAAAAAAAAAAIA/AACAPwAAgD8AAAAAXc2hPQAAAAAAAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAP1TGaz8AAAAAAAAAAAAAAABUxms/AAAAAAAAgD9Uxms/AAAAAAAAAAAAAAAAAACAPwAAAAAAAIA/AACAPwAAAAAAAAAAAACAPwAAAAAAAIA/AACAPwAAAAAAAAAAAACAPwAAAAAAAIA/AACAPwAAAAAAAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AACAPwAAAAAAAIA/AACAPwAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAgD/ZwhA/XtcIPwAAAAAAAIA/AACAPwAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAgD8AAIA/AAAAANnCED9e1wg/AACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD/ZwhA/XtcIP0563j5e1wg/AAAAAAAAgD9Oet4+XtcIP0563j5EUe4+AACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/AACAPwAAAADZwhA/RFHuPtnCED9e1wg/AACAPwAAAABOet4+RFHuPtnCED9EUe4+AACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAgD9Oet4+RFHuPgAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAE563j5EUe4+"),
-"format": 34359738391,
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 168,
-"vertex_data": PackedByteArray("AAAAvwAAAD8AAAC/AAAAvzoQ8r4AAAC/AAAAPzoQ8r4AAAC/AMDEvgCgtb4AAAA/AKCyPgCgtb4AAAA/AAAAvzoQ8r4AAAA/AAAAvwAAAD8AAAA/AAAAvzoQ8r4AAAA/AAAAvzoQ8r4AAAC/AMDEvgCgtb4AAAA/AAAAvzoQ8r4AAAA/AAAAvwAAAD8AAAA/AAAAvwAAAD8AAAC/AAAAvwAAAD8AAJI+AAAAvzoQ8r4AAAC/AAAAvwAAAD8AAJI+AAAAvwAAAD8AAAA/AAAAvzoQ8r4AAAC/AMDEvgCgtb4AAAA/AAAAvwAAAD8AAAA/AMDEvgBAuz4AAAA/AMDEvgBAuz4AAAA/AAAAvwAAAD8AAAA/AKCyPgBAuz4AAAA/AAAAvwAAAD8AAJI+AAAAPwAAAD8AAAA/AAAAvwAAAD8AAAA/AAAAPwAAAD8AAAC/AAAAPzoQ8r4AAAC/AAAAPzoQ8r4AAAA/AKCyPgCgtb4AAAA/AAAAPzoQ8r4AAAA/AAAAvzoQ8r4AAAA/AKCyPgCgtb4AAAA/AAAAPwAAAD8AAAA/AAAAPzoQ8r4AAAA/AAAAvwAAAD8AAAC/AAAAPzoQ8r4AAAC/AAAAPwAAAD8AAAC/AAAAPwAAAD8AAAC/AAAAPzoQ8r4AAAA/AAAAPwAAAD8AAJI+AAAAPwAAAD8AAJI+AAAAPzoQ8r4AAAA/AAAAPwAAAD8AAAA/AKCyPgCgtb4AAAA/AKCyPgBAuz4AAAA/AAAAPwAAAD8AAAA/AAAAvwAAAD8AAJI+AAAAPwAAAD8AAJI+AAAAPwAAAD8AAAA/AAAAvwAAAD8AAAA/AAAAPwAAAD8AAAA/AKCyPgBAuz4AAAA/AAAAvwAAAD8AAAC/AAAAPwAAAD8AAAC/AAAAvwBIqT8AAAC/AAAAvwAAAD8AAAC/AAAAvwBIqT8AAAC/AAAAvwBIqT8AAJI+AAAAvwAAAD8AAAC/AAAAvwBIqT8AAJI+AAAAvwAAAD8AAJI+AAAAvwAAAD8AAJI+AAAAvwBIqT8AAJI+AAAAPwBIqT8AAJI+AAAAvwBIqT8AAAC/AAAAPwBIqT8AAJI+AAAAvwBIqT8AAJI+AAAAPwAAAD8AAAC/AAAAPwAAAD8AAJI+AAAAPwBIqT8AAAC/AAAAvwBIqT8AAAC/AAAAPwAAAD8AAAC/AAAAPwBIqT8AAAC/AAAAvwBIqT8AAAC/AAAAPwBIqT8AAAC/AAAAPwBIqT8AAJI+AAAAvwAAAD8AAJI+AAAAPwBIqT8AAJI+AAAAPwAAAD8AAJI+AAAAPwBIqT8AAAC/AAAAPwAAAD8AAJI+AAAAPwBIqT8AAJI+AMDEvgCgtb4AUL8+AKCyPgCgtb4AUL8+AMDEvgCgtb4AAAA/AMDEvgCgtb4AUL8+AMDEvgCgtb4AAAA/AMDEvgBAuz4AUL8+AMDEvgCgtb4AUL8+AMDEvgBAuz4AUL8+AKCyPgCgtb4AUL8+AMDEvgCgtb4AAAA/AMDEvgBAuz4AAAA/AMDEvgBAuz4AUL8+AMDEvgBAuz4AUL8+AMDEvgBAuz4AAAA/AKCyPgBAuz4AAAA/AMDEvgCgtb4AAAA/AKCyPgCgtb4AUL8+AKCyPgCgtb4AAAA/AKCyPgCgtb4AUL8+AKCyPgBAuz4AAAA/AKCyPgCgtb4AAAA/AMDEvgBAuz4AUL8+AKCyPgBAuz4AUL8+AKCyPgCgtb4AUL8+AKCyPgCgtb4AUL8+AKCyPgBAuz4AUL8+AKCyPgBAuz4AAAA/AMDEvgBAuz4AUL8+AKCyPgBAuz4AAAA/AKCyPgBAuz4AUL8+AKTnwA6EvL8AYHTAAKTnwDoQ8r4AYHTAAKTnwA6EvL8AYHRAAKTnwDoQ8r4AYHTAAAAAvzoQ8r4AAAC/AKTnwDoQ8r4AYHRAAKTnwA6EvL8AYHTAAKTnQA6EvL8AYHTAAKTnwDoQ8r4AYHTAAKTnwA6EvL8AYHTAAKTnwA6EvL8AYHRAAKTnQA6EvL8AYHTAAKTnwDoQ8r4AYHTAAKTnQDoQ8r4AYHTAAAAAvzoQ8r4AAAC/AKTnwA6EvL8AYHRAAKTnwDoQ8r4AYHTAAKTnwDoQ8r4AYHRAAKTnwA6EvL8AYHRAAKTnwDoQ8r4AYHRAAKTnQDoQ8r4AYHRAAKTnwDoQ8r4AYHRAAAAAvzoQ8r4AAAC/AAAAvzoQ8r4AAAA/AKTnwDoQ8r4AYHRAAAAAvzoQ8r4AAAA/AAAAPzoQ8r4AAAA/AKTnwDoQ8r4AYHTAAKTnQA6EvL8AYHTAAKTnQDoQ8r4AYHTAAKTnQDoQ8r4AYHTAAAAAPzoQ8r4AAAC/AAAAvzoQ8r4AAAC/AKTnQDoQ8r4AYHTAAAAAPzoQ8r4AAAA/AAAAPzoQ8r4AAAC/AKTnQA6EvL8AYHTAAKTnQDoQ8r4AYHRAAKTnQDoQ8r4AYHTAAKTnwA6EvL8AYHRAAKTnQA6EvL8AYHRAAKTnQA6EvL8AYHTAAKTnwA6EvL8AYHRAAKTnQDoQ8r4AYHRAAKTnQA6EvL8AYHRAAKTnwDoQ8r4AYHRAAAAAPzoQ8r4AAAA/AKTnQDoQ8r4AYHRAAKTnQA6EvL8AYHTAAKTnQA6EvL8AYHRAAKTnQDoQ8r4AYHRAAKTnQDoQ8r4AYHTAAKTnQDoQ8r4AYHRAAAAAPzoQ8r4AAAA//////wAA/z//////AAD/P/////8AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//////wAA/z//////AAD/P/////8AAP8/////f/9//n////9//3/+f////3//f/5/////f/9//n////9//3/+f////3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5//3//////////f/////////9/////////////f/9/AID///9//38AgP///3//fwCA/3//fwAA/7//f/9/AAD/v/9//38AAP+/////f/9/AID///9//38AgP///3//fwCA/38AAP//////fwAA//////9/AAD//////3//////////f/////////9/////////AAD/f/9/AIAAAP9//38AgAAA/3//fwCA/3//fwAA/7//f/9/AAD/v/9//38AAP+/AAD/f/9/AIAAAP9//38AgAAA/3//fwCA/38AAP//////fwAA//////9/AAD/////AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//////AAD/f///AAAAAP9///8AAAAA/////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//////AAD/f///AAAAAP9///8AAAAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3///wAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAAAAP9///8AAAAA/////wAA/z//////AAD/P/////8AAP8//3///wAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAAAAP9///8AAAAA////f/9//n////9//3/+f////3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//3///wAAAAD/f///AAAAAP9//////wAA////f/9//n////9//3/+f////3//f/5//3///wAAAAD/f/////8AAP9///8AAAAA")
-}]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvxym"]
 albedo_color = Color(0.2592937, 0.2592937, 0.2592937, 1)
@@ -46,6 +36,8 @@ _surfaces = [{
 "vertex_count": 180,
 "vertex_data": PackedByteArray("AHZSvwDA074AAAC/AGArvwDA074AAAC/AGArvwAAbD4AAAC/AHZSvwDA074AAAC/AGArvwDA074AAAA/AGArvwDA074AAAC/AHZSvwDA074AAAC/AHZSvwDA0z4AAAC/AHZSvwDA074AAAA/AHZSvwDA074AAAC/AGArvwAAbD4AAAC/AHZSvwDA0z4AAAC/AHZSvwDA074AAAC/AHZSvwDA074AAAA/AGArvwDA074AAAA/AHZSvwDA074AAAA/AGArvwAAbD4AAAA/AGArvwDA074AAAA/AHZSvwDA074AAAA/AHZSvwDA0z4AAAC/AHZSvwDA0z4AAAA/AHZSvwDA074AAAA/AHZSvwDA0z4AAAA/AGArvwAAbD4AAAA/AHZSvwDA0z4AAAC/MGC2vgDA0z5O99S+MGC2vgDA0z7I4uc9AGArvwAAbD4AAAC/AHZSPwDA0z4AAAC/AHZSvwDA0z4AAAC/AHZSvwDA0z4AAAC/0E/CPgDA0z5O99S+MGC2vgDA0z5O99S+AHZSvwDA0z4AAAC/MGC2vgDA0z7I4uc9AHZSvwDA0z4AAAA/AHZSvwDA0z4AAAA/MGC2vgDA0z7I4uc90E/CPgDA0z7I4uc9AGArvwAAbD4AAAA/AHZSvwDA0z4AAAA/AGArPwAAbD4AAAA/AGArPwDA074AAAC/AHZSPwDA074AAAC/AGArPwAAbD4AAAC/AGArPwDA074AAAC/AHZSPwDA074AAAA/AHZSPwDA074AAAC/AHZSPwDA074AAAC/AHZSPwDA0z4AAAC/AGArPwAAbD4AAAC/AHZSPwDA074AAAC/AHZSPwDA0z4AAAA/AHZSPwDA0z4AAAC/AGArPwDA074AAAC/AGArPwDA074AAAA/AHZSPwDA074AAAA/AHZSPwDA074AAAC/AHZSPwDA074AAAA/AHZSPwDA0z4AAAA/AGArPwDA074AAAA/AGArPwAAbD4AAAA/AHZSPwDA074AAAA/AHZSPwDA074AAAA/AGArPwAAbD4AAAA/AHZSPwDA0z4AAAA/AHZSvwDA0z4AAAC/AHZSPwDA0z4AAAC/0E/CPgDA0z5O99S+AGArvwAAbD4AAAC/AGArPwAAbD4AAAC/AHZSPwDA0z4AAAC/AHZSPwDA0z4AAAC/0E/CPgDA0z7I4uc90E/CPgDA0z5O99S+AHZSvwDA0z4AAAA/0E/CPgDA0z7I4uc9AHZSPwDA0z4AAAA/AHZSvwDA0z4AAAA/AHZSPwDA0z4AAAA/AGArPwAAbD4AAAA/AHZSPwDA0z4AAAC/AHZSPwDA0z4AAAA/0E/CPgDA0z7I4uc9AGArvwDA074AAAC/AGArvwDA074AAAA/AGArvwAAbD4AAAC/AGArvwDA074AAAA/AGArvwAAbD4AAAA/AGArvwAAbD4AAAC/AGArvwAAbD4AAAC/AGArvwAAbD4AAAA/AGArPwAAbD4AAAA/AGArvwAAbD4AAAC/AGArPwAAbD4AAAA/AGArPwAAbD4AAAC/AGArPwDA074AAAC/AGArPwAAbD4AAAC/AGArPwAAbD4AAAA/AGArPwDA074AAAC/AGArPwAAbD4AAAA/AGArPwDA074AAAA/MGC2vpiOCD9O99S+MGC2vgDA0z5O99S+MAiMvpiOCD9O99S+MAiMvpiOCD9O99S+MGC2vgDA0z5O99S+0PeXPpiOCD9O99S+MGC2vpiOCD9O99S+MGC2vgDA0z7I4uc9MGC2vgDA0z5O99S+MGC2vpiOCD9O99S+MAiMvpiOCD9O99S+MGC2vpiOCD/I4uc9MGC2vpiOCD9O99S+MGC2vpiOCD/I4uc9MGC2vgDA0z7I4uc9MAiMvpiOCD9O99S+MAiMvpiOCD8AspA6MGC2vpiOCD/I4uc9MAiMvpiOCD9O99S+MAiMvqzueD9O99S+MAiMvqzueD8AspA6MAiMvpiOCD9O99S+0PeXPpiOCD9O99S+MAiMvqzueD9O99S+MAiMvpiOCD9O99S+MAiMvqzueD8AspA6MAiMvpiOCD8AspA6MAiMvqzueD9O99S+0PeXPqzueD8AspA6MAiMvqzueD8AspA6MGC2vpiOCD/I4uc90E/CPgDA0z7I4uc9MGC2vgDA0z7I4uc9MAiMvpiOCD8AspA60E/CPpiOCD/I4uc9MGC2vpiOCD/I4uc9MAiMvpiOCD8AspA6MAiMvqzueD8AspA60PeXPqzueD8AspA60PeXPpiOCD9O99S+MGC2vgDA0z5O99S+0E/CPpiOCD9O99S+0E/CPpiOCD9O99S+MGC2vgDA0z5O99S+0E/CPgDA0z5O99S+0PeXPpiOCD9O99S+0E/CPpiOCD9O99S+0PeXPpiOCD8AspA60E/CPpiOCD9O99S+0E/CPgDA0z5O99S+0E/CPpiOCD/I4uc90E/CPpiOCD9O99S+0E/CPpiOCD/I4uc90PeXPpiOCD8AspA60E/CPpiOCD/I4uc90E/CPgDA0z5O99S+0E/CPgDA0z7I4uc9MAiMvqzueD9O99S+0PeXPpiOCD9O99S+0PeXPqzueD9O99S+MAiMvqzueD9O99S+0PeXPqzueD9O99S+0PeXPqzueD8AspA60PeXPpiOCD9O99S+0PeXPpiOCD8AspA60PeXPqzueD9O99S+0PeXPpiOCD8AspA60PeXPqzueD8AspA60PeXPqzueD9O99S+MAiMvpiOCD8AspA60PeXPpiOCD8AspA60E/CPpiOCD/I4uc9MGC2vpiOCD/I4uc90E/CPpiOCD/I4uc90E/CPgDA0z7I4uc9MAiMvpiOCD8AspA60PeXPqzueD8AspA60PeXPpiOCD8AspA6/////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8/////f/9//n////9//3/+f////3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA////f/9//n////9//3/+f////3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA////f/9/AID///9//38AgP///3//fwCA////f/9/AID///9//38AgP///3//fwCA/38AAP//////fwAA//////9/AAD//////38AAP//////fwAA//////9/AAD/////AAD/f/9/AIAAAP9//38AgAAA/3//fwCAAAD/f/9/AIAAAP9//38AgAAA/3//fwCA/////wAA/z//////AAD/P/////8AAP8//////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//////AAD/f/////8AAP9///8AAAAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//////AAD/f///AAAAAP9///8AAAAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//3///wAAAAD/f///AAAAAP9///8AAAAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//////wAA/z//////AAD/P/////8AAP8//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5//3//////AAD/f///AAAAAP9//////wAA////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5/////f/9//n////9//3/+f////3//f/5//3///wAAAAD/f/////8AAP9///8AAAAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8/")
 }]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dubd4"]
 
 [sub_resource type="Resource" id="Resource_vucn1"]
 script = ExtResource("2_uvxym")
@@ -89,27 +81,19 @@ environment = SubResource("Environment_dubd4")
 
 [node name="Machine3" type="CSGBox3D" parent="WorldSketch" unique_id=266657200]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47278005, 0)
-visible = false
 use_collision = true
+material = SubResource("StandardMaterial3D_uvxym")
 
 [node name="Machine4" type="CSGBox3D" parent="WorldSketch/Machine3" unique_id=2090863233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8759765, -0.107421875)
 size = Vector3(1, 0.8930664, 0.78515625)
+material = SubResource("StandardMaterial3D_uvxym")
 
 [node name="Machine3" type="CSGBox3D" parent="WorldSketch/Machine3" unique_id=774637070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017700195, 0.005493164, 0.4368286)
 operation = 2
 size = Vector3(0.7331543, 0.720459, 0.12634277)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="WorldSketch/Machine3" unique_id=591821314]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.97278005, 0)
-use_collision = true
-size = Vector3(14.477539, 1, 7.6367188)
-
-[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="WorldSketch" unique_id=648087072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47278005, 0)
-mesh = SubResource("ArrayMesh_p86g1")
-surface_material_override/0 = SubResource("StandardMaterial3D_uvxym")
+material = SubResource("StandardMaterial3D_uvxym")
 
 [node name="Desk" type="StaticBody3D" parent="WorldSketch" unique_id=261686632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0061963, 0.41480166, 0)
@@ -125,6 +109,12 @@ shape = SubResource("BoxShape3D_v2ds7")
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="WorldSketch/Desk" unique_id=2007573315]
 mesh = SubResource("ArrayMesh_uvxym")
 surface_material_override/0 = SubResource("StandardMaterial3D_uvxym")
+
+[node name="Floor" type="CSGBox3D" parent="WorldSketch" unique_id=591821314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(14.477539, 1, 7.6367188)
+material = SubResource("StandardMaterial3D_dubd4")
 
 [node name="PackageSpawner" type="Marker3D" parent="." unique_id=305052398 node_paths=PackedStringArray("spawn_blocking_area", "_spawn_area_blocked_indicator")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4295588, 1.3388152, -0.033851385)
@@ -155,41 +145,80 @@ updated_anchor_signal_name = &"updated_camera_anchor"
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://cctd70krpk32y"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2045141463]
+[node name="CameraViewSelection" type="HBoxContainer" parent="." unique_id=2045141463]
+custom_minimum_size = Vector2(192, 64)
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Button" type="Button" parent="HBoxContainer" unique_id=1809168576]
+[node name="GameCameraButton" type="Button" parent="CameraViewSelection" unique_id=1809168576]
 layout_mode = 2
-text = "ps1"
+size_flags_horizontal = 3
+text = "G"
 
-[node name="ForwardEmitComponent" type="Node" parent="HBoxContainer/Button" unique_id=181349218]
+[node name="ForwardEmitComponent" type="Node" parent="CameraViewSelection/GameCameraButton" unique_id=181349218]
 script = ExtResource("3_vucn1")
 autoload_name = &"GlobalEventBus"
 autoload_signal_name = &"updated_camera_anchor"
 parent_signal_name = &"pressed"
-param = NodePath("../../../CameraAnchor1")
+param = NodePath("../../../CameraAnchors/GameCameraAnchor")
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://cs6iy1hbnjcx1"
 
-[node name="Button2" type="Button" parent="HBoxContainer" unique_id=540379998]
+[node name="ShopCameraButton" type="Button" parent="CameraViewSelection" unique_id=540379998]
 layout_mode = 2
-text = "ps2"
+size_flags_horizontal = 3
+text = "S"
 
-[node name="ForwardEmitComponent" type="Node" parent="HBoxContainer/Button2" unique_id=251324611]
+[node name="ForwardEmitComponent" type="Node" parent="CameraViewSelection/ShopCameraButton" unique_id=251324611]
 script = ExtResource("3_vucn1")
 autoload_name = &"GlobalEventBus"
 autoload_signal_name = &"updated_camera_anchor"
 parent_signal_name = &"pressed"
-param = NodePath("../../../CameraAnchor2")
+param = NodePath("../../../CameraAnchors/ShopCameraAnchor")
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://cs6iy1hbnjcx1"
 
-[node name="CameraAnchor1" type="Marker3D" parent="." unique_id=1711040968]
-transform = Transform3D(0.90212417, 0, -0.4314766, 0, 1, 0, 0.4314766, 0, 0.90212417, 1.3303661, 1.2804921, 0.9814187)
+[node name="CartridgeCameraButton" type="Button" parent="CameraViewSelection" unique_id=1778816008]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "C"
 
-[node name="CameraAnchor2" type="Marker3D" parent="." unique_id=461892383]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2570541, 2.7908533)
+[node name="ForwardEmitComponent" type="Node" parent="CameraViewSelection/CartridgeCameraButton" unique_id=374956428]
+script = ExtResource("3_vucn1")
+autoload_name = &"GlobalEventBus"
+autoload_signal_name = &"updated_camera_anchor"
+parent_signal_name = &"pressed"
+param = NodePath("../../../CameraAnchors/CartridgeCameraAnchor")
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://cs6iy1hbnjcx1"
+
+[node name="OverviewCameraButton" type="Button" parent="CameraViewSelection" unique_id=1427271325]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "O"
+
+[node name="ForwardEmitComponent" type="Node" parent="CameraViewSelection/OverviewCameraButton" unique_id=860531044]
+script = ExtResource("3_vucn1")
+autoload_name = &"GlobalEventBus"
+autoload_signal_name = &"updated_camera_anchor"
+parent_signal_name = &"pressed"
+param = NodePath("../../../CameraAnchors/OverviewCameraAnchor")
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://cs6iy1hbnjcx1"
+
+[node name="CameraAnchors" type="Node3D" parent="." unique_id=790439270]
+
+[node name="GameCameraAnchor" type="Marker3D" parent="CameraAnchors" unique_id=1711040968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3653642, 0.77832586)
+
+[node name="ShopCameraAnchor" type="Marker3D" parent="CameraAnchors" unique_id=461892383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.03236, 1.1863947, 0.32480955)
+
+[node name="CartridgeCameraAnchor" type="Marker3D" parent="CameraAnchors" unique_id=482842934]
+transform = Transform3D(0.98246574, -0.093829334, 0.16111206, 0, 0.86413515, 0.50325984, -0.18644312, -0.49443555, 0.84898317, 0.6958004, 1.1751252, 1.2121205)
+
+[node name="OverviewCameraAnchor" type="Marker3D" parent="CameraAnchors" unique_id=1054101336]
+transform = Transform3D(0.9781476, 0.03610349, -0.20475306, 0, 0.9848077, 0.1736482, 0.2079117, -0.16985357, 0.96328735, 0.30942905, 1.3302999, 2.3740258)
 
 [node name="FollowMouseWall" type="StaticBody3D" parent="." unique_id=984995313]
 collision_layer = 64
@@ -204,3 +233,8 @@ debug_fill = false
 transform = Transform3D(0.9996686, 0, -0.025744766, 0, 1, 0, 0.025744766, 0, 0.9996686, 2.713369, 0.16983032, -0.19207707)
 shape = SubResource("BoxShape3D_gtlb0")
 debug_fill = false
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2106844415]
+size = Vector2i(1920, 1080)
+
+[node name="JumpGame" parent="SubViewport" unique_id=148837836 instance=ExtResource("5_p86g1")]
