@@ -95,7 +95,6 @@ func reload_jump_game() -> void:
 
 func trigger_game_loaded() -> void:
 	game_loaded.emit()
-	load_mods()
 
 ## Handles game over
 func trigger_game_over() -> void:
@@ -106,13 +105,5 @@ func trigger_game_over() -> void:
 	game_over.emit()
 	
 	print("Game Over")
-
-#endregion
-
-#region Mods
-
-func load_mods() -> void:
-	for mod: GameMod in game_mods:
-		mod.modify_game()
 
 #endregion

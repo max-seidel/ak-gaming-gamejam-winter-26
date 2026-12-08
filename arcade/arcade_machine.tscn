@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dgxq8dsl0d7y3"]
+
+[ext_resource type="Script" uid="uid://177xenl7ca2p" path="res://util/component/push_input_to_viewport_component.gd" id="1_bhm56"]
+[ext_resource type="PackedScene" uid="uid://dn6dj50pcx7ox" path="res://arcade/cartridge_slot.tscn" id="2_0iquj"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
+size = Vector2(16, 9)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_p86g1"]
+viewport_path = NodePath("JumpGameViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v66nj"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_p86g1")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uegmi"]
+size = Vector3(16, 9, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvxym"]
+albedo_color = Color(0.2592937, 0.2592937, 0.2592937, 1)
+
+[node name="Machine" type="Node3D" unique_id=1389565048]
+
+[node name="GameScreen" type="Area3D" parent="." unique_id=1616655457]
+transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 1.3978598, 0.29319626)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GameScreen" unique_id=2104626343]
+mesh = SubResource("QuadMesh_v2ds7")
+surface_material_override/0 = SubResource("StandardMaterial3D_v66nj")
+
+[node name="PushInputToViewportComponent" type="Node" parent="GameScreen/MeshInstance3D" unique_id=1225919034 node_paths=PackedStringArray("sub_viewport", "area_3d")]
+script = ExtResource("1_bhm56")
+sub_viewport = NodePath("")
+area_3d = NodePath("../..")
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://177xenl7ca2p"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GameScreen" unique_id=1860105059]
+shape = SubResource("BoxShape3D_uegmi")
+debug_fill = false
+
+[node name="Machine3" type="CSGBox3D" parent="." unique_id=979975153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47278005, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_uvxym")
+
+[node name="Machine4" type="CSGBox3D" parent="Machine3" unique_id=513442849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8759765, -0.107421875)
+size = Vector3(1, 0.8930664, 0.78515625)
+material = SubResource("StandardMaterial3D_uvxym")
+
+[node name="Machine3" type="CSGBox3D" parent="Machine3" unique_id=634577995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017700195, 0.005493164, 0.4368286)
+operation = 2
+size = Vector3(0.7331543, 0.720459, 0.12634277)
+material = SubResource("StandardMaterial3D_uvxym")
+
+[node name="CartridgeSlot" parent="." unique_id=537850204 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20816475, 0.26069677, 0.45570374)
+
+[node name="CartridgeSlot2" parent="." unique_id=299935120 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20816475, 0.6883733, 0.45570374)
+
+[node name="CartridgeSlot3" parent="." unique_id=1857794814 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20816475, 0.47767654, 0.45570374)
+
+[node name="CartridgeSlot6" parent="." unique_id=557972216 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2643693, 0.6883733, 0.45570374)
+
+[node name="CartridgeSlot8" parent="." unique_id=1887150574 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024253517, 0.6883733, 0.45570374)
+
+[node name="CartridgeSlot7" parent="." unique_id=667787028 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2643693, 0.47767654, 0.45570374)
+
+[node name="CartridgeSlot4" parent="." unique_id=631877870 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26628846, 0.26069677, 0.45570374)
+
+[node name="CartridgeSlot5" parent="." unique_id=705260584 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030626118, 0.26069677, 0.45570374)

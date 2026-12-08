@@ -1,10 +1,16 @@
 [gd_scene format=4 uid="uid://y1ffqn7882x"]
 
 [ext_resource type="Script" uid="uid://6r8cottqbj7n" path="res://arcade/package_spawner.gd" id="1_6e5cy"]
+[ext_resource type="Script" uid="uid://177xenl7ca2p" path="res://util/component/push_input_to_viewport_component.gd" id="1_dubd4"]
+[ext_resource type="Script" uid="uid://cfh4bljjxp4mg" path="res://arcade/game_screen.gd" id="1_o8bn5"]
+[ext_resource type="PackedScene" uid="uid://dn6dj50pcx7ox" path="res://arcade/cartridge_slot.tscn" id="2_jcs8t"]
+[ext_resource type="Material" uid="uid://ck5813lcnh2en" path="res://assets/shader/grayscale_material.tres" id="2_o8bn5"]
 [ext_resource type="Script" uid="uid://cctd70krpk32y" path="res://util/component/anchor_snap_component.gd" id="2_sl6cf"]
 [ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="2_uvxym"]
 [ext_resource type="Script" uid="uid://cs6iy1hbnjcx1" path="res://util/component/forward_emit_component.gd" id="3_vucn1"]
 [ext_resource type="PackedScene" uid="uid://ylgugm5a2tac" path="res://jump_game/jump_game.tscn" id="5_p86g1"]
+[ext_resource type="Resource" uid="uid://dekxjbsqjuata" path="res://arcade/shop/cartridge_data/coin_mod.tres" id="6_bosda"]
+[ext_resource type="Resource" uid="uid://b0yeo3sro62ox" path="res://arcade/shop/cartridge_data/color_mod.tres" id="7_on1yx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uvxym"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -16,6 +22,20 @@ sky_material = SubResource("ProceduralSkyMaterial_uvxym")
 [sub_resource type="Environment" id="Environment_dubd4"]
 background_mode = 2
 sky = SubResource("Sky_p86g1")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uegmi"]
+size = Vector3(16, 9, 0.50827634)
+
+[sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
+size = Vector2(16, 9)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_p86g1"]
+viewport_path = NodePath("JumpGameViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v66nj"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_p86g1")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvxym"]
 albedo_color = Color(0.2592937, 0.2592937, 0.2592937, 1)
@@ -38,14 +58,6 @@ _surfaces = [{
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dubd4"]
-
-[sub_resource type="Resource" id="Resource_vucn1"]
-script = ExtResource("2_uvxym")
-metadata/_custom_type_script = "uid://c8mt5mynqegnh"
-
-[sub_resource type="Resource" id="Resource_p86g1"]
-script = ExtResource("2_uvxym")
-metadata/_custom_type_script = "uid://c8mt5mynqegnh"
 
 [sub_resource type="Resource" id="Resource_uvxym"]
 script = ExtResource("2_uvxym")
@@ -79,21 +91,72 @@ environment = SubResource("Environment_dubd4")
 
 [node name="WorldSketch" type="Node3D" parent="." unique_id=829076238]
 
-[node name="Machine3" type="CSGBox3D" parent="WorldSketch" unique_id=266657200]
+[node name="Machine" type="Node3D" parent="WorldSketch" unique_id=765086159]
+
+[node name="GameScreen" type="Area3D" parent="WorldSketch/Machine" unique_id=1376479909 node_paths=PackedStringArray("screen")]
+transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 1.3978598, 0.29319626)
+script = ExtResource("1_o8bn5")
+screen = NodePath("MeshInstance3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldSketch/Machine/GameScreen" unique_id=503698867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2291379)
+shape = SubResource("BoxShape3D_uegmi")
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldSketch/Machine/GameScreen" unique_id=218022592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016910553)
+material_overlay = ExtResource("2_o8bn5")
+mesh = SubResource("QuadMesh_v2ds7")
+surface_material_override/0 = SubResource("StandardMaterial3D_v66nj")
+
+[node name="PushInputToViewportComponent" type="Node" parent="WorldSketch/Machine/GameScreen/MeshInstance3D" unique_id=1850004591 node_paths=PackedStringArray("sub_viewport", "area_3d")]
+script = ExtResource("1_dubd4")
+sub_viewport = NodePath("../../../../../JumpGameViewport")
+area_3d = NodePath("../..")
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://177xenl7ca2p"
+
+[node name="Machine3" type="CSGBox3D" parent="WorldSketch/Machine" unique_id=266657200]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47278005, 0)
 use_collision = true
 material = SubResource("StandardMaterial3D_uvxym")
 
-[node name="Machine4" type="CSGBox3D" parent="WorldSketch/Machine3" unique_id=2090863233]
+[node name="Machine4" type="CSGBox3D" parent="WorldSketch/Machine/Machine3" unique_id=2090863233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8759765, -0.107421875)
 size = Vector3(1, 0.8930664, 0.78515625)
 material = SubResource("StandardMaterial3D_uvxym")
 
-[node name="Machine3" type="CSGBox3D" parent="WorldSketch/Machine3" unique_id=774637070]
+[node name="Machine3" type="CSGBox3D" parent="WorldSketch/Machine/Machine3" unique_id=774637070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017700195, 0.005493164, 0.4368286)
 operation = 2
 size = Vector3(0.7331543, 0.720459, 0.12634277)
 material = SubResource("StandardMaterial3D_uvxym")
+
+[node name="CartridgeSlots" type="Node3D" parent="WorldSketch/Machine" unique_id=1015288795]
+
+[node name="CartridgeSlot" parent="WorldSketch/Machine/CartridgeSlots" unique_id=537850204 instance=ExtResource("2_jcs8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20816475, 0.26069677, 0.45570374)
+
+[node name="CartridgeSlot2" parent="WorldSketch/Machine/CartridgeSlots" unique_id=1868144422 instance=ExtResource("2_jcs8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20816475, 0.6883733, 0.45570374)
+
+[node name="CartridgeSlot3" parent="WorldSketch/Machine/CartridgeSlots" unique_id=371296127 instance=ExtResource("2_jcs8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20816475, 0.47767654, 0.45570374)
+
+[node name="CartridgeSlot6" parent="WorldSketch/Machine/CartridgeSlots" unique_id=588739098 instance=ExtResource("2_jcs8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2643693, 0.6883733, 0.45570374)
+
+[node name="CartridgeSlot8" parent="WorldSketch/Machine/CartridgeSlots" unique_id=1120391421 instance=ExtResource("2_jcs8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024253517, 0.6883733, 0.45570374)
+
+[node name="CartridgeSlot7" parent="WorldSketch/Machine/CartridgeSlots" unique_id=1756772294 instance=ExtResource("2_jcs8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2643693, 0.47767654, 0.45570374)
+
+[node name="CartridgeSlot4" parent="WorldSketch/Machine/CartridgeSlots" unique_id=1795707116 instance=ExtResource("2_jcs8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26628846, 0.26069677, 0.45570374)
+
+[node name="CartridgeSlot5" parent="WorldSketch/Machine/CartridgeSlots" unique_id=1438506319 instance=ExtResource("2_jcs8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030626118, 0.26069677, 0.45570374)
 
 [node name="Desk" type="StaticBody3D" parent="WorldSketch" unique_id=261686632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0061963, 0.41480166, 0)
@@ -119,7 +182,7 @@ material = SubResource("StandardMaterial3D_dubd4")
 [node name="PackageSpawner" type="Marker3D" parent="." unique_id=305052398 node_paths=PackedStringArray("spawn_blocking_area", "_spawn_area_blocked_indicator")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4295588, 1.3388152, -0.033851385)
 script = ExtResource("1_6e5cy")
-cartridge_queue = [SubResource("Resource_vucn1"), SubResource("Resource_p86g1"), SubResource("Resource_uvxym"), SubResource("Resource_dubd4")]
+cartridge_queue = [ExtResource("6_bosda"), ExtResource("7_on1yx"), SubResource("Resource_uvxym"), SubResource("Resource_dubd4")]
 spawn_blocking_area = NodePath("ParcelSpawningBlockArea")
 _spawn_area_blocked_indicator = NodePath("ParcelSpawningBlockArea/SpawnAreaBlockedIndicator")
 
@@ -225,16 +288,12 @@ collision_layer = 64
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FollowMouseWall" unique_id=222110018]
-transform = Transform3D(0.96234906, 0, 0.27181673, 0, 1, 0, -0.27181673, 0, 0.96234906, 2.092125, 0.16983032, -0.37231445)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 2.092125, 0.16983032, -0.24921031)
 shape = SubResource("BoxShape3D_gtlb0")
-debug_fill = false
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="FollowMouseWall" unique_id=172919613]
-transform = Transform3D(0.9996686, 0, -0.025744766, 0, 1, 0, 0.025744766, 0, 0.9996686, 2.713369, 0.16983032, -0.19207707)
-shape = SubResource("BoxShape3D_gtlb0")
-debug_fill = false
-
-[node name="SubViewport" type="SubViewport" parent="." unique_id=2106844415]
+[node name="JumpGameViewport" type="SubViewport" parent="." unique_id=2106844415]
+disable_3d = true
 size = Vector2i(1920, 1080)
+render_target_update_mode = 4
 
-[node name="JumpGame" parent="SubViewport" unique_id=148837836 instance=ExtResource("5_p86g1")]
+[node name="JumpGame" parent="JumpGameViewport" unique_id=148837836 instance=ExtResource("5_p86g1")]
