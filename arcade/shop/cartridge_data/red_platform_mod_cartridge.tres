@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CartridgeData" format=3 uid="uid://q0dljxqbs61"]
+
+[ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="1_b2ylc"]
+[ext_resource type="Resource" uid="uid://bq6plhapnotl" path="res://jump_game/game_mods/red_platform_mod.tres" id="1_jr3pd"]
+
+[resource]
+script = ExtResource("1_b2ylc")
+name = "RedPlatform"
+modifier = ExtResource("1_jr3pd")
+metadata/_custom_type_script = "uid://c8mt5mynqegnh"

@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ck5813lcnh2en"]
+
+[ext_resource type="Shader" uid="uid://dydkpani3n3cn" path="res://assets/shader/black_and_white.gdshader" id="1_wj5fv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wj5fv")

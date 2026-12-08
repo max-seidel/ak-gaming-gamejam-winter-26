@@ -1,5 +1,6 @@
 # class_name Game
 extends Node
+## Interface for the Game. Responsible for managing score and coins as well as game over and mods
 
 #region members
 
@@ -19,6 +20,9 @@ var _coin_count: int = 0 :
 var _max_coin_count: int = 999
 
 
+## Emits once game starts again
+signal game_loaded()
+
 ## Emits once player dies
 signal game_over()
 
@@ -30,6 +34,11 @@ var score: float:
 	set(new_score):
 		score = new_score
 		score_changed.emit(score)
+
+
+## The list of [GameMod]s active
+var game_mods: Array[GameMod]
+
 
 #endregion
 
@@ -82,7 +91,10 @@ func reload_jump_game() -> void:
 
 #endregion
 
-#region Game Over
+#region Game Start / Over
+
+func trigger_game_loaded() -> void:
+	game_loaded.emit()
 
 ## Handles game over
 func trigger_game_over() -> void:

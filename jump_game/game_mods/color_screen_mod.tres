@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ColorScreenMod" format=3 uid="uid://dgklrhwoemvi6"]
+
+[ext_resource type="Script" uid="uid://bturyc0nftc0" path="res://jump_game/game_mods/color_screen_mod.gd" id="1_ce7ud"]
+
+[resource]
+script = ExtResource("1_ce7ud")
+metadata/_custom_type_script = "uid://bturyc0nftc0"

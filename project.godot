@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Game="*uid://d1qcuymk8ib68"
 GlobalEventBus="*uid://bes8im82l0o77"
+JumpGameDifficulty="*uid://dbfkikuyrepgg"
 
 [debug]
 

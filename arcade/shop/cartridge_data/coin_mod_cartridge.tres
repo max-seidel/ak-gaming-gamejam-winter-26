@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CartridgeData" format=3 uid="uid://dekxjbsqjuata"]
+
+[ext_resource type="Script" uid="uid://n11j1nprnfam" path="res://jump_game/game_mods/set_coin_spawn_probability_mod.gd" id="1_wm28n"]
+[ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="2_p0c03"]
+
+[sub_resource type="Resource" id="Resource_4rrid"]
+script = ExtResource("1_wm28n")
+start_coin_spawn_probability = 0.05
+metadata/_custom_type_script = "uid://n11j1nprnfam"
+
+[resource]
+script = ExtResource("2_p0c03")
+name = "CoinModCartridge"
+price = 23
+modifier = SubResource("Resource_4rrid")
+metadata/_custom_type_script = "uid://c8mt5mynqegnh"

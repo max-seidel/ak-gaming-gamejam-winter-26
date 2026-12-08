@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CartridgeData" format=3 uid="uid://b0yeo3sro62ox"]
+
+[ext_resource type="Resource" uid="uid://dgklrhwoemvi6" path="res://jump_game/game_mods/color_screen_mod.tres" id="1_aqgd0"]
+[ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="2_1sg0r"]
+
+[resource]
+script = ExtResource("2_1sg0r")
+name = "ColorScreen"
+price = 1234
+modifier = ExtResource("1_aqgd0")
+metadata/_custom_type_script = "uid://c8mt5mynqegnh"

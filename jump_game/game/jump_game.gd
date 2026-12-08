@@ -31,6 +31,7 @@ func reload_jump_game() -> void:
 	var new_jump_game: JumpGame = JUMP_GAME_SCENE.instantiate()
 	Game.reload_jump_game()
 	add_sibling(new_jump_game)
+	Game.trigger_game_loaded()
 	queue_free()
 
 #endregion

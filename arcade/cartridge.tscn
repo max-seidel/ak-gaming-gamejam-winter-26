@@ -7,9 +7,10 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e41nt"]
 margin = 0.01
-size = Vector3(0.019226074, 0.058273315, 0.08074951)
+size = Vector3(0.038, 0.116, 0.162)
 
 [node name="Cartridge" type="RigidBody3D" unique_id=1731266796 node_paths=PackedStringArray("follow_mouse_component")]
+collision_layer = 3
 mass = 0.2
 can_sleep = false
 lock_rotation = true
@@ -18,10 +19,11 @@ script = ExtResource("1_gdl5s")
 follow_mouse_component = NodePath("FollowMouseComponent")
 
 [node name="CartridgeCollisionShape" type="CollisionShape3D" parent="." unique_id=1827624952]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004180908, -0.0049362183, 3.0517578e-05)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.002105713, 0.052638225, -0.0020751953)
 shape = SubResource("BoxShape3D_e41nt")
 
 [node name="CartridgeGeometry" parent="." unique_id=1187935538 instance=ExtResource("1_vlfx1")]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -0.0020751953, 0.057574444, 0.002105713)
 
 [node name="PickUpOnClick" type="Node" parent="." unique_id=102694659]
 script = ExtResource("2_xdg71")

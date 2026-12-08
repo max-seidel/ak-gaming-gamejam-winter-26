@@ -10,6 +10,9 @@ class_name Cartridge
 ## A child [FollowMouseComponent]
 @export var follow_mouse_component: FollowMouseComponent
 
+## The [CartridgeSlot] the cartridge is currently slot into
+var current_cartridge_slot: CartridgeSlot
+
 #endregion
 
 #region Node Notifications
@@ -34,9 +37,10 @@ func _input(event: InputEvent) -> void:
 #region Pick up / Set down
 
 func pick_up() -> void:
+	if current_cartridge_slot:
+		current_cartridge_slot.take_out_of_cartridge_slot(self)
 	follow_mouse_component.is_following = true
 	freeze = true
-	# TODO: Taken from machine?
 
 
 func try_putting_down(event: InputEvent) -> void:
@@ -45,18 +49,20 @@ func try_putting_down(event: InputEvent) -> void:
 
 
 func put_down() -> void:
+	if not follow_mouse_component.is_following:
+		return
+	
 	follow_mouse_component.is_following = false
 	freeze = false
-	# TODO: Slots into machine?
 
 #endregion
 
 #region Cartridge movement
 
-# Enables or disables physics for the cartridge (usually until parcel is destroyed)
+## Enables or disables physics for the cartridge (usually until parcel is destroyed)
 func set_cartridge(enabled: bool) -> void:
 	visible = enabled
 	process_mode = PROCESS_MODE_ALWAYS if enabled else PROCESS_MODE_DISABLED
-	reset_physics_interpolation()
+	reset_physics_interpolation()	
 
 #endregion

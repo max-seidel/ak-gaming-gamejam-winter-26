@@ -37,7 +37,7 @@ text = "Play"
 
 [node name="OnPressedLoadSceneComponent" type="Node" parent="ButtonsMarginContainer/ButtonsHBoxContainer/PlayButton" unique_id=2065320320]
 script = ExtResource("2_omy8q")
-scene = "uid://ylgugm5a2tac"
+scene = "uid://y1ffqn7882x"
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://b3kwq2vx7tghd"
 

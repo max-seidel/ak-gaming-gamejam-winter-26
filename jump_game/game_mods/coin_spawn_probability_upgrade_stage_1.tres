@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SetCoinSpawnProbabilityMod" format=3 uid="uid://dxdsjdcbyd5mf"]
+
+[ext_resource type="Script" uid="uid://n11j1nprnfam" path="res://jump_game/game_mods/set_coin_spawn_probability_mod.gd" id="1_md0fm"]
+
+[resource]
+script = ExtResource("1_md0fm")
+metadata/_custom_type_script = "uid://n11j1nprnfam"

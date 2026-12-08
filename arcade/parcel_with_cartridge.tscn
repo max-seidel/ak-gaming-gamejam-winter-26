@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b8a8vag1lv5xu"]
+[gd_scene format=3 uid="uid://bkwyvcti6bhil"]
 
 [ext_resource type="Script" uid="uid://idq7esgtnt61" path="res://arcade/parcel_with_cartridge.gd" id="1_kl8i2"]
 [ext_resource type="PackedScene" uid="uid://ejq3ne2xj8eq" path="res://arcade/parcel.tscn" id="2_kl8i2"]
