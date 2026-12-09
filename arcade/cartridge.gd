@@ -10,6 +10,9 @@ class_name Cartridge
 ## A child [FollowMouseComponent]
 @export var follow_mouse_component: FollowMouseComponent
 
+## The reference to the Cartridge Thumbnail
+@export var cartridge_thumbnail: Sprite3D
+
 ## The [CartridgeSlot] the cartridge is currently slot into
 var current_cartridge_slot: CartridgeSlot
 

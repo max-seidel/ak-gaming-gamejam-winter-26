@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CartridgeData" format=3 uid="uid://dspuhmqhb4xeb"]
+
+[ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="1_bby14"]
+[ext_resource type="Resource" uid="uid://cknkxbpfs6on7" path="res://jump_game/game_mods/soloplan_platform_mod.tres" id="1_yxiyl"]
+
+[resource]
+script = ExtResource("1_bby14")
+name = "Soloplat"
+description = "Small chance for a platform sonsored by Soloplan to spawn."
+modifier = ExtResource("1_yxiyl")
+metadata/_custom_type_script = "uid://c8mt5mynqegnh"

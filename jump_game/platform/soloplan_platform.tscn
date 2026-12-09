@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bex37kohqgfsq" path="res://icon.svg" id="2_dhhm3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uegmi"]
-size = Vector2(78, 6)
+size = Vector2(2800, 6)
 
 [node name="Platform" type="StaticBody2D" unique_id=191383686 node_paths=PackedStringArray("coin_spawn_point")]
 script = ExtResource("1_20xh6")
@@ -17,8 +17,8 @@ shape = SubResource("RectangleShape2D_uegmi")
 one_way_collision = true
 
 [node name="SoloplanSign" type="Sprite2D" parent="." unique_id=239967052]
-position = Vector2(0.9999999, -44)
-scale = Vector2(0.16015625, 0.16015625)
+position = Vector2(0, -160)
+scale = Vector2(0.6286083, 0.6286083)
 texture = ExtResource("2_56pju")
 
 [node name="Platform" type="Sprite2D" parent="." unique_id=1405761817]

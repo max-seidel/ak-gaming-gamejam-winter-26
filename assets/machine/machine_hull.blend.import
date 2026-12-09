@@ -39,7 +39,65 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"CPU": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/cpu.tres",
+"use_external/path": "uid://c1jp6kgki1ud3"
+},
+"CPU_gold": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/cpu_gold.tres",
+"use_external/path": "uid://dx6o84imfnt31"
+},
+"CPU_text": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/cpu_text.tres",
+"use_external/path": "uid://vciuem6b85ai"
+},
+"D-Pad": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/machine_d-pad.tres",
+"use_external/path": "uid://daycjr80e5uj8"
+},
+"D-Pad_arrows": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/machine_d-pad_arrows.tres",
+"use_external/path": "uid://bbbx3gyb6ql3h"
+},
+"cpu_middle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/cpu_middle.tres",
+"use_external/path": "uid://bxx1eblnxo0n1"
+},
+"machine_buttons": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/machine_buttons.tres",
+"use_external/path": "uid://dbxt1w56sw2g8"
+},
+"machine_hull": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/machine_hull.tres",
+"use_external/path": "uid://cbxyfd3t1npem"
+},
+"machine_inside": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/machine_inside.tres",
+"use_external/path": "uid://dy0wta16f7ptp"
+},
+"machine_rim": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/machine_rim.tres",
+"use_external/path": "uid://ddra7msqk1yog"
+},
+"machine_screen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/machine_screen.tres",
+"use_external/path": "uid://dxg5j31cfiwmu"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true
