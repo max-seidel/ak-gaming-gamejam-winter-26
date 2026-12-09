@@ -7,7 +7,7 @@
 [ext_resource type="Material" uid="uid://ck5813lcnh2en" path="res://assets/shader/grayscale_material.tres" id="3_jcrdw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uegmi"]
-size = Vector3(16, 9, 0.50827634)
+size = Vector3(16, 9, 0.5)
 
 [sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
 size = Vector2(16, 9)
@@ -26,7 +26,7 @@ albedo_color = Color(0.2592937, 0.2592937, 0.2592937, 1)
 [node name="Machine" type="Node3D" unique_id=637070589]
 
 [node name="GameScreen" type="Area3D" parent="." unique_id=406444261 node_paths=PackedStringArray("screen")]
-transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 1.3978598, 0.29319626)
+transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 1.3978598, 0.2892148)
 script = ExtResource("2_wx3mw")
 screen = NodePath("ScreenMesh")
 
@@ -38,12 +38,11 @@ parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://177xenl7ca2p"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GameScreen" unique_id=1789362119]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2291379)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.23744345)
 shape = SubResource("BoxShape3D_uegmi")
 debug_fill = false
 
 [node name="ScreenMesh" type="MeshInstance3D" parent="GameScreen" unique_id=1210410682]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016910553)
 material_overlay = ExtResource("3_jcrdw")
 mesh = SubResource("QuadMesh_v2ds7")
 surface_material_override/0 = SubResource("StandardMaterial3D_v66nj")

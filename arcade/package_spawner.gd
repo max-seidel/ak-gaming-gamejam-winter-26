@@ -20,14 +20,17 @@ var _current_package: Parcel
 
 @export var _spawn_area_blocked_indicator: Node3D
 
+static var _instance: PackageSpawner
+
 #endregion
 
 #region Notifications
 
 func _enter_tree() -> void:
+	_instance = self
 	empty_cartridge_queue() # For debugging spawn on start
 	_connect_spawn_block_signals()
-	
+
 #endregion
 
 #region Spawn Packages
@@ -39,17 +42,21 @@ func empty_cartridge_queue() -> void:
 		return
 	if _get_is_spawn_blocked():
 		return
-	
+
 	_spawn_package()
-	
-	
+
+
+static func add_cartridge_to_queue(cartridge: CartridgeData) -> void:
+	_instance.cartridge_queue.append(cartridge)
+
+
 func _spawn_package() -> void:
 	var parcel_cartridge_instance: ParcelWithCartridge = PARCEL_WITH_CARTRIDGE_SCENE.instantiate()
 	parcel_cartridge_instance.cartridge.data = cartridge_queue.pop_front()
 	_current_package = parcel_cartridge_instance.parcel
 	_current_package.parcel_destroyed.connect(_on_package_destroyed)
 	add_child(parcel_cartridge_instance)
-	
+
 #endregion
 
 #region Spawn blocking
@@ -65,7 +72,7 @@ func _on_spawn_blocking_area_body_entered(body: Node3D) -> void:
 	if not body is Cartridge:
 		return
 	var cartridge: Cartridge = body as Cartridge
-	
+
 	if _spawn_blocking_cartridges.has(cartridge):
 		return
 	_append_spawn_blocking_cartridge(cartridge)
@@ -80,7 +87,7 @@ func _on_spawn_blocking_area_body_exited(body: Node3D) -> void:
 	if not _spawn_blocking_cartridges.has(cartridge):
 		return
 	_erase_spawn_blocking_cartridge(cartridge)
-	
+
 	empty_cartridge_queue()
 
 

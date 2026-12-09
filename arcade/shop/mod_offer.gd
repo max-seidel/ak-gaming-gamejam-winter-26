@@ -5,13 +5,14 @@ class_name ModOffer
 var mod_name : Label
 var price : Label
 var image : TextureRect
+var button: Button
 var mod: CartridgeData
 var thumbnail: Texture2D
 
 #region Node Notifications
 
 func _enter_tree():
-	
+
 	pass
 
 
@@ -19,6 +20,7 @@ func _ready():
 	mod_name = get_node("./Details/Text/Name")
 	price = get_node("./Details/Text/Price")
 	image = get_node("./Details/Thumbnail")
+	button = get_node("./Details/Text/BuyButton")
 	load_data()
 
 
@@ -37,5 +39,17 @@ func load_data() -> void:
 	mod_name.text = mod.name
 
 #returns cost of the mod, reloads a new offer
-func on_buy() -> int:
-	return mod.price
+
+func _on_buy_button_pressed():
+	if Game.get_coin_count()>= int(price.text):
+		get_parent().buy_offer(mod)
+	else:
+		var timer = button.get_child(0)
+		button.text = "Too expensive"
+		timer.set_wait_time(1)
+		timer.is_one_shot()
+		timer.connect("timeout", func() -> void: button.text="BUY!!!")
+		timer.start()
+		#self.reload()
+
+# TODO reload method

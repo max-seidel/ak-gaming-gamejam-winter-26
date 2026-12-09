@@ -6,10 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cal3tp4axlda" path="res://arcade/shop/shop.tscn" id="2_4ll85"]
 [ext_resource type="Script" uid="uid://cctd70krpk32y" path="res://util/component/anchor_snap_component.gd" id="2_sl6cf"]
 [ext_resource type="Script" uid="uid://cs6iy1hbnjcx1" path="res://util/component/forward_emit_component.gd" id="3_vucn1"]
-[ext_resource type="Resource" uid="uid://q0dljxqbs61" path="res://arcade/shop/cartridge_data/red_platform_mod_cartridge.tres" id="5_4rrid"]
-[ext_resource type="Resource" uid="uid://dspuhmqhb4xeb" path="res://arcade/shop/cartridge_data/soloplat_mod_cartridge.tres" id="5_bosda"]
 [ext_resource type="Resource" uid="uid://dekxjbsqjuata" path="res://arcade/shop/cartridge_data/coin_mod_cartridge.tres" id="6_bosda"]
-[ext_resource type="Resource" uid="uid://b0yeo3sro62ox" path="res://arcade/shop/cartridge_data/color_mod_cartridge.tres" id="7_on1yx"]
 [ext_resource type="Script" uid="uid://d1eb6eejaatb0" path="res://arcade/arcade_region.gd" id="8_o8bn5"]
 [ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="9_bosda"]
 [ext_resource type="Script" uid="uid://b3jb1fx771oi8" path="res://util/component/hover_set_visible_component.gd" id="10_on1yx"]
@@ -48,10 +45,10 @@ albedo_color = Color(0.2592937, 0.2592937, 0.2592937, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dubd4"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
-size = Vector2(1.6, 0.9)
+size = Vector2(16, 9)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_px2aq"]
-viewport_path = NodePath("WorldSketch/Shop/ShopViewport")
+viewport_path = NodePath("WorldSketch/ShopScreen/ShopViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d1pia"]
 resource_local_to_scene = true
@@ -59,7 +56,7 @@ shading_mode = 0
 albedo_texture = SubResource("ViewportTexture_px2aq")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_px2aq"]
-size = Vector3(0.546875, 0.3125, 0.015625)
+size = Vector3(16, 9, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5jh51"]
 
@@ -144,33 +141,33 @@ use_collision = true
 size = Vector3(14.477539, 1, 7.6367188)
 material = SubResource("StandardMaterial3D_dubd4")
 
-[node name="Shop" type="Area3D" parent="WorldSketch" unique_id=1165386067]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0175595, 1.1701297, 0.0042333007)
+[node name="ShopScreen" type="Area3D" parent="WorldSketch" unique_id=1165386067]
+transform = Transform3D(0.034, 0, 0, 0, 0.034, 0, 0, 0, 0.034, 2.0175595, 1.1701297, 0.0042333007)
 
-[node name="ShopViewport" type="SubViewport" parent="WorldSketch/Shop" unique_id=1507898990]
-size = Vector2i(1920, 1080)
-
-[node name="Shop" parent="WorldSketch/Shop/ShopViewport" unique_id=2058152784 instance=ExtResource("2_4ll85")]
-
-[node name="ComputerScreen" type="MeshInstance3D" parent="WorldSketch/Shop" unique_id=1107126630]
-transform = Transform3D(0.335, 0, 0, 0, 0.335, 0, 0, 0, 0.335, 0, 0, 0)
-mesh = SubResource("QuadMesh_v2ds7")
-surface_material_override/0 = SubResource("StandardMaterial3D_d1pia")
-
-[node name="PushInputToViewportComponent" type="Node" parent="WorldSketch/Shop" unique_id=1597141984 node_paths=PackedStringArray("sub_viewport", "mesh_instance")]
+[node name="PushInputToViewportComponent" type="Node" parent="WorldSketch/ShopScreen" unique_id=1597141984 node_paths=PackedStringArray("sub_viewport", "mesh_instance")]
 script = ExtResource("1_dubd4")
 sub_viewport = NodePath("../ShopViewport")
 mesh_instance = NodePath("../ComputerScreen")
+parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://177xenl7ca2p"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldSketch/Shop" unique_id=1241303510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007655844)
+[node name="ComputerScreen" type="MeshInstance3D" parent="WorldSketch/ShopScreen" unique_id=1107126630]
+mesh = SubResource("QuadMesh_v2ds7")
+surface_material_override/0 = SubResource("StandardMaterial3D_d1pia")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldSketch/ShopScreen" unique_id=1241303510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.24990734)
 shape = SubResource("BoxShape3D_px2aq")
+
+[node name="ShopViewport" type="SubViewport" parent="WorldSketch/ShopScreen" unique_id=1507898990]
+size = Vector2i(1920, 1080)
+
+[node name="Shop" parent="WorldSketch/ShopScreen/ShopViewport" unique_id=2058152784 instance=ExtResource("2_4ll85")]
 
 [node name="PackageSpawner" type="Marker3D" parent="." unique_id=305052398 node_paths=PackedStringArray("spawn_blocking_area", "_spawn_area_blocked_indicator")]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 1.4295588, 1.3388152, -0.033851385)
 script = ExtResource("1_6e5cy")
-cartridge_queue = [ExtResource("6_bosda"), ExtResource("7_on1yx"), ExtResource("5_bosda"), ExtResource("5_4rrid")]
+cartridge_queue = [ExtResource("6_bosda")]
 spawn_blocking_area = NodePath("ParcelSpawningBlockArea")
 _spawn_area_blocked_indicator = NodePath("ParcelSpawningBlockArea/SpawnAreaBlockedIndicator")
 

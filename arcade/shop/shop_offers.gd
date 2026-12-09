@@ -1,35 +1,21 @@
-extends FlowContainer
+extends GridContainer
 class_name ShopOffers
-
-@export var sizeX = 3
-@export var sizeY = 3
-@export var tileXSize: int
-@export var tileYSize: int
 
 const OFFER_SCENE: PackedScene = preload("uid://ukrhpxuegroq")
 
 const allMods: Array[CartridgeData] = CartridgeCatalog.CARTRIDGES
 var availableCartridges: Array[CartridgeData]
 
-signal SendLocation(Location: String)
-
-# region Node Notifications
-
 # load initial offers
-func _enter_tree(): 
+func _enter_tree() -> void:
 	pass
 
 func initial_load() -> void:
-	for i in range(3):
+	for i in range(4):
 		var offer_instance = OFFER_SCENE.instantiate()
-		offer_instance.mod = allMods[i]
+		offer_instance.mod = allMods[i%3]
 		add_child(offer_instance)
 
-func _ready():
+func buy_offer(mod: CartridgeData):
+	get_parent().buy_offer(mod)
 	pass
-
-
-func _process(_delta):
-	pass
-
-# endregion

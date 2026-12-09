@@ -14,24 +14,35 @@ grow_vertical = 2
 theme = ExtResource("1_0a47v")
 script = ExtResource("2_lklje")
 
-[node name="TopBar" type="VBoxContainer" parent="." unique_id=962197582]
+[node name="TopBar" type="HBoxContainer" parent="." unique_id=1822848925]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 96.0
+offset_bottom = 123.0
 grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 10)
 
 [node name="Coins" type="Label" parent="TopBar" unique_id=1814595291]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(50, 0)
+theme_override_font_sizes/font_size = 70
 
 [node name="Slogan" type="Label" parent="TopBar" unique_id=894968836]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
+size_flags_horizontal = 6
 theme_override_font_sizes/font_size = 70
 text = "SHOP NOW!!!"
 
-[node name="Offers" type="FlowContainer" parent="." unique_id=1174752568]
+[node name="empty" type="Label" parent="TopBar" unique_id=868685162]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="Offers" type="GridContainer" parent="." unique_id=2068992695]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -44,10 +55,5 @@ offset_right = 800.0
 offset_bottom = 400.0
 grow_horizontal = 2
 grow_vertical = 2
+columns = 2
 script = ExtResource("3_fslbk")
-sizeX = 2
-sizeY = 2
-tileXSize = 800
-tileYSize = 400
-
-[connection signal="SendLocation" from="Offers" to="." method="_on_flow_container_send_location"]
