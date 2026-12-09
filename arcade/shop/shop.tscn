@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cal3tp4axlda"]
 
-[ext_resource type="Theme" uid="uid://crxxgcs383dd8" path="res://ui/theme/main_theme.tres" id="1_0a47v"]
+[ext_resource type="Theme" uid="uid://bi54ign8ggomc" path="res://ui/theme/Classic95/Classic95.tres" id="1_fslbk"]
 [ext_resource type="Script" uid="uid://bcexukyo5ag3" path="res://arcade/shop/shop.gd" id="2_lklje"]
 [ext_resource type="Script" uid="uid://k767e8hrb1fm" path="res://arcade/shop/shop_offers.gd" id="3_fslbk"]
 
@@ -11,8 +11,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_0a47v")
+theme = ExtResource("1_fslbk")
 script = ExtResource("2_lklje")
+
+[node name="Panel" type="Panel" parent="." unique_id=1155062324]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="TopBar" type="HBoxContainer" parent="." unique_id=1822848925]
 layout_mode = 1

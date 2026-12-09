@@ -29,7 +29,7 @@ static var _instance: PackageSpawner
 func _enter_tree() -> void:
 	_instance = self
 	empty_cartridge_queue() # For debugging spawn on start
-	_connect_spawn_block_signals()
+	_connect_signals()
 
 #endregion
 
@@ -62,9 +62,11 @@ func _spawn_package() -> void:
 #region Spawn blocking
 
 ## Connects entered and exit signals for [member spawn_blocking_area]
-func _connect_spawn_block_signals() -> void:
+func _connect_signals() -> void:
 	spawn_blocking_area.body_entered.connect(_on_spawn_blocking_area_body_entered)
 	spawn_blocking_area.body_exited.connect(_on_spawn_blocking_area_body_exited)
+	
+	GlobalEventBus.shop_closed.connect(empty_cartridge_queue)
 
 
 ## Called when a body enters [member spawn_blocking_area]. If its a cartridge, adds it to [member _spawn_blocking_cartridges]

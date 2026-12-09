@@ -41,6 +41,7 @@ func _on_body_entered(body: Node2D) -> void:
     
 func _collect_coin() -> void:
     Game.modify_coin_count(_count)
+    
     queue_free()
 
 

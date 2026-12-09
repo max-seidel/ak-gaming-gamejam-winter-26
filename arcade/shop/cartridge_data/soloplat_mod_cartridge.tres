@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="1_bby14"]
 [ext_resource type="Resource" uid="uid://cknkxbpfs6on7" path="res://jump_game/game_mods/soloplan_platform_mod.tres" id="1_yxiyl"]
+[ext_resource type="Texture2D" uid="uid://l6bix3i68usg" path="res://assets/textures/cartridge_thumbnail_soloplat.png" id="3_bjpfp"]
 
 [resource]
 script = ExtResource("1_bby14")
 name = "Soloplat"
 description = "Small chance for a platform sonsored by Soloplan to spawn."
+thumbnail = ExtResource("3_bjpfp")
 modifier = ExtResource("1_yxiyl")
 metadata/_custom_type_script = "uid://c8mt5mynqegnh"

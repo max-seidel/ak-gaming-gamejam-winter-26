@@ -8,13 +8,14 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e41nt"]
 margin = 0.01
-size = Vector3(0.038, 0.116, 0.162)
+size = Vector3(0.162, 0.116, 0.038)
 
 [sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v2ds7"]
 transparency = 1
 albedo_texture = ExtResource("5_f58u6")
+emission = Color(1, 1, 1, 1)
 
 [node name="Cartridge" type="RigidBody3D" unique_id=1731266796 node_paths=PackedStringArray("follow_mouse_component")]
 collision_layer = 3
@@ -26,11 +27,15 @@ script = ExtResource("1_gdl5s")
 follow_mouse_component = NodePath("FollowMouseComponent")
 
 [node name="CartridgeCollisionShape" type="CollisionShape3D" parent="." unique_id=1827624952]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.052638225, 9.094947e-11)
 shape = SubResource("BoxShape3D_e41nt")
 
 [node name="CartridgeGeometry" parent="." unique_id=1187935538 instance=ExtResource("1_vlfx1")]
-transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -0.004180908, 0.057574444, 3.0517487e-05)
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1774527009]
+transform = Transform3D(0.112527914, 0, 0, 0, 0.06629619, 0, 0, 0, 0.195, 0.001, 0.049996026, 0.009463578)
+mesh = SubResource("QuadMesh_v2ds7")
+surface_material_override/0 = SubResource("StandardMaterial3D_v2ds7")
 
 [node name="PickUpOnClick" type="Node" parent="." unique_id=102694659]
 script = ExtResource("2_xdg71")
@@ -44,8 +49,3 @@ script = ExtResource("4_704n3")
 ray_collision_mask = 64
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://6ewhegupi413"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1774527009]
-transform = Transform3D(0.112527914, 0, 0, 0, 0.06629619, 0, 0, 0, 0.195, -0.0034362748, 0.05473877, 0.009345368)
-mesh = SubResource("QuadMesh_v2ds7")
-surface_material_override/0 = SubResource("StandardMaterial3D_v2ds7")

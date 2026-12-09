@@ -30,7 +30,7 @@ transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, -0.066408545, 
 mesh = SubResource("BoxMesh_uegmi")
 
 [node name="CartridgeAnchor" type="Marker3D" parent="." unique_id=1471217390]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06515145, 0.0106111765)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05034657, -0.031031873)
 gizmo_extents = 0.05
 
 [node name="HoverSetVisibleComponent" type="Node" parent="." unique_id=1125210882 node_paths=PackedStringArray("affected_nodes")]

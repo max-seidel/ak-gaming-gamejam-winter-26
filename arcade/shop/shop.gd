@@ -25,7 +25,7 @@ func buy_offer(mod: CartridgeData) -> void:
 	# parse index, get node/scene
 	# give cartridge data to package spawner or wherever that queue is
 	# minus money, take out of list of available mods
-	# TODO comment back in PackageSpawner.add_cartridge_to_queue(mod)
+	PackageSpawner.add_cartridge_to_queue(mod)
 	reload_coin_balance()
 
 func reload_coin_balance()-> void:

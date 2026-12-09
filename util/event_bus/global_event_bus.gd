@@ -14,4 +14,6 @@ signal current_region_changed()
 
 signal back_to_overview()
 
+signal shop_closed()
+
 #endregion

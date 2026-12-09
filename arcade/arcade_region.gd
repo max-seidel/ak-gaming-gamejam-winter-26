@@ -4,6 +4,9 @@ class_name ArcadeRegion
 
 #region Members
 
+## Emitted when region is left
+signal region_left()
+
 ## The fallback region, which other regions are selectable from. Only when the camera is here, other Regions are clickable
 @export var is_overview_region: bool = false
 static var overview_region: ArcadeRegion
@@ -12,6 +15,8 @@ static var current_region: ArcadeRegion:
 	set(new_current_region):
 		if current_region == new_current_region:
 			return
+		if current_region:
+			current_region.region_left.emit()
 		current_region = new_current_region
 		GlobalEventBus.current_region_changed.emit()
 

@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://cal3tp4axlda" path="res://arcade/shop/shop.tscn" id="2_4ll85"]
 [ext_resource type="Script" uid="uid://cctd70krpk32y" path="res://util/component/anchor_snap_component.gd" id="2_sl6cf"]
 [ext_resource type="Script" uid="uid://cs6iy1hbnjcx1" path="res://util/component/forward_emit_component.gd" id="3_vucn1"]
-[ext_resource type="Resource" uid="uid://dekxjbsqjuata" path="res://arcade/shop/cartridge_data/coin_mod_cartridge.tres" id="6_bosda"]
 [ext_resource type="Script" uid="uid://d1eb6eejaatb0" path="res://arcade/arcade_region.gd" id="8_o8bn5"]
 [ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="9_bosda"]
 [ext_resource type="Script" uid="uid://b3jb1fx771oi8" path="res://util/component/hover_set_visible_component.gd" id="10_on1yx"]
@@ -167,7 +166,7 @@ size = Vector2i(1920, 1080)
 [node name="PackageSpawner" type="Marker3D" parent="." unique_id=305052398 node_paths=PackedStringArray("spawn_blocking_area", "_spawn_area_blocked_indicator")]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 1.4295588, 1.3388152, -0.033851385)
 script = ExtResource("1_6e5cy")
-cartridge_queue = [ExtResource("6_bosda")]
+cartridge_queue = []
 spawn_blocking_area = NodePath("ParcelSpawningBlockArea")
 _spawn_area_blocked_indicator = NodePath("ParcelSpawningBlockArea/SpawnAreaBlockedIndicator")
 
@@ -335,6 +334,14 @@ script = ExtResource("10_on1yx")
 affected_nodes = [NodePath("../MeshInstance3D")]
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://b3jb1fx771oi8"
+
+[node name="ForwardShopClosed" type="Node" parent="CameraAnchors/ShopRegion" unique_id=1372848282]
+script = ExtResource("3_vucn1")
+autoload_name = &"GlobalEventBus"
+autoload_signal_name = &"shop_closed"
+parent_signal_name = &"region_left"
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://cs6iy1hbnjcx1"
 
 [node name="FollowMouseWall" type="StaticBody3D" parent="." unique_id=984995313]
 visible = false
