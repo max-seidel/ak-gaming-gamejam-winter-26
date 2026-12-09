@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AddPlatformMod" format=3 uid="uid://cknkxbpfs6on7"]
+
+[ext_resource type="Script" uid="uid://cqaifh54dqqlx" path="res://jump_game/game_mods/add_platform_mod.gd" id="1_3cuws"]
+[ext_resource type="PackedScene" uid="uid://dwfux865kcolf" path="res://jump_game/platform/soloplan_platform.tscn" id="1_nyg85"]
+
+[resource]
+script = ExtResource("1_3cuws")
+platform_scene = ExtResource("1_nyg85")
+weight = 0.003
+metadata/_custom_type_script = "uid://cqaifh54dqqlx"
