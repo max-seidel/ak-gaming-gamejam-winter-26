@@ -9,4 +9,9 @@ signal updated_camera_anchor(new_anchor: Marker3D)
 ## Emitted when jump game is told to reload
 signal reload_jump_game()
 
+
+signal current_region_changed()
+
+signal back_to_overview()
+
 #endregion

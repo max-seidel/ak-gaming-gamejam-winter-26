@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 ## Called when the parcel is destroyed to reveal the cartridge
 func destroy_parcel() -> void:
     cartridge.global_position = global_position
-    cartridge.set_cartridge(true)
+    cartridge.set_cartridge_enabled(true)
     parcel_destroyed.emit()
     queue_free()
     

@@ -13,6 +13,5 @@ class_name SetCoinSpawnProbabilityMod
 
 ## Modifies JumpGameDifficulty to increase coin spawn probability.
 func modify_game() -> void:
-	JumpGameDifficulty.start_coin_spawning_probability = max(JumpGameDifficulty.start_coin_spawning_probability, start_coin_spawn_probability)
-	JumpGameDifficulty.end_coin_spawning_probability = max(JumpGameDifficulty.end_coin_spawning_probability, end_coin_spawn_probability)
-
+    JumpGameDifficulty.start_coin_spawning_probability = max(JumpGameDifficulty.start_coin_spawning_probability, start_coin_spawn_probability)
+    JumpGameDifficulty.end_coin_spawning_probability = max(JumpGameDifficulty.end_coin_spawning_probability, end_coin_spawn_probability)

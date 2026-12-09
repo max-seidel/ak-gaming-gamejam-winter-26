@@ -18,7 +18,7 @@ var current_cartridge_slot: CartridgeSlot
 #region Node Notifications
 
 func _enter_tree() -> void:
-	set_cartridge(false)
+	set_cartridge_enabled(false)
 
 
 func _ready() -> void:
@@ -51,16 +51,34 @@ func try_putting_down(event: InputEvent) -> void:
 func put_down() -> void:
 	if not follow_mouse_component.is_following:
 		return
-	
 	follow_mouse_component.is_following = false
+	
 	freeze = false
+	try_inserting_into_slot()
+	
+
+func try_inserting_into_slot() -> void:
+	var hovered_cartridge_slots: Array[CollisionObject3D] = HoverComponent.hovered_bodies.filter(func(body: CollisionObject3D) -> bool: return body is CartridgeSlot)
+	if hovered_cartridge_slots.is_empty():
+		return
+	
+	var shortest_distance_squared: float = INF
+	var closest_hovered_cartridge_slot: CartridgeSlot = null
+	for hovered_cartridge_slot: CartridgeSlot in hovered_cartridge_slots:
+		var distance_squared: float = hovered_cartridge_slot.global_position.distance_squared_to(self.global_position)
+		if distance_squared >= shortest_distance_squared:
+			continue
+		shortest_distance_squared = distance_squared
+		closest_hovered_cartridge_slot = hovered_cartridge_slot as CartridgeSlot
+		
+	closest_hovered_cartridge_slot.slot_into_cartridge_slot(self)
 
 #endregion
 
 #region Cartridge movement
 
 ## Enables or disables physics for the cartridge (usually until parcel is destroyed)
-func set_cartridge(enabled: bool) -> void:
+func set_cartridge_enabled(enabled: bool) -> void:
 	visible = enabled
 	process_mode = PROCESS_MODE_ALWAYS if enabled else PROCESS_MODE_DISABLED
 	reset_physics_interpolation()	

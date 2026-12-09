@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b8a8vag1lv5xu"]
+[gd_scene format=3 uid="uid://bkwyvcti6bhil"]
 
 [ext_resource type="Script" uid="uid://idq7esgtnt61" path="res://arcade/parcel_with_cartridge.gd" id="1_kl8i2"]
 [ext_resource type="PackedScene" uid="uid://ejq3ne2xj8eq" path="res://arcade/parcel.tscn" id="2_kl8i2"]
@@ -10,6 +10,7 @@ parcel = NodePath("Parcel")
 cartridge = NodePath("Cartridge")
 
 [node name="Parcel" parent="." unique_id=779539953 node_paths=PackedStringArray("cartridge") instance=ExtResource("2_kl8i2")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 cartridge = NodePath("../Cartridge")
 
 [node name="Cartridge" parent="." unique_id=1731266796 instance=ExtResource("3_kl8i2")]

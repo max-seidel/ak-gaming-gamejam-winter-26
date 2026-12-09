@@ -6,6 +6,7 @@ extends Node
 
 func _enter_tree() -> void:
     _connect_signals()
+    _reload_mods()
 
 
 func _ready() -> void:
@@ -53,6 +54,8 @@ func _reload_mods() -> void:
     start_coin_spawning_count = DEFAULT_START_COIN_SPAWNING_COUNT
     end_coin_spawning_count = DEFAULT_END_COIN_SPAWNING_COUNT
     is_color_screen = DEFAULT_IS_COLOR_SCREEN
+    platform_pool = DEFAULT_PLATFORM_POOL.duplicate()
+    platform_pool_weight = DEFAULT_PLATFORM_POOL_WEIGHTS.duplicate()
 
     load_mods()
 
@@ -68,10 +71,10 @@ func load_mods() -> void:
 
 ## The interval at which platforms are spawned at [member difficulty] [code]0[/code]
 const DEFAULT_START_PLATFORM_SPAWNING_INTERVAL: float = 25 
-var start_platform_spawning_interval: float = 25
+var start_platform_spawning_interval: float
 ## The interval at which platforms are spawned at [member difficulty] [code]1[/code]
 const DEFAULT_END_PLATFORM_SPAWNING_INTERVAL: float = 75 
-var end_platform_spawning_interval: float = 75
+var end_platform_spawning_interval: float
 
 ## Returns the intervals on which platform spawning is attempted
 func get_platform_spawning_interval() -> float:
@@ -81,10 +84,10 @@ func get_platform_spawning_interval() -> float:
 
 ## The probability with which platforms are spawned at [member difficulty] [code]0[/code]
 const DEFAULT_START_PLATFORM_SPAWNING_PROBABILITY: float = 0.8
-var start_platform_spawning_probability: float = 0.8
+var start_platform_spawning_probability: float
 ## The probability with which platforms are spawned at [member difficulty] [code]1[/code]
 const DEFAULT_END_PLATFORM_SPAWNING_PROBABILITY: float = 0.5
-var end_platform_spawning_probability: float = 0.5
+var end_platform_spawning_probability: float
 
 ## Returns the probability with which a [Platform] is spawned on a spawn attempt
 func get_platform_spawning_probability() -> float:
@@ -97,10 +100,10 @@ func get_platform_spawning_probability() -> float:
 
 ## The probability with which coins are spawned on platforms at [member difficulty] [code]0[/code].
 const DEFAULT_START_COIN_SPAWNING_PROBABILITY: float = 0.0
-var start_coin_spawning_probability: float = 0.0
+var start_coin_spawning_probability: float
 ## The probability with which coins are spawned on platforms at [member difficulty] [code]1[/code].
 const DEFAULT_END_COIN_SPAWNING_PROBABILITY: float = 0.0
-var end_coin_spawning_probability: float = 0.0
+var end_coin_spawning_probability: float
 
 ## Returns the probability with which a [Platform] is spawned with a coin
 func get_coin_spawning_probability() -> float:
@@ -110,11 +113,11 @@ func get_coin_spawning_probability() -> float:
 ## The value of coins are spawned on platform at [member difficulty] [code]0[/code] [br]
 ## Notice: The actual count is also scaled up as platforms are spawned more sparse
 const DEFAULT_START_COIN_SPAWNING_COUNT: float = 1.0
-var start_coin_spawning_count: float = 1.0
+var start_coin_spawning_count: float
 ## The value of coins are spawned on platform at [member difficulty] [code]1[/code] [br]
 ## Notice: The actual count is also scaled up as platforms are spawned more sparse
 const DEFAULT_END_COIN_SPAWNING_COUNT: float = 6.0
-var end_coin_spawning_count: float = 6.0
+var end_coin_spawning_count: float
 
 ## Returns the amount of coins a collected coin awards per collected coin.
 ## Calculated this way to not award less coins on higher platforms, due to decrease in platforms.
@@ -132,5 +135,30 @@ func get_current_coin_count_per_platform() -> int:
 
 const DEFAULT_IS_COLOR_SCREEN: bool = false
 var is_color_screen: bool = false
+
+#endregion
+
+#region Platforms
+
+## The platforms spawned by [PlatformSpawner]
+const DEFAULT_PLATFORM_POOL: Array[PackedScene] = [preload("uid://cis45yloimbc5")]
+var platform_pool: Array[PackedScene]
+
+## The relative weight of spawning per attempt for each platform
+const DEFAULT_PLATFORM_POOL_WEIGHTS: Array[float] = [1.0]
+var platform_pool_weight: Array[float]
+
+
+## Call to add a new [Platform] to the pool with a certain relative [param weight]
+func add_platform_to_pool(platform: PackedScene, weight: float) -> void:
+    platform_pool.append(platform)
+    platform_pool_weight.append(weight)
+
+
+## Call to remove a [Platform] from the pool 
+func remove_platform_from_pool(platform: PackedScene) -> void:
+    var platform_index: int = platform_pool.find(platform)
+    platform_pool.pop_at(platform_index)
+    platform_pool_weight.pop_at(platform_index)
 
 #endregion

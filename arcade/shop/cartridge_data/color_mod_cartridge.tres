@@ -2,10 +2,12 @@
 
 [ext_resource type="Resource" uid="uid://dgklrhwoemvi6" path="res://jump_game/game_mods/color_screen_mod.tres" id="1_aqgd0"]
 [ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="2_1sg0r"]
+[ext_resource type="Texture2D" uid="uid://bum54skvoxycw" path="res://assets/cartridge_sticker_soloplan.png" id="3_qwri0"]
 
 [resource]
 script = ExtResource("2_1sg0r")
 name = "ColorScreen"
-price = 1234
+price = 111
+thumbnail = ExtResource("3_qwri0")
 modifier = ExtResource("1_aqgd0")
 metadata/_custom_type_script = "uid://c8mt5mynqegnh"

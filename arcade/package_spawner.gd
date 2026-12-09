@@ -7,7 +7,7 @@ class_name PackageSpawner
 @export var cartridge_queue: Array[CartridgeData] = [CartridgeData.new()]
 
 ## [ParcelWithCartridge] scene
-const PARCEL_WITH_CARTRIDGE_SCENE: PackedScene = preload("uid://b8a8vag1lv5xu")
+const PARCEL_WITH_CARTRIDGE_SCENE: PackedScene = preload("uid://bkwyvcti6bhil")
 
 ## Reference to Spawn Blocking Area
 @export var spawn_blocking_area: Area3D

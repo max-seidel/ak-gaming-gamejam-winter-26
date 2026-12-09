@@ -1,0 +1,68 @@
+extends Area3D
+class_name ArcadeRegion
+## A Arcade Region is a clickable area that when clicked moves the camera towards it.
+
+#region Members
+
+## The fallback region, which other regions are selectable from. Only when the camera is here, other Regions are clickable
+@export var is_overview_region: bool = false
+static var overview_region: ArcadeRegion
+
+static var current_region: ArcadeRegion:
+	set(new_current_region):
+		if current_region == new_current_region:
+			return
+		current_region = new_current_region
+		GlobalEventBus.current_region_changed.emit()
+
+@export var hover_set_visible_component: HoverSetVisibleComponent
+
+@export var marker: Marker3D
+
+#region Node Notifications
+
+func _enter_tree() -> void:
+	if is_overview_region:
+		overview_region = self
+		GlobalEventBus.back_to_overview.connect(back_to_overview)
+	_connect_signals()
+
+
+func _ready() -> void:
+	if is_overview_region:
+		back_to_overview()
+
+
+func _process(_delta: float) -> void:
+	pass
+
+#endregion
+
+#region Selection
+
+func _connect_signals() -> void:
+	GlobalEventBus.current_region_changed.connect(update_hover_component_enabled)
+
+
+func update_hover_component_enabled() -> void:
+	if is_overview_region:
+		return
+	hover_set_visible_component.is_enabled = current_region != self
+
+
+func region_clicked() -> void:
+	current_region = self
+	
+	GlobalEventBus.updated_camera_anchor.emit(current_region.marker)
+	
+	hover_set_visible_component.is_enabled = false
+
+
+static func back_to_overview() -> void:
+	current_region = overview_region
+
+	GlobalEventBus.updated_camera_anchor.emit(current_region.marker)
+	
+
+
+#endregion

@@ -1,22 +1,21 @@
 @tool
-extends Component
+extends HoverComponent
 class_name PushInputToViewportComponent
 ## A [Component] forwards input to viewport.
-## Expects [member parent] to be a [MeshInstance3D] and it to have a 
 
 #region Member
 
 @export var sub_viewport: SubViewport
-@export var area_3d: Area3D
+@export var mesh_instance: MeshInstance3D
 
-@onready var mesh_size: Vector2 = (parent.mesh as QuadMesh).size
+@onready var mesh_size: Vector2 = (mesh_instance.mesh as QuadMesh).size
 var is_mouse_inside: bool = false
 var last_event_pos: Vector2 = Vector2.ZERO
 var last_event_time: float = -1.0
 
 ## Enforces the [Component]'s parent to be a [Node2D].
 func get_required_parent_class() -> String:
-	return "MeshInstance3D"
+	return "CollisionObject3D"
 
 #endregion
 
@@ -35,30 +34,40 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
+
+func _input(event: InputEvent) -> void:
+	_push_input(event)
+		
+
 #endregion
 
 #region Push Input
 
 func _connect_signals() -> void:
-	area_3d.input_event.connect(_on_area_3d_input_event)
-	area_3d.mouse_exited.connect(_on_area_3d_mouse_exited)
+	is_hovered_changed.connect(_on_is_hovered_changed)
 
 
-func _on_area_3d_mouse_exited() -> void:
+func _on_is_hovered_changed() -> void:
+	if is_hovered:
+		return
 	is_mouse_inside = false
 	sub_viewport.push_input(InputEventMouseMotion.new())
 
 
-func _on_area_3d_input_event(_camera: Node, event: InputEvent, event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	var local_pos: Vector3 = parent.to_local(event_position)
+func _push_input(event: InputEvent) -> void:
+	if not is_hovered:
+		return
+	
+	var local_pos: Vector3 = parent.to_local(hovered_bodies_positions[parent as CollisionObject3D])
 
 	var screen_pos: Vector2 = Vector2(local_pos.x, -local_pos.y)
 	screen_pos.x = (screen_pos.x / mesh_size.x) + 0.5
 	screen_pos.y = (screen_pos.y / mesh_size.y) + 0.5
 	screen_pos.x *= sub_viewport.size.x
 	screen_pos.y *= sub_viewport.size.y
-
-	event.position = screen_pos
+	
+	if not event is InputEventKey:
+		event.position = screen_pos
 	if event is InputEventMouse:
 		event.global_position = screen_pos
 
