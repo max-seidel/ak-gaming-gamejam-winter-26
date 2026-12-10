@@ -8,9 +8,10 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e41nt"]
 margin = 0.01
-size = Vector3(0.162, 0.116, 0.038)
+size = Vector3(0.038, 0.107, 0.138)
 
 [sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
+size = Vector2(0.01, 0.01)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v2ds7"]
 transparency = 1
@@ -27,13 +28,14 @@ script = ExtResource("1_gdl5s")
 follow_mouse_component = NodePath("FollowMouseComponent")
 
 [node name="CartridgeCollisionShape" type="CollisionShape3D" parent="." unique_id=1827624952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00038671494, 0.04305808, 0)
 shape = SubResource("BoxShape3D_e41nt")
 
 [node name="CartridgeGeometry" parent="." unique_id=1187935538 instance=ExtResource("1_vlfx1")]
-transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 0, 0, 0)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1774527009]
-transform = Transform3D(0.112527914, 0, 0, 0, 0.06629619, 0, 0, 0, 0.195, 0.001, 0.049996026, 0.009463578)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CartridgeGeometry" unique_id=1774527009]
+transform = Transform3D(-2.5155904e-07, 0, 9.587, 0, 3.2, 0, -5.755, 0, -4.1906108e-07, 0.0046603233, 0.025321035, -2.0370919e-10)
 mesh = SubResource("QuadMesh_v2ds7")
 surface_material_override/0 = SubResource("StandardMaterial3D_v2ds7")
 

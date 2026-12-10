@@ -2,54 +2,55 @@ extends Control
 class_name ModOffer
 
 # preload("......//animation_clip")
-var mod_name : Label
-var price : Label
-var image : TextureRect
-var button: Button
-var mod: CartridgeData
-var thumbnail: Texture2D
+@export var mod_description : RichTextLabel
+@export var cartridge_thumbnail : TextureRect
+@export var price_label : Label
+@export var buy_button: Button
+var cartridge: CartridgeData
+var shop: Shop
 
 #region Node Notifications
 
-func _enter_tree():
-
+func _enter_tree() -> void:
+	_connect_button_disable()
+	_load_data()
 	pass
 
 
-func _ready():
-	mod_name = get_node("./Details/Text/Name")
-	price = get_node("./Details/Text/Price")
-	image = get_node("./Details/Thumbnail")
-	button = get_node("./Details/Text/BuyButton")
-	load_data()
+func _ready() -> void:
+	pass
 
-
-func _process(_delta):
+func _process(_delta: float) -> void:
 	pass
 
 #endregion
 
 # takes a cartridge object to display its offer
-func load_data() -> void:
-	thumbnail = mod.on_open_shop()
-	# little animation "loading" by making a preloaded video visible
-	price.text = str(mod.price)
-	thumbnail = mod.thumbnail
-	image.texture = thumbnail
-	mod_name.text = mod.name
+func _load_data() -> void:
+	print(cartridge)
+	cartridge_thumbnail.texture = cartridge.thumbnail
+	mod_description.text = cartridge.description
+	price_label.text = str(cartridge.price)
+	# TODO: little animation "loading" by making a preloaded video visible
 
 #returns cost of the mod, reloads a new offer
 
-func _on_buy_button_pressed():
-	if Game.get_coin_count()>= int(price.text):
-		get_parent().buy_offer(mod)
-	else:
-		var timer = button.get_child(0)
-		button.text = "Too expensive"
-		timer.set_wait_time(1)
-		timer.is_one_shot()
-		timer.connect("timeout", func() -> void: button.text="BUY!!!")
-		timer.start()
-		#self.reload()
+func _on_buy_button_pressed() -> void:
+	_attempt_buying()
 
-# TODO reload method
+
+func _attempt_buying() -> void:
+	var buy_successful: bool = Game.modify_coin_count(cartridge.price)
+	if not buy_successful:
+		return
+
+	PackageSpawner.add_cartridge_to_queue(cartridge)
+	shop.restock()
+		
+
+func _connect_button_disable() -> void:
+	Game.coin_count_changed.connect(func(new_count: int) -> void: buy_button.disabled = new_count < cartridge.price)
+	
+	
+	
+	

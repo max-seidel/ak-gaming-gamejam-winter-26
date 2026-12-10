@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://bc6l4n7bh357f"]
+
+[ext_resource type="Script" uid="uid://d1eb6eejaatb0" path="res://arcade/arcade_region.gd" id="1_t025a"]
+[ext_resource type="Script" uid="uid://cqfgkfrbrghxw" path="res://arcade/desk.gd" id="1_ttfp2"]
+[ext_resource type="PackedScene" uid="uid://cu4mogxh61gmr" path="res://arcade/computer.tscn" id="2_ja8jf"]
+[ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="2_qle0i"]
+[ext_resource type="PackedScene" uid="uid://hexcqv3qn7jh" path="res://assets/table/Keyboard.blend" id="3_2duch"]
+[ext_resource type="Script" uid="uid://b3jb1fx771oi8" path="res://util/component/hover_set_visible_component.gd" id="3_5vp86"]
+[ext_resource type="PackedScene" uid="uid://d0rsf2cm8sg5t" path="res://assets/table/Computermaus.blend" id="4_8fhs8"]
+[ext_resource type="PackedScene" uid="uid://twbhgok85m0n" path="res://arcade/lamp.tscn" id="5_8fhs8"]
+[ext_resource type="PackedScene" uid="uid://cmp6u7oexo6ry" path="res://assets/table/Table.blend" id="7_qle0i"]
+[ext_resource type="Script" uid="uid://6r8cottqbj7n" path="res://arcade/package_spawner.gd" id="9_ieokh"]
+[ext_resource type="PackedScene" uid="uid://bfpkek2m8mu1q" path="res://assets/table/pictureframe.blend" id="11_0mht3"]
+[ext_resource type="PackedScene" uid="uid://suqfip6dwevy" path="res://assets/table/Coffe_Mug.blend" id="12_t10f5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uvxym"]
+size = Vector3(1.6, 0.8106445, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5vp86"]
+size = Vector3(0.6, 0.8106445, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ieokh"]
+size = Vector3(0.6, 0.8106445, 0.5185547)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ttfp2"]
+size = Vector3(0.51464844, 0.20214844, 0.42163086)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0mht3"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.1882353)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xvyh"]
+size = Vector3(0.51464844, 0.20214844, 0.42163086)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m8tm1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uegmi"]
+transparency = 1
+albedo_color = Color(2.454227, 0, 0, 0.48235294)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jns76"]
+material = SubResource("StandardMaterial3D_uegmi")
+size = Vector3(1, 0.2421875, 1)
+
+[node name="Desk" type="Node3D" unique_id=2089591229 node_paths=PackedStringArray("parcel_region")]
+script = ExtResource("1_ttfp2")
+parcel_region = NodePath("ParcelCartridgeRegion")
+
+[node name="DeskMesh" parent="." unique_id=405740277 instance=ExtResource("7_qle0i")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 0)
+
+[node name="DeskCollision" type="StaticBody3D" parent="." unique_id=447268862]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeskCollision" unique_id=28175565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.40532225, 0.3)
+shape = SubResource("BoxShape3D_uvxym")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="DeskCollision" unique_id=1328524565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30000007, 0.40532225, 0.55)
+shape = SubResource("BoxShape3D_5vp86")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="DeskCollision" unique_id=1051998324]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0.5062473, 0.40532225, 0.49860224)
+shape = SubResource("BoxShape3D_ieokh")
+
+[node name="Computer" parent="." unique_id=1512573473 instance=ExtResource("2_ja8jf")]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 1.2336603, 0.8265025, 0.37778825)
+
+[node name="Keyboard" parent="." unique_id=1023729010 instance=ExtResource("3_2duch")]
+transform = Transform3D(-1.006959, 0, -1.1117704, 0, 1.5, 0, 1.1117704, 0, -1.006959, 0.9804713, 0.8106445, 0.57595485)
+
+[node name="Computermaus" parent="." unique_id=991567445 instance=ExtResource("4_8fhs8")]
+transform = Transform3D(-1.3960211, 0, -0.54874825, 0, 1.4999999, 0, 0.54874825, 0, -1.3960211, 1.1799467, 0.8106445, 0.86320156)
+
+[node name="lamp" parent="." unique_id=400262181 instance=ExtResource("5_8fhs8")]
+transform = Transform3D(1.4368523, 0, 0.43064538, 0, 1.5, 0, -0.43064538, 0, 1.4368523, 0.99295205, 0.8086045, 0.1433731)
+
+[node name="ParcelCartridgeRegion" type="Area3D" parent="." unique_id=1961972587 node_paths=PackedStringArray("hover_set_visible_component")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.367, 0.917, 0.301)
+script = ExtResource("1_t025a")
+hover_set_visible_component = NodePath("HoverSetVisibleComponent")
+
+[node name="ParcelMeshInstance3D2" type="MeshInstance3D" parent="ParcelCartridgeRegion" unique_id=1054946872]
+mesh = SubResource("BoxMesh_ttfp2")
+surface_material_override/0 = SubResource("StandardMaterial3D_0mht3")
+
+[node name="ParcelCollisionShape3D2" type="CollisionShape3D" parent="ParcelCartridgeRegion" unique_id=1102745793]
+shape = SubResource("BoxShape3D_3xvyh")
+
+[node name="ForwardActionComponent" type="Node" parent="ParcelCartridgeRegion" unique_id=1552056195]
+script = ExtResource("2_qle0i")
+function_name = &"region_clicked"
+action_name = &"click"
+forward_on_pressed = false
+forward_on_released = true
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://cy8t677p74uul"
+
+[node name="HoverSetVisibleComponent" type="Node" parent="ParcelCartridgeRegion" unique_id=664381800 node_paths=PackedStringArray("affected_nodes")]
+script = ExtResource("3_5vp86")
+affected_nodes = [NodePath("../ParcelMeshInstance3D2")]
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://b3jb1fx771oi8"
+
+[node name="PackageSpawner" type="Marker3D" parent="." unique_id=1711920304 node_paths=PackedStringArray("spawn_blocking_area", "_spawn_area_blocked_indicator")]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.41453546, 1.2122868, 0.30618003)
+script = ExtResource("9_ieokh")
+cartridge_queue = []
+spawn_blocking_area = NodePath("ParcelSpawningBlockArea")
+_spawn_area_blocked_indicator = NodePath("ParcelSpawningBlockArea/SpawnAreaBlockedIndicator")
+
+[node name="ParcelSpawningBlockArea" type="Area3D" parent="PackageSpawner" unique_id=1096829037]
+transform = Transform3D(-0.325, -4.440892e-16, -7.75117e-09, -4.4408916e-16, 0.32499996, 0, 7.751163e-09, 3.8823505e-23, -0.32499996, 0, -0.2398035, 0)
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PackageSpawner/ParcelSpawningBlockArea" unique_id=1028626271]
+shape = SubResource("BoxShape3D_m8tm1")
+
+[node name="SpawnAreaBlockedIndicator" type="MeshInstance3D" parent="PackageSpawner/ParcelSpawningBlockArea" unique_id=551509802]
+transform = Transform3D(1.1111112, 0, 0, 0, 1.1111112, 0, 0, 0, 1.1111112, 0, -0.42100692, 0)
+visible = false
+mesh = SubResource("BoxMesh_jns76")
+
+[node name="pictureframe" parent="." unique_id=2027375732 instance=ExtResource("11_0mht3")]
+transform = Transform3D(-0.9984017, 0, -0.056515757, 0, 1, 0, 0.056515757, 0, -0.9984017, 1.4312134, 0.8134946, 0.8129593)
+
+[node name="Coffe_Mug" parent="." unique_id=484453612 instance=ExtResource("12_t10f5")]
+transform = Transform3D(-0.9913889, 0, 0.13095039, 0, 1, 0, -0.13095039, 0, -0.9913889, 0.78178835, 0.81064475, 0.2537163)

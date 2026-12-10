@@ -43,8 +43,8 @@ _subresources={
 "materials": {
 "Handle": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/material/mug_handle.tres",
-"use_external/path": "uid://dyrewb4gyu5bt"
+"use_external/fallback_path": "res://assets/material/Mug.tres",
+"use_external/path": "uid://dko05iek254qm"
 },
 "Inside": {
 "use_external/enabled": true,

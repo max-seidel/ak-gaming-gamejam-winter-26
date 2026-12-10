@@ -1,58 +1,109 @@
 [gd_scene format=3 uid="uid://ukrhpxuegroq"]
 
+[ext_resource type="Theme" uid="uid://bi54ign8ggomc" path="res://ui/theme/Classic95/Classic95.tres" id="1_82qly"]
 [ext_resource type="Script" uid="uid://b6sfun2nhy1lu" path="res://arcade/shop/mod_offer.gd" id="1_i1cr5"]
 [ext_resource type="Texture2D" uid="uid://bitab4ne4pbqa" path="res://assets/cartridge_sticker_blank.png" id="2_08xoi"]
+[ext_resource type="StyleBox" uid="uid://cvf3dsmakwphd" path="res://ui/theme/Classic95/Styles/Panel/Panel.tres" id="2_mix71"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mix71"]
 
 [sub_resource type="Theme" id="Theme_usids"]
 Panel/styles/panel = SubResource("StyleBoxTexture_mix71")
 
-[node name="ModOffer" type="Container" unique_id=1674681298]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -1920.0
-offset_bottom = -1080.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ModOffer" type="PanelContainer" unique_id=1575172611 node_paths=PackedStringArray("mod_description", "cartridge_thumbnail", "price_label", "buy_button")]
+offset_right = 784.0
+offset_bottom = 109.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme = ExtResource("1_82qly")
+theme_override_styles/panel = ExtResource("2_mix71")
 script = ExtResource("1_i1cr5")
+mod_description = NodePath("MarginContainer/Details/VBoxContainer/PanelContainer/Text/Name")
+cartridge_thumbnail = NodePath("MarginContainer/Details/PanelContainer/Thumbnail")
+price_label = NodePath("MarginContainer/Details/VBoxContainer/HBoxContainer/MarginContainer/Text/PriceAmountLabel")
+buy_button = NodePath("MarginContainer/Details/VBoxContainer/HBoxContainer/BuyButton")
 
-[node name="Details" type="HBoxContainer" parent="." unique_id=2094561373]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=194768343]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Details" type="HBoxContainer" parent="MarginContainer" unique_id=2094561373]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Thumbnail" type="TextureRect" parent="Details" unique_id=599095511]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Details" unique_id=1295699909]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("2_mix71")
+
+[node name="Thumbnail" type="TextureRect" parent="MarginContainer/Details/PanelContainer" unique_id=599095511]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 0
 theme = SubResource("Theme_usids")
 texture = ExtResource("2_08xoi")
+expand_mode = 5
 stretch_mode = 4
 
-[node name="Text" type="VBoxContainer" parent="Details" unique_id=1607465234]
-custom_minimum_size = Vector2(200, 0)
+[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/Details" unique_id=1188704941]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="Name" type="Label" parent="Details/Text" unique_id=1873457135]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Details/VBoxContainer" unique_id=128413698]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("2_mix71")
+
+[node name="Text" type="MarginContainer" parent="MarginContainer/Details/VBoxContainer/PanelContainer" unique_id=1115119126]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Name" type="RichTextLabel" parent="MarginContainer/Details/VBoxContainer/PanelContainer/Text" unique_id=522975323]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 20
+bbcode_enabled = true
+text = "[b]Title[/b]
+Description Lorem ipsum dolorem ames it set non vigor patem. Non vitem es seperator nexus leg ot mir. Opus est colare fortum in merculitum set.
+Lorem ipsum dolorem ames it set non vigor patem. Non vitem es seperator nexus leg ot mir. Opus est colare fortum in merculitum set.Lorem ipsum dolorem ames it set non vigor patem. Non vitem es seperator nexus leg ot mir. Opus est colare fortum in merculitum set."
 
-[node name="Price" type="Label" parent="Details/Text" unique_id=487661771]
+[node name="HBoxContainer" type="VBoxContainer" parent="MarginContainer/Details/VBoxContainer" unique_id=1328896798]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Details/VBoxContainer/HBoxContainer" unique_id=1725783167]
+layout_mode = 2
+theme_override_constants/margin_top = 4
+
+[node name="Text" type="HBoxContainer" parent="MarginContainer/Details/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1462897237]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="MarginContainer/Details/VBoxContainer/HBoxContainer/MarginContainer/Text" unique_id=1019873321]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 20
+text = "Price:"
 
-[node name="BuyButton" type="Button" parent="Details/Text" unique_id=1579093220]
+[node name="PriceAmountLabel" type="Label" parent="MarginContainer/Details/VBoxContainer/HBoxContainer/MarginContainer/Text" unique_id=861984246]
+layout_mode = 2
+size_flags_vertical = 3
+text = "9999"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Details/VBoxContainer/HBoxContainer" unique_id=1785278602]
+layout_mode = 2
+
+[node name="BuyButton" type="Button" parent="MarginContainer/Details/VBoxContainer/HBoxContainer" unique_id=1579093220]
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 3
 text = "BUY!!!"
 
-[node name="Timer" type="Timer" parent="Details/Text/BuyButton" unique_id=183588301]
+[node name="Timer" type="Timer" parent="MarginContainer/Details/VBoxContainer/HBoxContainer/BuyButton" unique_id=183588301]
 
-[connection signal="pressed" from="Details/Text/BuyButton" to="." method="_on_buy_button_pressed"]
+[connection signal="pressed" from="MarginContainer/Details/VBoxContainer/HBoxContainer/BuyButton" to="." method="_on_buy_button_pressed"]

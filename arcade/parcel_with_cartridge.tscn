@@ -14,5 +14,6 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 cartridge = NodePath("../Cartridge")
 
 [node name="Cartridge" parent="." unique_id=1731266796 instance=ExtResource("3_kl8i2")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
 [connection signal="input_event" from="Parcel" to="." method="_on_package_clicked"]

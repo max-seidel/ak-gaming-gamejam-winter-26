@@ -2,9 +2,12 @@
 
 [ext_resource type="Theme" uid="uid://bi54ign8ggomc" path="res://ui/theme/Classic95/Classic95.tres" id="1_fslbk"]
 [ext_resource type="Script" uid="uid://bcexukyo5ag3" path="res://arcade/shop/shop.gd" id="2_lklje"]
-[ext_resource type="Script" uid="uid://k767e8hrb1fm" path="res://arcade/shop/shop_offers.gd" id="3_fslbk"]
+[ext_resource type="StyleBox" uid="uid://cvf3dsmakwphd" path="res://ui/theme/Classic95/Styles/Panel/Panel.tres" id="3_v0mx4"]
+[ext_resource type="Texture2D" uid="uid://cp1iaacll03u8" path="res://assets/textures/coin.png" id="4_840io"]
 
-[node name="Shop" type="Control" unique_id=2058152784]
+[node name="Shop" type="Control" unique_id=2058152784 node_paths=PackedStringArray("coin_label", "offers_container")]
+custom_maximum_size = Vector2(700, 600)
+propagate_maximum_size = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,6 +16,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_fslbk")
 script = ExtResource("2_lklje")
+coin_label = NodePath("MarginContainer/VBoxContainer/TopBar/PanelContainer2/MarginContainer/HBoxContainer/CoinCountLabel")
+offers_container = NodePath("MarginContainer/VBoxContainer/ScrollContainer/Offers")
 
 [node name="Panel" type="Panel" parent="." unique_id=1155062324]
 layout_mode = 1
@@ -22,46 +27,78 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TopBar" type="HBoxContainer" parent="." unique_id=1822848925]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1381647084]
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_bottom = 123.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 10)
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
-[node name="Coins" type="Label" parent="TopBar" unique_id=1814595291]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1763497313]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1822848925]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopBar" unique_id=1325455335]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 1
-offset_transform_enabled = true
-offset_transform_position = Vector2(50, 0)
-theme_override_font_sizes/font_size = 70
+theme_override_styles/panel = ExtResource("3_v0mx4")
 
-[node name="Slogan" type="Label" parent="TopBar" unique_id=894968836]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopBar/PanelContainer" unique_id=619227536]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Slogan" type="Label" parent="MarginContainer/VBoxContainer/TopBar/PanelContainer/MarginContainer" unique_id=894968836]
 layout_mode = 2
 size_flags_horizontal = 6
 theme_override_font_sizes/font_size = 70
 text = "SHOP NOW!!!"
 
-[node name="empty" type="Label" parent="TopBar" unique_id=868685162]
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopBar" unique_id=250546001]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = ExtResource("3_v0mx4")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TopBar/PanelContainer2" unique_id=414000392]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopBar/PanelContainer2/MarginContainer" unique_id=2042144135]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/TopBar/PanelContainer2/MarginContainer/HBoxContainer" unique_id=126297653]
+layout_mode = 2
+texture = ExtResource("4_840io")
+expand_mode = 2
+
+[node name="CoinCountLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar/PanelContainer2/MarginContainer/HBoxContainer" unique_id=210488950]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 70
+text = "0"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1669312021]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=274445892]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Offers" type="GridContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=2068992695]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 1
-
-[node name="Offers" type="GridContainer" parent="." unique_id=2068992695]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -800.0
-offset_top = -400.0
-offset_right = 800.0
-offset_bottom = 400.0
-grow_horizontal = 2
-grow_vertical = 2
-columns = 2
-script = ExtResource("3_fslbk")
+size_flags_vertical = 2

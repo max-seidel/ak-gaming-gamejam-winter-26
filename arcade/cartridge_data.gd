@@ -9,10 +9,6 @@ class_name CartridgeData
 @export var thumbnail: Texture2D
 @export var texture3D: Texture2D
 @export var modifier: GameMod
-
-
-func on_open_shop() -> Texture2D:
-	return thumbnail
 	
 	
 func on_buy() -> void:

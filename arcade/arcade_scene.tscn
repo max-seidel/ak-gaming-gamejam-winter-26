@@ -1,14 +1,11 @@
-[gd_scene format=4 uid="uid://y1ffqn7882x"]
+[gd_scene format=3 uid="uid://y1ffqn7882x"]
 
 [ext_resource type="Script" uid="uid://6r8cottqbj7n" path="res://arcade/package_spawner.gd" id="1_6e5cy"]
-[ext_resource type="Script" uid="uid://177xenl7ca2p" path="res://util/component/push_input_to_viewport_component.gd" id="1_dubd4"]
 [ext_resource type="PackedScene" uid="uid://dgxq8dsl0d7y3" path="res://arcade/arcade_machine.tscn" id="1_jcs8t"]
-[ext_resource type="PackedScene" uid="uid://cal3tp4axlda" path="res://arcade/shop/shop.tscn" id="2_4ll85"]
+[ext_resource type="PackedScene" uid="uid://bc6l4n7bh357f" path="res://arcade/desk.tscn" id="2_4rrid"]
 [ext_resource type="Script" uid="uid://cctd70krpk32y" path="res://util/component/anchor_snap_component.gd" id="2_sl6cf"]
 [ext_resource type="Script" uid="uid://cs6iy1hbnjcx1" path="res://util/component/forward_emit_component.gd" id="3_vucn1"]
 [ext_resource type="Script" uid="uid://d1eb6eejaatb0" path="res://arcade/arcade_region.gd" id="8_o8bn5"]
-[ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="9_bosda"]
-[ext_resource type="Script" uid="uid://b3jb1fx771oi8" path="res://util/component/hover_set_visible_component.gd" id="10_on1yx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uvxym"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -21,88 +18,22 @@ sky_material = SubResource("ProceduralSkyMaterial_uvxym")
 background_mode = 2
 sky = SubResource("Sky_p86g1")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_uvxym"]
-size = Vector3(1.6366577, 0.83496475, 0.9984131)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_v2ds7"]
-size = Vector3(0.7011719, 0.5796051, 0.55566406)
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_uvxym"]
-_surfaces = [{
-"aabb": AABB(-0.82211304, -0.41357422, -0.5, 1.6442261, 1.3859661, 1),
-"attribute_data": PackedByteArray("AACAPwAAAAB2Omg/AAAAAHY6aD9TVEc/AACAPwAAAAAAAAAATiy+PQAAgD9OLL49AACAPwAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAAAB2Omg/U1RHPwAAgD8AAIA/AACAPwAAAAAAAAAAAAAAAAAAAABOLL49AACAPwAAgD92Omg/sq5iPnY6aD8AAIA/AACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/AACAPwAAgD8AAIA/AAAAAHY6aD+yrmI+AACAPwAAgD+ne2o/nnU3P04Hxj6edTc/djpoP1NURz8AAAAAAACAPwAAgD8AAIA/AACAPwAAgD+ne2o/XtKJPqd7aj+edTc/AACAPwAAgD9OB8Y+nnU3PwAAAAAAAIA/AAAAAAAAgD9OB8Y+nnU3P04Hxj5e0ok+djpoP7KuYj4AAIA/AAAAAE4svj2yrmI+Tiy+PQAAAAAAAAAAAAAAAE4svj1TVEc/AACAP3Y6aD8AAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAP04svj1TVEc/AACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/AACAP3Y6aD8AAAAAdjpoPwAAAAAAAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAATiy+PQAAgD9OLL49sq5iPgAAAAAAAIA/AAAAAAAAgD9OLL49sq5iPgAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAKd7aj9e0ok+djpoP1NURz9OLL49U1RHPwAAAAAAAIA/AACAPwAAAABOB8Y+XtKJPqd7aj9e0ok+AAAAAAAAgD9OB8Y+XtKJPgAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAE4svj2yrmI+AACAPwAAAAAAAAAAAAAAAE4Hxj5e0ok+AACAPwAAAAAAAIA/AACAPwAAAAAAAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAIA/ZArBPQs5Yz8AAIA/CzljPwAAgD8AAIA/ZArBPaU35j0AAIA/AAAAAAAAAACz3mc/AACAP7PeZz8AAAAAAACAPwAAgD8AAIA/CzljPwAAAAAAAIA/AAAAAAAAAAAAAAAAAACAP7PeZz8AAIA/AACAPws5Yz8V91g+CzljPwAAAAAAAIA/otxzPwAAAAAAAAAAAAAAAAAAAAAAAIA/AACAP9g1Qj0AAAAA2DVCPQAAgD8AAIA/otxzPwAAAAAAAAAAAACAP6Lccz8AAIA/AACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/AACAPwAAAAAAAAAAs95nPwAAgD+z3mc/FfdYPgs5Yz8AAAAAAAAAAAAAAAAAAIA/AACAP6Lccz8AAIA/AAAAAAAAAAAAAAAApTfmPQAAgD8AAIA/ZArBPQAAAAAAAIA/AAAAAAAAgD8AAIA/ZArBPQAAAABkCsE9AACAP6U35j0AAIA/AAAAABX3WD6lN+Y9AAAAAAAAgD+z3mc/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAAAAABX3WD6lN+Y9AAAAAAAAAACz3mc/AACAP7PeZz8AAAAAAACAPwAAgD8AAAAA2DVCPQAAAAAAAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAotxzPwAAgD+i3HM/AAAAAAAAAAAAAIA/otxzPwAAAAAAAAAAAAAAAAAAAAAAAIA/FfdYPgs5Yz8V91g+pTfmPQAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAACz3mc/AACAP6Lccz8AAAAAAAAAAAAAAACi3HM/"),
-"format": 34359738391,
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 180,
-"vertex_data": PackedByteArray("AHZSvwDA074AAAC/AGArvwDA074AAAC/AGArvwAAbD4AAAC/AHZSvwDA074AAAC/AGArvwDA074AAAA/AGArvwDA074AAAC/AHZSvwDA074AAAC/AHZSvwDA0z4AAAC/AHZSvwDA074AAAA/AHZSvwDA074AAAC/AGArvwAAbD4AAAC/AHZSvwDA0z4AAAC/AHZSvwDA074AAAC/AHZSvwDA074AAAA/AGArvwDA074AAAA/AHZSvwDA074AAAA/AGArvwAAbD4AAAA/AGArvwDA074AAAA/AHZSvwDA074AAAA/AHZSvwDA0z4AAAC/AHZSvwDA0z4AAAA/AHZSvwDA074AAAA/AHZSvwDA0z4AAAA/AGArvwAAbD4AAAA/AHZSvwDA0z4AAAC/MGC2vgDA0z5O99S+MGC2vgDA0z7I4uc9AGArvwAAbD4AAAC/AHZSPwDA0z4AAAC/AHZSvwDA0z4AAAC/AHZSvwDA0z4AAAC/0E/CPgDA0z5O99S+MGC2vgDA0z5O99S+AHZSvwDA0z4AAAC/MGC2vgDA0z7I4uc9AHZSvwDA0z4AAAA/AHZSvwDA0z4AAAA/MGC2vgDA0z7I4uc90E/CPgDA0z7I4uc9AGArvwAAbD4AAAA/AHZSvwDA0z4AAAA/AGArPwAAbD4AAAA/AGArPwDA074AAAC/AHZSPwDA074AAAC/AGArPwAAbD4AAAC/AGArPwDA074AAAC/AHZSPwDA074AAAA/AHZSPwDA074AAAC/AHZSPwDA074AAAC/AHZSPwDA0z4AAAC/AGArPwAAbD4AAAC/AHZSPwDA074AAAC/AHZSPwDA0z4AAAA/AHZSPwDA0z4AAAC/AGArPwDA074AAAC/AGArPwDA074AAAA/AHZSPwDA074AAAA/AHZSPwDA074AAAC/AHZSPwDA074AAAA/AHZSPwDA0z4AAAA/AGArPwDA074AAAA/AGArPwAAbD4AAAA/AHZSPwDA074AAAA/AHZSPwDA074AAAA/AGArPwAAbD4AAAA/AHZSPwDA0z4AAAA/AHZSvwDA0z4AAAC/AHZSPwDA0z4AAAC/0E/CPgDA0z5O99S+AGArvwAAbD4AAAC/AGArPwAAbD4AAAC/AHZSPwDA0z4AAAC/AHZSPwDA0z4AAAC/0E/CPgDA0z7I4uc90E/CPgDA0z5O99S+AHZSvwDA0z4AAAA/0E/CPgDA0z7I4uc9AHZSPwDA0z4AAAA/AHZSvwDA0z4AAAA/AHZSPwDA0z4AAAA/AGArPwAAbD4AAAA/AHZSPwDA0z4AAAC/AHZSPwDA0z4AAAA/0E/CPgDA0z7I4uc9AGArvwDA074AAAC/AGArvwDA074AAAA/AGArvwAAbD4AAAC/AGArvwDA074AAAA/AGArvwAAbD4AAAA/AGArvwAAbD4AAAC/AGArvwAAbD4AAAC/AGArvwAAbD4AAAA/AGArPwAAbD4AAAA/AGArvwAAbD4AAAC/AGArPwAAbD4AAAA/AGArPwAAbD4AAAC/AGArPwDA074AAAC/AGArPwAAbD4AAAC/AGArPwAAbD4AAAA/AGArPwDA074AAAC/AGArPwAAbD4AAAA/AGArPwDA074AAAA/MGC2vpiOCD9O99S+MGC2vgDA0z5O99S+MAiMvpiOCD9O99S+MAiMvpiOCD9O99S+MGC2vgDA0z5O99S+0PeXPpiOCD9O99S+MGC2vpiOCD9O99S+MGC2vgDA0z7I4uc9MGC2vgDA0z5O99S+MGC2vpiOCD9O99S+MAiMvpiOCD9O99S+MGC2vpiOCD/I4uc9MGC2vpiOCD9O99S+MGC2vpiOCD/I4uc9MGC2vgDA0z7I4uc9MAiMvpiOCD9O99S+MAiMvpiOCD8AspA6MGC2vpiOCD/I4uc9MAiMvpiOCD9O99S+MAiMvqzueD9O99S+MAiMvqzueD8AspA6MAiMvpiOCD9O99S+0PeXPpiOCD9O99S+MAiMvqzueD9O99S+MAiMvpiOCD9O99S+MAiMvqzueD8AspA6MAiMvpiOCD8AspA6MAiMvqzueD9O99S+0PeXPqzueD8AspA6MAiMvqzueD8AspA6MGC2vpiOCD/I4uc90E/CPgDA0z7I4uc9MGC2vgDA0z7I4uc9MAiMvpiOCD8AspA60E/CPpiOCD/I4uc9MGC2vpiOCD/I4uc9MAiMvpiOCD8AspA6MAiMvqzueD8AspA60PeXPqzueD8AspA60PeXPpiOCD9O99S+MGC2vgDA0z5O99S+0E/CPpiOCD9O99S+0E/CPpiOCD9O99S+MGC2vgDA0z5O99S+0E/CPgDA0z5O99S+0PeXPpiOCD9O99S+0E/CPpiOCD9O99S+0PeXPpiOCD8AspA60E/CPpiOCD9O99S+0E/CPgDA0z5O99S+0E/CPpiOCD/I4uc90E/CPpiOCD9O99S+0E/CPpiOCD/I4uc90PeXPpiOCD8AspA60E/CPpiOCD/I4uc90E/CPgDA0z5O99S+0E/CPgDA0z7I4uc9MAiMvqzueD9O99S+0PeXPpiOCD9O99S+0PeXPqzueD9O99S+MAiMvqzueD9O99S+0PeXPqzueD9O99S+0PeXPqzueD8AspA60PeXPpiOCD9O99S+0PeXPpiOCD8AspA60PeXPqzueD9O99S+0PeXPpiOCD8AspA60PeXPqzueD8AspA60PeXPqzueD9O99S+MAiMvpiOCD8AspA60PeXPpiOCD8AspA60E/CPpiOCD/I4uc9MGC2vpiOCD/I4uc90E/CPpiOCD/I4uc90E/CPgDA0z7I4uc9MAiMvpiOCD8AspA60PeXPqzueD8AspA60PeXPpiOCD8AspA6/////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8/////f/9//n////9//3/+f////3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA////f/9//n////9//3/+f////3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA////f/9/AID///9//38AgP///3//fwCA////f/9/AID///9//38AgP///3//fwCA/38AAP//////fwAA//////9/AAD//////38AAP//////fwAA//////9/AAD/////AAD/f/9/AIAAAP9//38AgAAA/3//fwCAAAD/f/9/AIAAAP9//38AgAAA/3//fwCA/////wAA/z//////AAD/P/////8AAP8//////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//////AAD/f/////8AAP9///8AAAAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//////AAD/f///AAAAAP9///8AAAAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//3///wAAAAD/f///AAAAAP9///8AAAAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//////wAA/z//////AAD/P/////8AAP8//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5//3//////AAD/f///AAAAAP9//////wAA////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5/////f/9//n////9//3/+f////3//f/5//3///wAAAAD/f/////8AAP9///8AAAAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8/")
-}]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvxym"]
-albedo_color = Color(0.2592937, 0.2592937, 0.2592937, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dubd4"]
-
-[sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
-size = Vector2(16, 9)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_px2aq"]
-viewport_path = NodePath("WorldSketch/ShopScreen/ShopViewport")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d1pia"]
-resource_local_to_scene = true
-shading_mode = 0
-albedo_texture = SubResource("ViewportTexture_px2aq")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_px2aq"]
-size = Vector3(16, 9, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5jh51"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uegmi"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jcs8t"]
 transparency = 1
 albedo_color = Color(2.454227, 0, 0, 0.48235294)
 
 [sub_resource type="BoxMesh" id="BoxMesh_v2ds7"]
-material = SubResource("StandardMaterial3D_uegmi")
+material = SubResource("StandardMaterial3D_jcs8t")
 size = Vector3(1, 0.2421875, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o8bn5"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_px2aq"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5xpr"]
-transparency = 1
-shading_mode = 0
-albedo_color = Color(1, 1, 1, 0.1882353)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_jcs8t"]
-size = Vector3(0.97759414, 0.5616554, 0.0734404)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_r8h3m"]
-size = Vector3(0.723, 0.727, 0.0734404)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_o8bn5"]
-size = Vector3(0.4, 0.2, 0.93)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3oyg3"]
-size = Vector3(0.558, 0.421, 0.069)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_gtlb0"]
 size = Vector3(10.052261, 5.222595, 0.2553711)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4rrid"]
-size = Vector3(1, 0.9822998, 0.97058105)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_uegmi"]
-size = Vector3(1, 1.7910645, 0.9198822)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_d1pia"]
-size = Vector3(1.638623, 0.8305664, 1)
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_v2ds7"]
-height = 3.4125977
-radius = 0.40429688
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_v2ds7"]
 
@@ -115,53 +46,19 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1661527745]
 environment = SubResource("Environment_dubd4")
 
-[node name="WorldSketch" type="Node3D" parent="." unique_id=829076238]
+[node name="ArcadeMachine" parent="." unique_id=637070589 node_paths=PackedStringArray("cartridge_region_camera_anchor") instance=ExtResource("1_jcs8t")]
+transform = Transform3D(0.29088524, 0, -0.95675796, 0, 1, 0, 0.95675796, 0, 0.29088524, -0.0926584, 0, -0.467335)
+cartridge_region_camera_anchor = NodePath("../Regions/ParcelCartridgeCameraAnchor")
 
-[node name="ArcadeMachine" parent="WorldSketch" unique_id=637070589 instance=ExtResource("1_jcs8t")]
+[node name="Desk" parent="." unique_id=2089591229 node_paths=PackedStringArray("parcel_region_camera_anchor") instance=ExtResource("2_4rrid")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1384071, 0, -0.26603562)
+parcel_region_camera_anchor = NodePath("../Regions/ParcelCartridgeCameraAnchor")
 
-[node name="Desk" type="StaticBody3D" parent="WorldSketch" unique_id=261686632]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0061963, 0.41480166, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldSketch/Desk" unique_id=629696946]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0030517578, -0.0018901825, -0.006652832)
-shape = SubResource("BoxShape3D_uvxym")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="WorldSketch/Desk" unique_id=452236229]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004949093, 0.6600113, -0.17132497)
-shape = SubResource("BoxShape3D_v2ds7")
-
-[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="WorldSketch/Desk" unique_id=2007573315]
-mesh = SubResource("ArrayMesh_uvxym")
-surface_material_override/0 = SubResource("StandardMaterial3D_uvxym")
-
-[node name="Floor" type="CSGBox3D" parent="WorldSketch" unique_id=591821314]
+[node name="Floor" type="CSGBox3D" parent="." unique_id=591821314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 size = Vector3(14.477539, 1, 7.6367188)
 material = SubResource("StandardMaterial3D_dubd4")
-
-[node name="ShopScreen" type="Area3D" parent="WorldSketch" unique_id=1165386067]
-transform = Transform3D(0.034, 0, 0, 0, 0.034, 0, 0, 0, 0.034, 2.0175595, 1.1701297, 0.0042333007)
-
-[node name="PushInputToViewportComponent" type="Node" parent="WorldSketch/ShopScreen" unique_id=1597141984 node_paths=PackedStringArray("sub_viewport", "mesh_instance")]
-script = ExtResource("1_dubd4")
-sub_viewport = NodePath("../ShopViewport")
-mesh_instance = NodePath("../ComputerScreen")
-parent_path = NodePath("..")
-metadata/_custom_type_script = "uid://177xenl7ca2p"
-
-[node name="ComputerScreen" type="MeshInstance3D" parent="WorldSketch/ShopScreen" unique_id=1107126630]
-mesh = SubResource("QuadMesh_v2ds7")
-surface_material_override/0 = SubResource("StandardMaterial3D_d1pia")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldSketch/ShopScreen" unique_id=1241303510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.24990734)
-shape = SubResource("BoxShape3D_px2aq")
-
-[node name="ShopViewport" type="SubViewport" parent="WorldSketch/ShopScreen" unique_id=1507898990]
-size = Vector2i(1920, 1080)
-
-[node name="Shop" parent="WorldSketch/ShopScreen/ShopViewport" unique_id=2058152784 instance=ExtResource("2_4ll85")]
 
 [node name="PackageSpawner" type="Marker3D" parent="." unique_id=305052398 node_paths=PackedStringArray("spawn_blocking_area", "_spawn_area_blocked_indicator")]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 1.4295588, 1.3388152, -0.033851385)
@@ -209,139 +106,29 @@ parent_signal_name = &"pressed"
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://cs6iy1hbnjcx1"
 
-[node name="CameraAnchors" type="Node3D" parent="." unique_id=790439270]
+[node name="Regions" type="Node3D" parent="." unique_id=790439270]
 
-[node name="Camera3D" type="Camera3D" parent="CameraAnchors" unique_id=912022938]
+[node name="Camera3D" type="Camera3D" parent="Regions" unique_id=912022938]
 transform = Transform3D(0.9781476, 0.036103494, -0.20475306, 0, 0.9848078, 0.17364821, 0.2079117, -0.16985358, 0.96328735, 0.30942905, 1.3302999, 2.3740258)
 
-[node name="AnchorSnapComponent" type="Node" parent="CameraAnchors/Camera3D" unique_id=2075381926]
+[node name="AnchorSnapComponent" type="Node" parent="Regions/Camera3D" unique_id=2075381926]
 script = ExtResource("2_sl6cf")
 autoload_name = &"GlobalEventBus"
 updated_anchor_signal_name = &"updated_camera_anchor"
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://cctd70krpk32y"
 
-[node name="ArcadeRegion" type="Area3D" parent="CameraAnchors" unique_id=959932083 node_paths=PackedStringArray("marker")]
+[node name="ArcadeRegion" type="Area3D" parent="Regions" unique_id=959932083 node_paths=PackedStringArray("marker")]
 script = ExtResource("8_o8bn5")
 is_overview_region = true
 marker = NodePath("OverviewCameraAnchor")
 metadata/_custom_type_script = "uid://d1eb6eejaatb0"
 
-[node name="OverviewCameraAnchor" type="Marker3D" parent="CameraAnchors/ArcadeRegion" unique_id=1054101336]
+[node name="OverviewCameraAnchor" type="Marker3D" parent="Regions/ArcadeRegion" unique_id=1054101336]
 transform = Transform3D(0.9781476, 0.03610349, -0.20475306, 0, 0.9848077, 0.1736482, 0.2079117, -0.16985357, 0.96328735, 0.30942905, 1.3302999, 2.3740258)
 
-[node name="GameRegion" type="Area3D" parent="CameraAnchors" unique_id=92673323 node_paths=PackedStringArray("hover_set_visible_component", "marker")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3946409, 0.29909658)
-script = ExtResource("8_o8bn5")
-hover_set_visible_component = NodePath("HoverSetVisibleComponent")
-marker = NodePath("GameCameraAnchor")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CameraAnchors/GameRegion" unique_id=1746136378]
-transform = Transform3D(0.97759414, 0, 0, 0, 0.5616554, 0, 0, 0, 0.0734404, 0, 0, 0)
-mesh = SubResource("BoxMesh_px2aq")
-surface_material_override/0 = SubResource("StandardMaterial3D_d5xpr")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraAnchors/GameRegion" unique_id=2018221375]
-shape = SubResource("BoxShape3D_jcs8t")
-
-[node name="GameCameraAnchor" type="Marker3D" parent="CameraAnchors/GameRegion" unique_id=1711040968]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.029276729, 0.47922927)
-
-[node name="ForwardActionComponent" type="Node" parent="CameraAnchors/GameRegion" unique_id=1672679114]
-script = ExtResource("9_bosda")
-function_name = &"region_clicked"
-action_name = &"click"
-forward_on_pressed = false
-forward_on_released = true
-parent_path = NodePath("..")
-metadata/_custom_type_script = "uid://cy8t677p74uul"
-
-[node name="HoverSetVisibleComponent" type="Node" parent="CameraAnchors/GameRegion" unique_id=402526839 node_paths=PackedStringArray("affected_nodes")]
-script = ExtResource("10_on1yx")
-affected_nodes = [NodePath("../MeshInstance3D")]
-parent_path = NodePath("..")
-metadata/_custom_type_script = "uid://b3jb1fx771oi8"
-
-[node name="CartridgeRegion" type="Area3D" parent="CameraAnchors" unique_id=903370694 node_paths=PackedStringArray("hover_set_visible_component", "marker")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018657446, 0.48129869, 0.44161457)
-script = ExtResource("8_o8bn5")
-hover_set_visible_component = NodePath("HoverSetVisibleComponent")
-marker = NodePath("CartridgeCameraAnchor")
-
-[node name="SlotsMeshInstance3D" type="MeshInstance3D" parent="CameraAnchors/CartridgeRegion" unique_id=1177953552]
-transform = Transform3D(0.723, 0, 0, 0, 0.727, 0, 0, 0, 0.0734404, 0, 0, 0)
-mesh = SubResource("BoxMesh_px2aq")
-surface_material_override/0 = SubResource("StandardMaterial3D_d5xpr")
-
-[node name="SlotsCollisionShape3D" type="CollisionShape3D" parent="CameraAnchors/CartridgeRegion" unique_id=1389865599]
-shape = SubResource("BoxShape3D_r8h3m")
-
-[node name="ParcelMeshInstance3D2" type="MeshInstance3D" parent="CameraAnchors/CartridgeRegion" unique_id=1255400926]
-transform = Transform3D(0.4, 0, 0, 0, 0.2, 0, 0, 0, 0.93, 1.4266363, 0.44926775, -0.449)
-mesh = SubResource("BoxMesh_px2aq")
-surface_material_override/0 = SubResource("StandardMaterial3D_d5xpr")
-
-[node name="ParcelCollisionShape3D2" type="CollisionShape3D" parent="CameraAnchors/CartridgeRegion" unique_id=1232586172]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4266363, 0.44926775, -0.449)
-shape = SubResource("BoxShape3D_o8bn5")
-
-[node name="CartridgeCameraAnchor" type="Marker3D" parent="CameraAnchors/CartridgeRegion" unique_id=482842934]
-transform = Transform3D(0.9999192, -0.010810671, 0.00668998, 0.008250206, 0.9521525, 0.30551198, -0.009672671, -0.30543208, 0.95216477, 0.5659583, 0.5341457, 0.8733967)
-
-[node name="ForwardActionComponent" type="Node" parent="CameraAnchors/CartridgeRegion" unique_id=2060748863]
-script = ExtResource("9_bosda")
-function_name = &"region_clicked"
-action_name = &"click"
-forward_on_pressed = false
-forward_on_released = true
-parent_path = NodePath("..")
-metadata/_custom_type_script = "uid://cy8t677p74uul"
-
-[node name="HoverSetVisibleComponent" type="Node" parent="CameraAnchors/CartridgeRegion" unique_id=1975674920 node_paths=PackedStringArray("affected_nodes")]
-script = ExtResource("10_on1yx")
-affected_nodes = [NodePath("../SlotsMeshInstance3D"), NodePath("../ParcelMeshInstance3D2")]
-parent_path = NodePath("..")
-metadata/_custom_type_script = "uid://b3jb1fx771oi8"
-
-[node name="ShopRegion" type="Area3D" parent="CameraAnchors" unique_id=1049194204 node_paths=PackedStringArray("hover_set_visible_component", "marker")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0152478, 1.1752636, -0.0014492869)
-script = ExtResource("8_o8bn5")
-hover_set_visible_component = NodePath("HoverSetVisibleComponent")
-marker = NodePath("ShopCameraAnchor")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CameraAnchors/ShopRegion" unique_id=1884890890]
-transform = Transform3D(0.558, 0, 0, 0, 0.421, 0, 0, 0, 0.069, 0, 0, 0)
-mesh = SubResource("BoxMesh_px2aq")
-surface_material_override/0 = SubResource("StandardMaterial3D_d5xpr")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraAnchors/ShopRegion" unique_id=925020796]
-shape = SubResource("BoxShape3D_3oyg3")
-
-[node name="ShopCameraAnchor" type="Marker3D" parent="CameraAnchors/ShopRegion" unique_id=461892383]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017112255, 0.011131048, 0.32625884)
-
-[node name="ForwardActionComponent" type="Node" parent="CameraAnchors/ShopRegion" unique_id=580313301]
-script = ExtResource("9_bosda")
-function_name = &"region_clicked"
-action_name = &"click"
-forward_on_pressed = false
-forward_on_released = true
-parent_path = NodePath("..")
-metadata/_custom_type_script = "uid://cy8t677p74uul"
-
-[node name="HoverSetVisibleComponent" type="Node" parent="CameraAnchors/ShopRegion" unique_id=1946309160 node_paths=PackedStringArray("affected_nodes")]
-script = ExtResource("10_on1yx")
-affected_nodes = [NodePath("../MeshInstance3D")]
-parent_path = NodePath("..")
-metadata/_custom_type_script = "uid://b3jb1fx771oi8"
-
-[node name="ForwardShopClosed" type="Node" parent="CameraAnchors/ShopRegion" unique_id=1372848282]
-script = ExtResource("3_vucn1")
-autoload_name = &"GlobalEventBus"
-autoload_signal_name = &"shop_closed"
-parent_signal_name = &"region_left"
-parent_path = NodePath("..")
-metadata/_custom_type_script = "uid://cs6iy1hbnjcx1"
+[node name="ParcelCartridgeCameraAnchor" type="Marker3D" parent="Regions" unique_id=973132926]
+transform = Transform3D(0.97317886, -0.0634103, 0.22113799, 0, 0.9612617, 0.27563736, -0.23004973, -0.26824445, 0.9354796, 1.0130367, 0.93228614, 1.148323)
 
 [node name="FollowMouseWall" type="StaticBody3D" parent="." unique_id=984995313]
 visible = false
@@ -353,23 +140,5 @@ input_ray_pickable = false
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 2.092125, 0.16983032, -0.24921031)
 shape = SubResource("BoxShape3D_gtlb0")
 
-[node name="Machine" type="CollisionShape3D" parent="FollowMouseWall" unique_id=1024160993]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48094484, -0.033422843)
-shape = SubResource("BoxShape3D_4rrid")
-
-[node name="Machine2" type="CollisionShape3D" parent="FollowMouseWall" unique_id=970476648]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89553225, -0.04005891)
-shape = SubResource("BoxShape3D_uegmi")
-
-[node name="Desk" type="CollisionShape3D" parent="FollowMouseWall" unique_id=1730325902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0045655, 0.4152832, 0)
-shape = SubResource("BoxShape3D_d1pia")
-
-[node name="Computer" type="CollisionShape3D" parent="FollowMouseWall" unique_id=326685015]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.000127, 0.7062988, -0.22786248)
-shape = SubResource("CylinderShape3D_v2ds7")
-
 [node name="Floor" type="CollisionShape3D" parent="FollowMouseWall" unique_id=507720051]
 shape = SubResource("WorldBoundaryShape3D_v2ds7")
-
-[node name="Node3D" type="Node3D" parent="." unique_id=200902833]

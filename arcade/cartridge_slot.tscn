@@ -2,15 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cbbh8wash21cd" path="res://arcade/cartridge_slot.gd" id="1_k4t3u"]
 [ext_resource type="Script" uid="uid://b3jb1fx771oi8" path="res://util/component/hover_set_visible_component.gd" id="2_oqsw6"]
+[ext_resource type="PackedScene" uid="uid://bbio4u54s03st" path="res://assets/machine/cartridge_port.blend" id="3_6ac83"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d1pia"]
-size = Vector3(0.97753906, 0.821167, 0.16503906)
-
-[sub_resource type="BoxMesh" id="BoxMesh_uegmi"]
-size = Vector3(1, 0.2607422, 0.39404297)
+size = Vector3(0.043945313, 0.09689331, 0.13964844)
 
 [sub_resource type="BoxMesh" id="BoxMesh_k4t3u"]
-size = Vector3(1.0250854, 0.3018341, 0.4262085)
+size = Vector3(0.045578003, 0.03834915, 0.13964844)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uegmi"]
 transparency = 1
@@ -22,15 +20,10 @@ script = ExtResource("1_k4t3u")
 cartridge_anchor = NodePath("CartridgeAnchor")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2521252]
-transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, -0.0066268924, -0.019819697)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0037661744, 0.0133571625, 0)
 shape = SubResource("BoxShape3D_d1pia")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1501559727]
-transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, -0.066408545, -0.043144405)
-mesh = SubResource("BoxMesh_uegmi")
-
 [node name="CartridgeAnchor" type="Marker3D" parent="." unique_id=1471217390]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05034657, -0.031031873)
 gizmo_extents = 0.05
 
 [node name="HoverSetVisibleComponent" type="Node" parent="." unique_id=1125210882 node_paths=PackedStringArray("affected_nodes")]
@@ -40,6 +33,10 @@ parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://dl42uirb46y7a"
 
 [node name="HoverHighlight" type="MeshInstance3D" parent="." unique_id=1558377336]
-transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, -0.000327177, -0.0650158, -0.042988688)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0030899048, -0.015981674, 0)
+visible = false
 mesh = SubResource("BoxMesh_k4t3u")
 surface_material_override/0 = SubResource("StandardMaterial3D_uegmi")
+
+[node name="cartridge_port2" parent="." unique_id=680650 instance=ExtResource("3_6ac83")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

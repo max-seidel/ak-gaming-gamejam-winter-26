@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://dgxq8dsl0d7y3"]
 
 [ext_resource type="Script" uid="uid://177xenl7ca2p" path="res://util/component/push_input_to_viewport_component.gd" id="1_bhm56"]
+[ext_resource type="Script" uid="uid://deigeyvqmbl4h" path="res://arcade/arcade_machine.gd" id="1_cory7"]
 [ext_resource type="PackedScene" uid="uid://ylgugm5a2tac" path="res://jump_game/jump_game.tscn" id="1_fo7y3"]
 [ext_resource type="PackedScene" uid="uid://dn6dj50pcx7ox" path="res://arcade/cartridge_slot.tscn" id="2_0iquj"]
 [ext_resource type="Script" uid="uid://cfh4bljjxp4mg" path="res://arcade/game_screen.gd" id="2_wx3mw"]
 [ext_resource type="Material" uid="uid://ck5813lcnh2en" path="res://assets/shader/grayscale_material.tres" id="3_jcrdw"]
+[ext_resource type="PackedScene" uid="uid://b0b6lf3qoi828" path="res://assets/machine/machine_hull.blend" id="5_wx3mw"]
+[ext_resource type="Script" uid="uid://d1eb6eejaatb0" path="res://arcade/arcade_region.gd" id="6_2eniu"]
+[ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="7_cory7"]
+[ext_resource type="Script" uid="uid://b3jb1fx771oi8" path="res://util/component/hover_set_visible_component.gd" id="8_8bmx8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uegmi"]
 size = Vector3(16, 9, 0.5)
@@ -13,85 +18,160 @@ size = Vector3(16, 9, 0.5)
 size = Vector2(16, 9)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_fo7y3"]
-viewport_path = NodePath("GameScreen/JumpGameViewport")
+viewport_path = NodePath("machine_hull/GameScreen/JumpGameViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v66nj"]
 resource_local_to_scene = true
 shading_mode = 0
 albedo_texture = SubResource("ViewportTexture_fo7y3")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvxym"]
-albedo_color = Color(0.2592937, 0.2592937, 0.2592937, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_2afwu"]
+size = Vector3(16, 9, 1)
 
-[node name="Machine" type="Node3D" unique_id=637070589]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5xpr"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.1882353)
 
-[node name="GameScreen" type="Area3D" parent="." unique_id=406444261 node_paths=PackedStringArray("screen")]
-transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 1.3978598, 0.2892148)
+[sub_resource type="BoxShape3D" id="BoxShape3D_gclya"]
+size = Vector3(16, 19.338867, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_piyxc"]
+size = Vector3(16, 16.136719, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2eniu"]
+size = Vector3(0.033447266, 0.59472656, 0.73535156)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cory7"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.1882353)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8bmx8"]
+size = Vector3(0.033447266, 0.59472656, 0.73535156)
+
+[node name="Machine" type="Node3D" unique_id=637070589 node_paths=PackedStringArray("cartridge_region")]
+script = ExtResource("1_cory7")
+cartridge_region = NodePath("ParcelCartridgeRegion")
+
+[node name="machine_hull" parent="." unique_id=1101544599 instance=ExtResource("5_wx3mw")]
+
+[node name="GameScreen" type="Area3D" parent="machine_hull" unique_id=406444261 node_paths=PackedStringArray("screen")]
+transform = Transform3D(-2.1855695e-09, 0, 0.05, 0, 0.05, 0, -0.05, 0, -2.1855695e-09, 0.24460134, 1.4846987, 0.0009649098)
 script = ExtResource("2_wx3mw")
 screen = NodePath("ScreenMesh")
 
-[node name="PushInputToViewportComponent" type="Node" parent="GameScreen" unique_id=2021229362 node_paths=PackedStringArray("sub_viewport", "mesh_instance")]
+[node name="PushInputToViewportComponent" type="Node" parent="machine_hull/GameScreen" unique_id=2021229362 node_paths=PackedStringArray("sub_viewport", "mesh_instance")]
 script = ExtResource("1_bhm56")
 sub_viewport = NodePath("../JumpGameViewport")
 mesh_instance = NodePath("../ScreenMesh")
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://177xenl7ca2p"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GameScreen" unique_id=1789362119]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="machine_hull/GameScreen" unique_id=1789362119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.23744345)
 shape = SubResource("BoxShape3D_uegmi")
 debug_fill = false
 
-[node name="ScreenMesh" type="MeshInstance3D" parent="GameScreen" unique_id=1210410682]
+[node name="ScreenMesh" type="MeshInstance3D" parent="machine_hull/GameScreen" unique_id=1210410682]
 material_overlay = ExtResource("3_jcrdw")
 mesh = SubResource("QuadMesh_v2ds7")
 surface_material_override/0 = SubResource("StandardMaterial3D_v66nj")
 
-[node name="JumpGameViewport" type="SubViewport" parent="GameScreen" unique_id=398370852]
+[node name="JumpGameViewport" type="SubViewport" parent="machine_hull/GameScreen" unique_id=398370852]
 disable_3d = true
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="JumpGame" parent="GameScreen/JumpGameViewport" unique_id=148837836 instance=ExtResource("1_fo7y3")]
+[node name="JumpGame" parent="machine_hull/GameScreen/JumpGameViewport" unique_id=148837836 instance=ExtResource("1_fo7y3")]
 
-[node name="Machine3" type="CSGBox3D" parent="." unique_id=532413220]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47278005, 0)
-use_collision = true
-material = SubResource("StandardMaterial3D_uvxym")
+[node name="GameRegion" type="Area3D" parent="machine_hull/GameScreen" unique_id=492434407 node_paths=PackedStringArray("hover_set_visible_component", "marker")]
+transform = Transform3D(1, 0, 2.842171e-15, 0, 1, 0, -2.842171e-15, 0, 1, 0, 0, 0)
+script = ExtResource("6_2eniu")
+hover_set_visible_component = NodePath("HoverSetVisibleComponent")
+marker = NodePath("GameCameraAnchor")
 
-[node name="Machine4" type="CSGBox3D" parent="Machine3" unique_id=512116258]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8759765, -0.107421875)
-size = Vector3(1, 0.8930664, 0.78515625)
-material = SubResource("StandardMaterial3D_uvxym")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="machine_hull/GameScreen/GameRegion" unique_id=222503802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.55)
+mesh = SubResource("BoxMesh_2afwu")
+surface_material_override/0 = SubResource("StandardMaterial3D_d5xpr")
 
-[node name="Machine3" type="CSGBox3D" parent="Machine3" unique_id=563966105]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017700195, 0.005493164, 0.4368286)
-operation = 2
-size = Vector3(0.7331543, 0.720459, 0.12634277)
-material = SubResource("StandardMaterial3D_uvxym")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="machine_hull/GameScreen/GameRegion" unique_id=1077081123]
+transform = Transform3D(1, 0, 1.0658141e-14, 0, 1, 0, -1.0658141e-14, 0, 1, 0, -0.41552734, 0.5500002)
+shape = SubResource("BoxShape3D_gclya")
 
-[node name="CartridgeSlots" type="Node3D" parent="." unique_id=1143128999]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="machine_hull/GameScreen/GameRegion" unique_id=1293410530]
+transform = Transform3D(1, 4.2680085e-08, 3.4272425e-08, -4.2680117e-08, 0.2159386, 0.97640705, 3.4272404e-08, -0.97640705, 0.2159386, -3.259629e-07, -10.671703, 8.068006)
+shape = SubResource("BoxShape3D_piyxc")
 
-[node name="CartridgeSlot" parent="CartridgeSlots" unique_id=537850204 instance=ExtResource("2_0iquj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20816475, 0.26069677, 0.45570374)
+[node name="GameCameraAnchor" type="Marker3D" parent="machine_hull/GameScreen/GameRegion" unique_id=1111880556]
+transform = Transform3D(1, 0, 1.0658141e-14, 0, 1, 0, -1.0658141e-14, 0, 1, -3.1851232e-07, -0.029277802, 7.7631245)
 
-[node name="CartridgeSlot2" parent="CartridgeSlots" unique_id=1010657499 instance=ExtResource("2_0iquj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20816475, 0.6883733, 0.45570374)
+[node name="ForwardActionComponent" type="Node" parent="machine_hull/GameScreen/GameRegion" unique_id=1623548256]
+script = ExtResource("7_cory7")
+function_name = &"region_clicked"
+action_name = &"click"
+forward_on_pressed = false
+forward_on_released = true
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://cy8t677p74uul"
 
-[node name="CartridgeSlot3" parent="CartridgeSlots" unique_id=684819480 instance=ExtResource("2_0iquj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20816475, 0.47767654, 0.45570374)
+[node name="HoverSetVisibleComponent" type="Node" parent="machine_hull/GameScreen/GameRegion" unique_id=932026986 node_paths=PackedStringArray("affected_nodes")]
+script = ExtResource("8_8bmx8")
+affected_nodes = [NodePath("../MeshInstance3D")]
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://b3jb1fx771oi8"
 
-[node name="CartridgeSlot6" parent="CartridgeSlots" unique_id=432432042 instance=ExtResource("2_0iquj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2643693, 0.6883733, 0.45570374)
+[node name="CartridgeSlots" type="Node3D" parent="machine_hull" unique_id=1143128999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.930011, 0.3989332, 0)
 
-[node name="CartridgeSlot8" parent="CartridgeSlots" unique_id=1254080109 instance=ExtResource("2_0iquj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024253517, 0.6883733, 0.45570374)
+[node name="CartridgeSlot" parent="machine_hull/CartridgeSlots" unique_id=537850204 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.2)
 
-[node name="CartridgeSlot7" parent="CartridgeSlots" unique_id=987914501 instance=ExtResource("2_0iquj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2643693, 0.47767654, 0.45570374)
+[node name="CartridgeSlot2" parent="machine_hull/CartridgeSlots" unique_id=1754240175 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.2)
 
-[node name="CartridgeSlot4" parent="CartridgeSlots" unique_id=23772163 instance=ExtResource("2_0iquj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26628846, 0.26069677, 0.45570374)
+[node name="CartridgeSlot3" parent="machine_hull/CartridgeSlots" unique_id=1269551824 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
 
-[node name="CartridgeSlot5" parent="CartridgeSlots" unique_id=315868282 instance=ExtResource("2_0iquj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030626118, 0.26069677, 0.45570374)
+[node name="CartridgeSlot4" parent="machine_hull/CartridgeSlots" unique_id=406452122 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, -0.2)
+
+[node name="CartridgeSlot5" parent="machine_hull/CartridgeSlots" unique_id=1511089484 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -0.2)
+
+[node name="CartridgeSlot6" parent="machine_hull/CartridgeSlots" unique_id=23048978 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.175, -0.2)
+
+[node name="CartridgeSlot7" parent="machine_hull/CartridgeSlots" unique_id=934187420 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.175, 0)
+
+[node name="CartridgeSlot8" parent="machine_hull/CartridgeSlots" unique_id=1992345510 instance=ExtResource("2_0iquj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.175, 0.2)
+
+[node name="ParcelCartridgeRegion" type="Area3D" parent="." unique_id=1651586202 node_paths=PackedStringArray("hover_set_visible_component")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0150344, 0.38198555, 0.0011850595)
+script = ExtResource("6_2eniu")
+hover_set_visible_component = NodePath("HoverSetVisibleComponent")
+
+[node name="SlotsMeshInstance3D" type="MeshInstance3D" parent="ParcelCartridgeRegion" unique_id=1118456858]
+mesh = SubResource("BoxMesh_2eniu")
+surface_material_override/0 = SubResource("StandardMaterial3D_cory7")
+
+[node name="SlotsCollisionShape3D" type="CollisionShape3D" parent="ParcelCartridgeRegion" unique_id=1823238328]
+shape = SubResource("BoxShape3D_8bmx8")
+
+[node name="ForwardActionComponent" type="Node" parent="ParcelCartridgeRegion" unique_id=125982413]
+script = ExtResource("7_cory7")
+function_name = &"region_clicked"
+action_name = &"click"
+forward_on_pressed = false
+forward_on_released = true
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://cy8t677p74uul"
+
+[node name="HoverSetVisibleComponent" type="Node" parent="ParcelCartridgeRegion" unique_id=466232687 node_paths=PackedStringArray("affected_nodes")]
+script = ExtResource("8_8bmx8")
+affected_nodes = [NodePath("../SlotsMeshInstance3D")]
+parent_path = NodePath("..")
+metadata/_custom_type_script = "uid://b3jb1fx771oi8"

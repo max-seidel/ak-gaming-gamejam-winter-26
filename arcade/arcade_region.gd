@@ -52,7 +52,7 @@ func _connect_signals() -> void:
 func update_hover_component_enabled() -> void:
 	if is_overview_region:
 		return
-	hover_set_visible_component.is_enabled = current_region != self
+	hover_set_visible_component.is_enabled = current_region.marker != self.marker
 
 
 func region_clicked() -> void:
@@ -67,7 +67,5 @@ static func back_to_overview() -> void:
 	current_region = overview_region
 
 	GlobalEventBus.updated_camera_anchor.emit(current_region.marker)
-	
-
 
 #endregion

@@ -65,6 +65,29 @@ bg_color = Color(0.761719, 0.777344, 0.792969, 1)
 
 [sub_resource type="StyleBoxEmpty" id="2"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ihy1f"]
+content_margin_left = 0.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nv41s"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
 [sub_resource type="StyleBoxFlat" id="7"]
 bg_color = Color(0, 0, 0.8, 1)
 expand_margin_top = 2.0
@@ -216,8 +239,8 @@ HScrollBar/icons/increment_pressed = ExtResource("38")
 HScrollBar/styles/grabber = ExtResource("40")
 HScrollBar/styles/grabber_highlight = ExtResource("40")
 HScrollBar/styles/grabber_pressed = ExtResource("40")
-HScrollBar/styles/scroll = null
-HScrollBar/styles/scroll_focus = null
+HScrollBar/styles/scroll = SubResource("StyleBoxFlat_ihy1f")
+HScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_nv41s")
 HSeparator/styles/separator = null
 HSlider/icons/grabber = ExtResource("50")
 HSlider/icons/grabber_disabled = ExtResource("49")
@@ -272,6 +295,12 @@ ProgressBar/colors/font_color = Color(0, 0, 0, 1)
 ProgressBar/fonts/font = ExtResource("1_y5f34")
 ProgressBar/styles/background = SubResource("6")
 ProgressBar/styles/fill = SubResource("5")
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
+RichTextLabel/fonts/bold_font = ExtResource("1_y5f34")
+RichTextLabel/fonts/bold_italics_font = ExtResource("1_y5f34")
+RichTextLabel/fonts/italics_font = ExtResource("1_y5f34")
+RichTextLabel/fonts/mono_font = ExtResource("1_y5f34")
+RichTextLabel/fonts/normal_font = ExtResource("1_y5f34")
 SpinBox/icons/updown = ExtResource("48")
 TabContainer/colors/font_disabled_color = Color(0.523438, 0.523438, 0.523438, 1)
 TabContainer/colors/font_hovered_color = Color(0, 0, 0, 1)
@@ -336,7 +365,8 @@ VScrollBar/icons/increment_pressed = ExtResource("42")
 VScrollBar/styles/grabber = ExtResource("45")
 VScrollBar/styles/grabber_highlight = ExtResource("45")
 VScrollBar/styles/grabber_pressed = ExtResource("45")
-VScrollBar/styles/scroll = null
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_ihy1f")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_nv41s")
 VSeparator/styles/separator = null
 VSlider/icons/grabber = ExtResource("52")
 VSlider/icons/grabber_disabled = ExtResource("53")
