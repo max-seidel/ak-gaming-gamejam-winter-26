@@ -48,7 +48,7 @@ _subresources={
 },
 "CPU_gold": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/material/cpu_gold.tres",
+"use_external/fallback_path": "res://assets/material/gold.tres",
 "use_external/path": "uid://dx6o84imfnt31"
 },
 "CPU_text": {
@@ -63,8 +63,8 @@ _subresources={
 },
 "D-Pad_arrows": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/material/machine_d-pad_arrows.tres",
-"use_external/path": "uid://bbbx3gyb6ql3h"
+"use_external/fallback_path": "res://assets/material/solo_plan_rosa.tres",
+"use_external/path": "uid://dko05iek254qm"
 },
 "cpu_middle": {
 "use_external/enabled": true,
@@ -93,7 +93,7 @@ _subresources={
 },
 "machine_screen": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/material/machine_screen.tres",
+"use_external/fallback_path": "res://assets/material/screen.tres",
 "use_external/path": "uid://dxg5j31cfiwmu"
 }
 }

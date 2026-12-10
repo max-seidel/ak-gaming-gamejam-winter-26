@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bc6l4n7bh357f" path="res://arcade/desk.tscn" id="2_4rrid"]
 [ext_resource type="Script" uid="uid://cctd70krpk32y" path="res://util/component/anchor_snap_component.gd" id="2_sl6cf"]
 [ext_resource type="Script" uid="uid://cs6iy1hbnjcx1" path="res://util/component/forward_emit_component.gd" id="3_vucn1"]
+[ext_resource type="Material" uid="uid://dbe82kpf0hd8v" path="res://assets/material/stary_wallpaper.tres" id="7_jcs8t"]
+[ext_resource type="Material" uid="uid://bic5ksggitgh8" path="res://assets/material/shapes_carpet.tres" id="8_4rrid"]
 [ext_resource type="Script" uid="uid://d1eb6eejaatb0" path="res://arcade/arcade_region.gd" id="8_o8bn5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uvxym"]
@@ -15,10 +17,9 @@ ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 sky_material = SubResource("ProceduralSkyMaterial_uvxym")
 
 [sub_resource type="Environment" id="Environment_dubd4"]
-background_mode = 2
+background_mode = 1
 sky = SubResource("Sky_p86g1")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dubd4"]
+ambient_light_source = 3
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5jh51"]
 
@@ -37,11 +38,15 @@ size = Vector3(10.052261, 5.222595, 0.2553711)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_v2ds7"]
 
-[node name="ArcadeScene" type="Node3D" unique_id=707654231]
+[sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
+material = ExtResource("7_jcs8t")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1881850099]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-shadow_enabled = true
+[sub_resource type="QuadMesh" id="QuadMesh_uegmi"]
+lightmap_size_hint = Vector2i(38, 35)
+size = Vector2(7, 7)
+orientation = 1
+
+[node name="ArcadeScene" type="Node3D" unique_id=707654231]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1661527745]
 environment = SubResource("Environment_dubd4")
@@ -53,12 +58,6 @@ cartridge_region_camera_anchor = NodePath("../Regions/ParcelCartridgeCameraAncho
 [node name="Desk" parent="." unique_id=2089591229 node_paths=PackedStringArray("parcel_region_camera_anchor") instance=ExtResource("2_4rrid")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1384071, 0, -0.26603562)
 parcel_region_camera_anchor = NodePath("../Regions/ParcelCartridgeCameraAnchor")
-
-[node name="Floor" type="CSGBox3D" parent="." unique_id=591821314]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-use_collision = true
-size = Vector3(14.477539, 1, 7.6367188)
-material = SubResource("StandardMaterial3D_dubd4")
 
 [node name="PackageSpawner" type="Marker3D" parent="." unique_id=305052398 node_paths=PackedStringArray("spawn_blocking_area", "_spawn_area_blocked_indicator")]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 1.4295588, 1.3388152, -0.033851385)
@@ -142,3 +141,24 @@ shape = SubResource("BoxShape3D_gtlb0")
 
 [node name="Floor" type="CollisionShape3D" parent="FollowMouseWall" unique_id=507720051]
 shape = SubResource("WorldBoundaryShape3D_v2ds7")
+
+[node name="Room" type="Node3D" parent="." unique_id=1954333820]
+
+[node name="WallBack" type="MeshInstance3D" parent="Room" unique_id=1400844530]
+transform = Transform3D(7.4203153, 0, 0, 0, 3.3272047, 0, 0, 0, 1, -0.70303345, 1.663166, -0.91877806)
+mesh = SubResource("QuadMesh_v2ds7")
+
+[node name="WallSide" type="MeshInstance3D" parent="Room" unique_id=1793389683]
+transform = Transform3D(-3.2435227e-07, 0, -1, 0, 3.3272047, 0, 7.4203153, 0, -4.371139e-08, 2.7472987, 1.663166, 2.5749583)
+mesh = SubResource("QuadMesh_v2ds7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room" unique_id=1371015054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62092066, 0, 2.5124145)
+mesh = SubResource("QuadMesh_uegmi")
+surface_material_override/0 = ExtResource("8_4rrid")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=309558838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5416157, 2.1530368, 2.4501982)
+light_color = Color(1, 0.86800003, 0.78, 1)
+shadow_enabled = true
+omni_range = 8.979005

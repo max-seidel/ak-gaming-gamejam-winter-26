@@ -41,11 +41,6 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"Handle": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/material/Mug.tres",
-"use_external/path": "uid://dko05iek254qm"
-},
 "Inside": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/material/mus_inside.tres",
@@ -53,7 +48,7 @@ _subresources={
 },
 "Mug": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/material/Mug.tres",
+"use_external/fallback_path": "res://assets/material/solo_plan_rosa.tres",
 "use_external/path": "uid://dko05iek254qm"
 }
 }

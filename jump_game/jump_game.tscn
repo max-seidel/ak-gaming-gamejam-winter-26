@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://riq6yop4kims" path="res://jump_game/ui/game_over_screen.tscn" id="6_ebfvk"]
 [ext_resource type="Script" uid="uid://x8wmtb3jdpcp" path="res://jump_game/game/score_counter.gd" id="7_t8akt"]
 [ext_resource type="PackedScene" uid="uid://bs7g6a8chdlak" path="res://jump_game/ui/jump_game_hud.tscn" id="8_t8akt"]
+[ext_resource type="Texture2D" uid="uid://nheq3ehb3kvg" path="res://assets/machine/vaporwave_wallpaper.png" id="11_1gf2s"]
+[ext_resource type="Texture2D" uid="uid://dj4onrmcf68ku" path="res://assets/textures/background_loop_1.png" id="12_gmamd"]
 
 [node name="JumpGame" type="Node2D" unique_id=148837836]
 script = ExtResource("1_30dsw")
@@ -69,3 +71,22 @@ metadata/_custom_type_script = "uid://u81uekatcjym"
 [node name="GameOverScreen" parent="CanvasLayer" unique_id=730849637 instance=ExtResource("6_ebfvk")]
 
 [node name="JumpGameHUD" parent="CanvasLayer" unique_id=128618327 instance=ExtResource("8_t8akt")]
+
+[node name="Praralax" type="Node2D" parent="." unique_id=467859388]
+z_index = -1
+
+[node name="Parallax2D2" type="Parallax2D" parent="Praralax" unique_id=770087627]
+scroll_scale = Vector2(1, 0.07)
+repeat_size = Vector2(0, 2160)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Praralax/Parallax2D2" unique_id=1672209742]
+texture = ExtResource("12_gmamd")
+offset = Vector2(0, 1080)
+
+[node name="Parallax2D1" type="Parallax2D" parent="Praralax" unique_id=1943972498]
+scroll_scale = Vector2(1, 0.07)
+scroll_offset = Vector2(0, 530)
+
+[node name="BaseWallpaper" type="Sprite2D" parent="Praralax/Parallax2D1" unique_id=1747880066]
+texture = ExtResource("11_1gf2s")

@@ -48,8 +48,8 @@ _subresources={
 },
 "cartridge_port_gold": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/material/cartridge_gold.tres",
-"use_external/path": "uid://mr785wl67do2"
+"use_external/fallback_path": "res://assets/material/gold.tres",
+"use_external/path": "uid://dx6o84imfnt31"
 }
 }
 }

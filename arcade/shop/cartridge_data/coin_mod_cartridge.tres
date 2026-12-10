@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://n11j1nprnfam" path="res://jump_game/game_mods/set_coin_spawn_probability_mod.gd" id="1_wm28n"]
 [ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="2_p0c03"]
-[ext_resource type="Texture2D" uid="uid://btspqkpoq5qau" path="res://assets/textures/cartridge_thumbnail_coins.png" id="3_g30n4"]
+[ext_resource type="Texture2D" uid="uid://bitab4ne4pbqa" path="res://assets/cartridge_sticker_blank.png" id="3_g30n4"]
 
 [sub_resource type="Resource" id="Resource_4rrid"]
 script = ExtResource("1_wm28n")
@@ -11,8 +11,8 @@ metadata/_custom_type_script = "uid://n11j1nprnfam"
 
 [resource]
 script = ExtResource("2_p0c03")
-name = "Spawn Coins Mod"
-description = "A mod that starts sawning coins on platforms. Use coins to then buy more upgrades in the shop."
+name = "CoinModCartridge"
+price = 22222
 thumbnail = ExtResource("3_g30n4")
 modifier = SubResource("Resource_4rrid")
 metadata/_custom_type_script = "uid://c8mt5mynqegnh"

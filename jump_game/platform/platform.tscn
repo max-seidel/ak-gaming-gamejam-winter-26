@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cis45yloimbc5"]
 
-[ext_resource type="Texture2D" uid="uid://bex37kohqgfsq" path="res://icon.svg" id="1_m2451"]
 [ext_resource type="Script" uid="uid://wpbfon80kqi2" path="res://jump_game/platform/platform.gd" id="1_vuyyw"]
+[ext_resource type="Texture2D" uid="uid://bx6cd4gjb00oj" path="res://assets/textures/platform.png" id="2_vuyyw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uegmi"]
-size = Vector2(78, 6)
+size = Vector2(78, 18)
 
 [node name="Platform" type="StaticBody2D" unique_id=191383686 node_paths=PackedStringArray("coin_spawn_point")]
 script = ExtResource("1_vuyyw")
@@ -15,8 +15,8 @@ shape = SubResource("RectangleShape2D_uegmi")
 one_way_collision = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1405761817]
-scale = Vector2(0.625, 0.05)
-texture = ExtResource("1_m2451")
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_vuyyw")
 
 [node name="CoinSpawnPoint" type="Marker2D" parent="." unique_id=235233738]
 position = Vector2(0, -32)

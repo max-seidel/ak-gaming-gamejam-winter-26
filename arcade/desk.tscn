@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://6r8cottqbj7n" path="res://arcade/package_spawner.gd" id="9_ieokh"]
 [ext_resource type="PackedScene" uid="uid://bfpkek2m8mu1q" path="res://assets/table/pictureframe.blend" id="11_0mht3"]
 [ext_resource type="PackedScene" uid="uid://suqfip6dwevy" path="res://assets/table/Coffe_Mug.blend" id="12_t10f5"]
+[ext_resource type="PackedScene" uid="uid://b1ixn7lukxjfy" path="res://assets/table/Container_fragezeichen.blend" id="13_3xvyh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uvxym"]
 size = Vector3(1.6, 0.8106445, 0.6)
@@ -128,3 +129,6 @@ transform = Transform3D(-0.9984017, 0, -0.056515757, 0, 1, 0, 0.056515757, 0, -0
 
 [node name="Coffe_Mug" parent="." unique_id=484453612 instance=ExtResource("12_t10f5")]
 transform = Transform3D(-0.9913889, 0, 0.13095039, 0, 1, 0, -0.13095039, 0, -0.9913889, 0.78178835, 0.81064475, 0.2537163)
+
+[node name="Container_fragezeichen" parent="." unique_id=492348247 instance=ExtResource("13_3xvyh")]
+transform = Transform3D(0.939552, 0, 0.3424062, 0, 1, 0, -0.3424062, 0, 0.939552, 1.4110489, 0.84564453, 0.6664109)

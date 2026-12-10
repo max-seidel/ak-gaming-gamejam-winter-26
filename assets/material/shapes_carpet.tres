@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bic5ksggitgh8"]
+
+[ext_resource type="Shader" uid="uid://w3ykafxy5xmo" path="res://assets/shader/albedo_normal_independent_shader.gdshader" id="1_gitum"]
+[ext_resource type="Texture2D" uid="uid://clbt5qb3ehvsw" path="res://assets/textures/carpet.png" id="2_gitum"]
+[ext_resource type="Texture2D" uid="uid://dps6u6hn3qkuf" path="res://assets/textures/carpet_ao.png" id="3_7o0ya"]
+[ext_resource type="Texture2D" uid="uid://bwqiu0snprw0g" path="res://assets/textures/carpet_normal.png" id="3_gitum"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gitum")
+shader_parameter/albedo_tex = ExtResource("2_gitum")
+shader_parameter/normal_tex = ExtResource("3_gitum")
+shader_parameter/ao_tex = ExtResource("3_7o0ya")
+shader_parameter/albedo_uv_scale = Vector2(3, 3)
+shader_parameter/normal_uv_scale = Vector2(10, 10)
+shader_parameter/normal_strength = 0.999999977648
+shader_parameter/roughness = 1.0
+shader_parameter/ao_light_affect = 1.0
