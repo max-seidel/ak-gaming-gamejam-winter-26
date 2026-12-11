@@ -10,6 +10,9 @@ extends CharacterBody2D
 
 @export var kill_zone: Marker2D
 
+@export var kill_player_stream: AudioStreamPlayer
+@export var jump_player_stream: AudioStreamPlayer
+
 ## If true this character no longer executes physics process
 var _is_dead: bool = false
 
@@ -50,7 +53,7 @@ func jump() -> void:
 	if Input.is_action_pressed("high_jump_cheat"):
 		velocity += JumpGameDifficulty.get_current_jump_velocity() * up_direction * 2.0
 	velocity += JumpGameDifficulty.get_current_jump_velocity() * up_direction
-	#jump_sound.play()
+	jump_player_stream.play()
 
 
 ## Called every physics frame, moving the character sideways depending on the inputs
@@ -69,6 +72,7 @@ func move_sideways() -> void:
 func check_game_over() -> void:
 	if global_position.y < kill_zone.global_position.y:
 		return
+	kill_player_stream.play()
 	Game.trigger_game_over()
 
 #region

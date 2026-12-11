@@ -7,6 +7,8 @@ class_name Coin
 ## The amount of coins awarded when coin is collected
 var _count: int
 
+@export var asp: AudioStreamPlayer
+
 # endregion
 
 #region Node Notifications
@@ -41,6 +43,7 @@ func _on_body_entered(body: Node2D) -> void:
     
 func _collect_coin() -> void:
     Game.modify_coin_count(_count)
+    asp.play()
     
     queue_free()
 

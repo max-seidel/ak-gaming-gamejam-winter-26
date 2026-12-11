@@ -2,15 +2,31 @@
 
 [ext_resource type="Script" uid="uid://cnestcamt3xkc" path="res://jump_game/character/character.gd" id="1_5tu8k"]
 [ext_resource type="Texture2D" uid="uid://by506clgrkpyt" path="res://assets/player_char.png" id="2_bb05n"]
+[ext_resource type="AudioStream" uid="uid://cylb47yc3ow38" path="res://sounds/jump.wav" id="3_lydkp"]
+[ext_resource type="AudioStream" uid="uid://bscqx367v73ys" path="res://sounds/game_over.wav" id="4_ngwj8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v2ds7"]
 size = Vector2(42, 92)
 
-[node name="Character" type="CharacterBody2D" unique_id=1032260719]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_v2ds7"]
+random_pitch = 1.1892071
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("3_lydkp")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_oowsk"]
+random_pitch = 1.1892071
+random_volume_offset_db = 4.0
+streams_count = 1
+stream_0/stream = ExtResource("4_ngwj8")
+
+[node name="Character" type="CharacterBody2D" unique_id=1032260719 node_paths=PackedStringArray("kill_player_stream", "jump_player_stream")]
 script = ExtResource("1_5tu8k")
 jump_velocity = 900.0
 sideways_acceleration = 40.0
 sideways_max_velocity = 500.0
+kill_player_stream = NodePath("PlayGameOver")
+jump_player_stream = NodePath("PlayJump")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2088984081]
 position = Vector2(0, -62.926064)
@@ -21,3 +37,9 @@ shape = SubResource("RectangleShape2D_v2ds7")
 position = Vector2(-5, -67.92606)
 scale = Vector2(0.43737805, 0.43737805)
 texture = ExtResource("2_bb05n")
+
+[node name="PlayJump" type="AudioStreamPlayer" parent="." unique_id=1294198660]
+stream = SubResource("AudioStreamRandomizer_v2ds7")
+
+[node name="PlayGameOver" type="AudioStreamPlayer" parent="." unique_id=1461600708]
+stream = SubResource("AudioStreamRandomizer_oowsk")

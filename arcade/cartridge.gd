@@ -13,6 +13,8 @@ class_name Cartridge
 ## The reference to the Cartridge Thumbnail
 @export var cartridge_sticker_mesh: MeshInstance3D
 
+@export var cart_insert: AudioStreamPlayer
+
 ## The [CartridgeSlot] the cartridge is currently slot into
 var current_cartridge_slot: CartridgeSlot
 
@@ -76,6 +78,7 @@ func try_inserting_into_slot() -> void:
 		closest_hovered_cartridge_slot = hovered_cartridge_slot as CartridgeSlot
 		
 	closest_hovered_cartridge_slot.slot_into_cartridge_slot(self)
+	cart_insert.play()
 
 #endregion
 
