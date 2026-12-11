@@ -10,7 +10,9 @@ config_version=5
 
 [application]
 
-config/name="Arcade Game [Working Title]"
+config/name="Plug & Bug"
+config/description="A game where you have to fix a vintage arcade machine by buying cartridges of the internet and slotting them into your machine. Be wary though: Some online sellers just want to make a quick buck of you!"
+config/version="0.1.0"
 run/main_scene="uid://b33xexyb4bero"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"

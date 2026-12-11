@@ -12,6 +12,15 @@
 [ext_resource type="PackedScene" uid="uid://bs7g6a8chdlak" path="res://jump_game/ui/jump_game_hud.tscn" id="8_t8akt"]
 [ext_resource type="Texture2D" uid="uid://nheq3ehb3kvg" path="res://assets/machine/vaporwave_wallpaper.png" id="11_1gf2s"]
 [ext_resource type="Texture2D" uid="uid://dj4onrmcf68ku" path="res://assets/textures/background_loop_1.png" id="12_gmamd"]
+[ext_resource type="Script" uid="uid://b1r15lsfn0ira" path="res://jump_game/sides_blocker.gd" id="13_r5eui"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gmamd"]
+normal = Vector2(1, 0)
+distance = -960.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_r5eui"]
+normal = Vector2(-1, 0)
+distance = -960.0
 
 [node name="JumpGame" type="Node2D" unique_id=148837836]
 script = ExtResource("1_30dsw")
@@ -91,3 +100,12 @@ scroll_offset = Vector2(0, 530)
 
 [node name="BaseWallpaper" type="Sprite2D" parent="Praralax/Parallax2D1" unique_id=1747880066]
 texture = ExtResource("11_1gf2s")
+
+[node name="SidesBlocker" type="StaticBody2D" parent="." unique_id=285024754]
+script = ExtResource("13_r5eui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SidesBlocker" unique_id=2129883204]
+shape = SubResource("WorldBoundaryShape2D_gmamd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="SidesBlocker" unique_id=166986033]
+shape = SubResource("WorldBoundaryShape2D_r5eui")

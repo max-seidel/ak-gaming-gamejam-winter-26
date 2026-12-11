@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SetSideBlockingMod" format=3 uid="uid://dumue6wtkkeqr"]
+
+[ext_resource type="Script" uid="uid://cbhkgowiax11p" path="res://jump_game/game_mods/set_side_blocking_mod.gd" id="1_oaafl"]
+
+[resource]
+script = ExtResource("1_oaafl")
+enable_side_blocking = false
+metadata/_custom_type_script = "uid://cbhkgowiax11p"

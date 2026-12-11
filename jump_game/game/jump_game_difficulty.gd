@@ -57,6 +57,7 @@ func _reload_mods() -> void:
     platform_pool = DEFAULT_PLATFORM_POOL.duplicate()
     platform_pool_weight = DEFAULT_PLATFORM_POOL_WEIGHTS.duplicate()
     jump_velocity = DEFAULT_JUMP_VELOCITY
+    sides_blocked = DEFAULT_SIDES_BLOCKED
 
     load_mods()
 
@@ -171,5 +172,12 @@ var jump_velocity: float
 
 func get_current_jump_velocity() -> float:
     return jump_velocity
+
+
+const DEFAULT_SIDES_BLOCKED: bool = true
+var sides_blocked: bool
+
+func get_sides_blocked() -> bool:
+    return sides_blocked
 
 #endregion

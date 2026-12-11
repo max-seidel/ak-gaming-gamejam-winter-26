@@ -42,7 +42,14 @@ func _initial_load() -> void:
 
 
 func restock() -> void:
-	print("Restock!")
+	var cartridge: CartridgeData = cartridge_queue.pop_front()
+	if not cartridge:
+		return
+	
+	var offer_instance: ModOffer = OFFER_SCENE.instantiate()
+	offer_instance.cartridge = cartridge
+	offer_instance.shop = self
+	offers_container.add_child(offer_instance)
 
 
 #endregion

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CartridgeData" format=3 uid="uid://b40ffd05ksagb"]
+
+[ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="1_ok844"]
+[ext_resource type="Resource" uid="uid://dumue6wtkkeqr" path="res://jump_game/game_mods/side_blocking_mod.tres" id="1_qyvad"]
+
+[resource]
+script = ExtResource("1_ok844")
+name = "disable_side_blocking_cartridge"
+description = "[b]Aperture Science[/b]
+Using latest portal technology, makes it possible to wrap around the edges of the screen."
+price = 90
+modifier = ExtResource("1_qyvad")
+metadata/_custom_type_script = "uid://c8mt5mynqegnh"
