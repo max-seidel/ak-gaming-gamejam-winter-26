@@ -9,7 +9,8 @@ const CARTRIDGES: Array[CartridgeData] = [
 	#preload("uid://q0dljxqbs61"),
 	preload("uid://dspuhmqhb4xeb"),
 	preload("uid://bxniuqprlpec2"),
-	preload("uid://b40ffd05ksagb")
+	preload("uid://b40ffd05ksagb"),
+	preload("uid://c018x2skllsmg")
 ]
 
 

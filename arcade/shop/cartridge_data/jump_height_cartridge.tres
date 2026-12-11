@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://g3pj6m40cgys" path="res://jump_game/game_mods/increase_jump_height_mod.tres" id="1_jxa48"]
 [ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="2_s5olq"]
+[ext_resource type="Texture2D" uid="uid://dxop2qeb4ntnm" path="res://assets/textures/cartridge_thumbnail_higher_jump.png" id="3_s5olq"]
 
 [resource]
 script = ExtResource("2_s5olq")
@@ -10,5 +11,6 @@ description = "[b]Bouncy Boi[/b]
 Increases the jump height slightly.
 [u]Note:[/u]: This upgrade stacks with simmilar upgrades."
 price = 40
+thumbnail = ExtResource("3_s5olq")
 modifier = ExtResource("1_jxa48")
 metadata/_custom_type_script = "uid://c8mt5mynqegnh"
