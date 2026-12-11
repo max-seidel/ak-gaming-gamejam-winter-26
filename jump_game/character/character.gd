@@ -50,6 +50,7 @@ func jump() -> void:
 	if Input.is_action_pressed("high_jump_cheat"):
 		velocity += JumpGameDifficulty.get_current_jump_velocity() * up_direction * 2.0
 	velocity += JumpGameDifficulty.get_current_jump_velocity() * up_direction
+	jump_sound.play()
 
 
 ## Called every physics frame, moving the character sideways depending on the inputs
