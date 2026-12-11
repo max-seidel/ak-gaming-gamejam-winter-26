@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b33xexyb4bero"]
 
+[ext_resource type="Theme" uid="uid://bi54ign8ggomc" path="res://ui/theme/Classic95/Classic95.tres" id="1_u184e"]
 [ext_resource type="Theme" uid="uid://crxxgcs383dd8" path="res://ui/theme/main_theme.tres" id="1_uhj5c"]
+[ext_resource type="Texture2D" uid="uid://dnq65ksxdmq1d" path="res://assets/main_menu_background.png" id="2_joh67"]
 [ext_resource type="Script" uid="uid://dbi8wc6mbbt8b" path="res://util/component/on_pressed_load_scene_component.gd" id="2_omy8q"]
 [ext_resource type="Script" uid="uid://m3sqp5kjlmy2" path="res://util/component/on_pressed_set_visible_component.gd" id="3_omy8q"]
 [ext_resource type="Script" uid="uid://c4nnlnp8wlwlh" path="res://util/component/on_pressed_quit_game_component.gd" id="4_i5wg5"]
@@ -13,65 +15,83 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_uhj5c")
+theme = ExtResource("1_u184e")
 
-[node name="ButtonsMarginContainer" type="MarginContainer" parent="." unique_id=625438449]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=459118407]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -50.5
-offset_right = 155.0
-offset_bottom = 50.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 10
+texture = ExtResource("2_joh67")
+expand_mode = 2
 
-[node name="ButtonsHBoxContainer" type="VBoxContainer" parent="ButtonsMarginContainer" unique_id=1414457903]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1415732648]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="CenterContainer" unique_id=339337418]
 layout_mode = 2
 
-[node name="PlayButton" type="Button" parent="ButtonsMarginContainer/ButtonsHBoxContainer" unique_id=1319819699]
+[node name="Panel" type="Panel" parent="CenterContainer/MarginContainer2" unique_id=816550756]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/MarginContainer2" unique_id=787295111]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ButtonsHBoxContainer" type="VBoxContainer" parent="CenterContainer/MarginContainer2/MarginContainer" unique_id=1414457903]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="CenterContainer/MarginContainer2/MarginContainer/ButtonsHBoxContainer" unique_id=1319819699]
 layout_mode = 2
 theme = ExtResource("1_uhj5c")
-theme_type_variation = &"MainMenuButton"
 text = "Play"
 
-[node name="OnPressedLoadSceneComponent" type="Node" parent="ButtonsMarginContainer/ButtonsHBoxContainer/PlayButton" unique_id=2065320320]
+[node name="OnPressedLoadSceneComponent" type="Node" parent="CenterContainer/MarginContainer2/MarginContainer/ButtonsHBoxContainer/PlayButton" unique_id=2065320320]
 script = ExtResource("2_omy8q")
 scene = "uid://y1ffqn7882x"
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://b3kwq2vx7tghd"
 
-[node name="OptionsButton" type="Button" parent="ButtonsMarginContainer/ButtonsHBoxContainer" unique_id=1150651218]
+[node name="OptionsButton" type="Button" parent="CenterContainer/MarginContainer2/MarginContainer/ButtonsHBoxContainer" unique_id=1150651218]
 visible = false
 layout_mode = 2
-theme_type_variation = &"MainMenuButton"
 text = "Options"
 
-[node name="OnPressedSetVisibleComponent" type="Node" parent="ButtonsMarginContainer/ButtonsHBoxContainer/OptionsButton" unique_id=1378343926]
+[node name="OnPressedSetVisibleComponent" type="Node" parent="CenterContainer/MarginContainer2/MarginContainer/ButtonsHBoxContainer/OptionsButton" unique_id=1378343926]
 script = ExtResource("3_omy8q")
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://m3sqp5kjlmy2"
 
-[node name="CreditsButton" type="Button" parent="ButtonsMarginContainer/ButtonsHBoxContainer" unique_id=1331449768]
+[node name="CreditsButton" type="Button" parent="CenterContainer/MarginContainer2/MarginContainer/ButtonsHBoxContainer" unique_id=1331449768]
 layout_mode = 2
-theme_type_variation = &"MainMenuButton"
 text = "Credits"
 
-[node name="OnPressedSetVisibleComponent" type="Node" parent="ButtonsMarginContainer/ButtonsHBoxContainer/CreditsButton" unique_id=1398872373 node_paths=PackedStringArray("nodes_to_set_visibility")]
+[node name="OnPressedSetVisibleComponent" type="Node" parent="CenterContainer/MarginContainer2/MarginContainer/ButtonsHBoxContainer/CreditsButton" unique_id=1398872373 node_paths=PackedStringArray("nodes_to_set_visibility")]
 script = ExtResource("3_omy8q")
-nodes_to_set_visibility = [NodePath("../../../../CreditsScreen")]
+nodes_to_set_visibility = [NodePath("../../../../../../CreditsScreen")]
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://m3sqp5kjlmy2"
 
-[node name="QuitButton" type="Button" parent="ButtonsMarginContainer/ButtonsHBoxContainer" unique_id=489860921]
+[node name="QuitButton" type="Button" parent="CenterContainer/MarginContainer2/MarginContainer/ButtonsHBoxContainer" unique_id=489860921]
 layout_mode = 2
-theme_type_variation = &"MainMenuButton"
 text = "Quit"
 
-[node name="OnPressedQuitGameComponent" type="Node" parent="ButtonsMarginContainer/ButtonsHBoxContainer/QuitButton" unique_id=492740811]
+[node name="OnPressedQuitGameComponent" type="Node" parent="CenterContainer/MarginContainer2/MarginContainer/ButtonsHBoxContainer/QuitButton" unique_id=492740811]
 script = ExtResource("4_i5wg5")
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://c4nnlnp8wlwlh"
 
 [node name="CreditsScreen" parent="." unique_id=1992693790 instance=ExtResource("5_3c04x")]
+visible = false
 layout_mode = 1

@@ -1,18 +1,23 @@
 [gd_scene format=3 uid="uid://brpbu1628emdc"]
 
 [ext_resource type="Script" uid="uid://m3sqp5kjlmy2" path="res://util/component/on_pressed_set_visible_component.gd" id="1_lpigq"]
+[ext_resource type="Theme" uid="uid://bi54ign8ggomc" path="res://ui/theme/Classic95/Classic95.tres" id="1_p8co8"]
 
-[node name="CreditsScreen" type="PanelContainer" unique_id=1992693790]
+[node name="CreditsScreen" type="MarginContainer" unique_id=152080456]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_p8co8")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=393817871]
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=2091292702]
+[node name="PanelContainer" type="MarginContainer" parent="CenterContainer" unique_id=1843497691]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="CenterContainer/PanelContainer" unique_id=946199772]
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=681772254]
