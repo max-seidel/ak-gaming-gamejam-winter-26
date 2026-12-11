@@ -8,8 +8,8 @@ size = Vector2(77, 8)
 
 [node name="Platform" type="StaticBody2D" unique_id=191383686 node_paths=PackedStringArray("coin_spawn_point")]
 script = ExtResource("1_qx2kn")
-coin_spawn_point = NodePath("CoinSpawnPoint")
 coin_spawn_probability_factor = 200.0
+coin_spawn_point = NodePath("CoinSpawnPoint")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=73195431]
 position = Vector2(-0.5, -1)

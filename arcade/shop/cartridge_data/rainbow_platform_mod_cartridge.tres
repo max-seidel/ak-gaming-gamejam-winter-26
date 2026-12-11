@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CartridgeData" format=3 uid="uid://d3c3aptiwes3p"]
+
+[ext_resource type="Resource" uid="uid://cxp8mhb7u8yx2" path="res://jump_game/game_mods/rainbow_platform_mod.tres" id="1_xjynh"]
+[ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="2_2giiy"]
+[ext_resource type="Texture2D" uid="uid://jc5yrlclpwjy" path="res://assets/textures/rainbow_platform_cartridge.png" id="3_xjynh"]
+
+[resource]
+script = ExtResource("2_2giiy")
+name = "coins_cartridge"
+description = "[b]Pride <3[/b]
+Randomly spawns rainbow platforms. They look pretty! (And spawn coins a bit more often than usual)"
+price = 70
+thumbnail = ExtResource("3_xjynh")
+modifier = ExtResource("1_xjynh")
+metadata/_custom_type_script = "uid://c8mt5mynqegnh"

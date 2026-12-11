@@ -5,6 +5,7 @@ extends Node
 #region Node Notifications
 
 func _enter_tree() -> void:
+    DEFAULT_PLATFORM_POOL = [load("uid://cis45yloimbc5")]
     _connect_signals()
     _reload_mods()
 
@@ -143,7 +144,7 @@ var is_color_screen: bool = false
 #region Platforms
 
 ## The platforms spawned by [PlatformSpawner]
-const DEFAULT_PLATFORM_POOL: Array[PackedScene] = [preload("uid://cis45yloimbc5")]
+var DEFAULT_PLATFORM_POOL: Array[PackedScene] = []
 var platform_pool: Array[PackedScene]
 
 ## The relative weight of spawning per attempt for each platform

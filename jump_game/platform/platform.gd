@@ -39,8 +39,9 @@ func spawn_coin() -> void:
 	if randf() > spawn_probability:
 		return
 
-	var coin: Coin = COIN_SCENE.instantiate()
+	var coin: Coin = COIN_SCENE.instantiate() 
 	add_child(coin)
+	
 	coin.transform = coin_spawn_point.transform
 
 #endregion
