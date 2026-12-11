@@ -6,8 +6,9 @@
 
 [resource]
 script = ExtResource("2_1sg0r")
-name = "Graphics Card"
-description = "Renders the game in stunning RGB color space."
+name = "color_screen_cartridge"
+description = "[b]Now with colors[/b]
+Upgrade your arcade machine with a graphics card and enjoy the game in stunning new colors."
 price = 30
 thumbnail = ExtResource("3_qwri0")
 modifier = ExtResource("1_aqgd0")

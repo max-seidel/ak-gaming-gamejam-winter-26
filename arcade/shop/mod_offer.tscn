@@ -19,7 +19,7 @@ theme = ExtResource("1_82qly")
 theme_override_styles/panel = ExtResource("2_mix71")
 script = ExtResource("1_i1cr5")
 mod_description = NodePath("MarginContainer/Details/VBoxContainer/PanelContainer/Text/Name")
-cartridge_thumbnail = NodePath("MarginContainer/Details/PanelContainer/Thumbnail")
+cartridge_thumbnail = NodePath("MarginContainer/Details/Thumbnail")
 price_label = NodePath("MarginContainer/Details/VBoxContainer/HBoxContainer/MarginContainer/Text/PriceAmountLabel")
 buy_button = NodePath("MarginContainer/Details/VBoxContainer/HBoxContainer/BuyButton")
 
@@ -35,11 +35,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Details" unique_id=1295699909]
-layout_mode = 2
-theme_override_styles/panel = ExtResource("2_mix71")
-
-[node name="Thumbnail" type="TextureRect" parent="MarginContainer/Details/PanelContainer" unique_id=599095511]
+[node name="Thumbnail" type="TextureRect" parent="MarginContainer/Details" unique_id=599095511]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_vertical = 0
@@ -47,6 +43,9 @@ theme = SubResource("Theme_usids")
 texture = ExtResource("2_08xoi")
 expand_mode = 5
 stretch_mode = 4
+
+[node name="PanelContainer" type="VSeparator" parent="MarginContainer/Details" unique_id=367351005]
+layout_mode = 2
 
 [node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/Details" unique_id=1188704941]
 layout_mode = 2

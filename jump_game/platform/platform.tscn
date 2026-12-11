@@ -4,13 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://bx6cd4gjb00oj" path="res://assets/textures/platform.png" id="2_vuyyw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uegmi"]
-size = Vector2(78, 18)
+size = Vector2(77, 8)
 
 [node name="Platform" type="StaticBody2D" unique_id=191383686 node_paths=PackedStringArray("coin_spawn_point")]
 script = ExtResource("1_vuyyw")
 coin_spawn_point = NodePath("CoinSpawnPoint")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=73195431]
+position = Vector2(-0.5, -1)
 shape = SubResource("RectangleShape2D_uegmi")
 one_way_collision = true
 

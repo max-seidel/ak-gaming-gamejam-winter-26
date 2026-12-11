@@ -11,7 +11,7 @@ class_name Cartridge
 @export var follow_mouse_component: FollowMouseComponent
 
 ## The reference to the Cartridge Thumbnail
-@export var cartridge_thumbnail: Sprite3D
+@export var cartridge_sticker_mesh: MeshInstance3D
 
 ## The [CartridgeSlot] the cartridge is currently slot into
 var current_cartridge_slot: CartridgeSlot
@@ -22,6 +22,7 @@ var current_cartridge_slot: CartridgeSlot
 
 func _enter_tree() -> void:
 	set_cartridge_enabled(false)
+	_set_sticker_texture(data.thumbnail)
 
 
 func _ready() -> void:
@@ -85,5 +86,14 @@ func set_cartridge_enabled(enabled: bool) -> void:
 	visible = enabled
 	process_mode = PROCESS_MODE_ALWAYS if enabled else PROCESS_MODE_DISABLED
 	reset_physics_interpolation()	
+
+#endregion
+
+#region Cartridge Look
+
+func _set_sticker_texture(texture: Texture2D) -> void:
+	var material: ShaderMaterial = cartridge_sticker_mesh.get_surface_override_material(0).duplicate()
+	material.set_shader_parameter("texture_albedo", texture)
+	cartridge_sticker_mesh.set_surface_override_material(0, material)
 
 #endregion

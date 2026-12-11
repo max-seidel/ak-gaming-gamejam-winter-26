@@ -8,8 +8,11 @@ class_name ArcadeRegion
 signal region_left()
 
 ## The fallback region, which other regions are selectable from. Only when the camera is here, other Regions are clickable
-@export var is_overview_region: bool = false
+@export var is_main_region: bool = false
 static var overview_region: ArcadeRegion
+
+## The identifier for the region
+@export var region: StringName
 
 static var current_region: ArcadeRegion:
 	set(new_current_region):
@@ -27,14 +30,14 @@ static var current_region: ArcadeRegion:
 #region Node Notifications
 
 func _enter_tree() -> void:
-	if is_overview_region:
+	if is_main_region:
 		overview_region = self
 		GlobalEventBus.back_to_overview.connect(back_to_overview)
 	_connect_signals()
 
 
 func _ready() -> void:
-	if is_overview_region:
+	if is_main_region:
 		back_to_overview()
 
 
@@ -50,7 +53,7 @@ func _connect_signals() -> void:
 
 
 func update_hover_component_enabled() -> void:
-	if is_overview_region:
+	if is_main_region:
 		return
 	hover_set_visible_component.is_enabled = current_region.marker != self.marker
 

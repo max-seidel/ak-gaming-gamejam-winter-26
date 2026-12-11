@@ -41,10 +41,45 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"Material": {
+"container_inside": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/material/solo_plan_rosa.tres",
-"use_external/path": "uid://dko05iek254qm"
+"use_external/fallback_path": "res://assets/material/machine_inside.tres",
+"use_external/path": "uid://dy0wta16f7ptp"
+},
+"pen_metal.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/pen_metal.tres",
+"use_external/path": "uid://cvq65hohwpr6"
+},
+"pen_shaft.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/ball_pen.tres",
+"use_external/path": "uid://bia2ujfeam4jw"
+},
+"pencil_black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/machine_rim.tres",
+"use_external/path": "uid://ddra7msqk1yog"
+},
+"pencil_wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/pictureframe_backside.tres",
+"use_external/path": "uid://drqnonuesyhv4"
+},
+"scissors_metal": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/lamp_metal.tres",
+"use_external/path": "uid://cw1an71y5fwiq"
+},
+"scissors_plastic": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/scissors_plastic.tres",
+"use_external/path": "uid://du1jhmmnvji2k"
+},
+"solo_plan_container": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/solo_plan_container.tres",
+"use_external/path": "uid://dsovw70xkd72x"
 }
 }
 }

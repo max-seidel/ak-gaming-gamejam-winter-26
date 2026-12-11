@@ -103,14 +103,3 @@ func update_hovered_bodies() -> void:
 			hovered_bodies.append(result.collider)
 			hovered_bodies_positions[result.collider] =result.position
 		excluded_rids.append(result.rid)
-
-
-
-
-
-
-
-
-
-
-

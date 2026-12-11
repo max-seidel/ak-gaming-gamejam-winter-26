@@ -38,6 +38,7 @@ size = Vector3(0.7, 0.6, 0.01)
 [node name="ShopRegion" type="Area3D" parent="." unique_id=520338851 node_paths=PackedStringArray("hover_set_visible_component", "marker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.194, 0)
 script = ExtResource("1_f4d4t")
+region = &"shop"
 hover_set_visible_component = NodePath("HoverSetVisibleComponent")
 marker = NodePath("ShopCameraAnchor")
 

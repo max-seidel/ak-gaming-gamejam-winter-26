@@ -11,6 +11,15 @@
 [ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="7_cory7"]
 [ext_resource type="Script" uid="uid://b3jb1fx771oi8" path="res://util/component/hover_set_visible_component.gd" id="8_8bmx8"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_v2ds7"]
+size = Vector3(1.3434296, 0.8825439, 1.1794434)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cory7"]
+size = Vector3(0.7281914, 2.338922, 1.1794434)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2afwu"]
+size = Vector3(1.0827742, 0.3222534, 1.1794434)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_uegmi"]
 size = Vector3(16, 9, 0.5)
 
@@ -56,6 +65,23 @@ cartridge_region = NodePath("ParcelCartridgeRegion")
 
 [node name="machine_hull" parent="." unique_id=1101544599 instance=ExtResource("5_wx3mw")]
 
+[node name="StaticBody3D" type="StaticBody3D" parent="machine_hull" unique_id=111875893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+collision_layer = 64
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="machine_hull/StaticBody3D" unique_id=1747164248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42282563, -0.05872804, -0.009155273)
+shape = SubResource("BoxShape3D_v2ds7")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="machine_hull/StaticBody3D" unique_id=951118566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11520654, 0.6694609, -0.009155273)
+shape = SubResource("BoxShape3D_cory7")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="machine_hull/StaticBody3D" unique_id=234130865]
+transform = Transform3D(0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0, 1, 0.53052205, 0.36560297, -0.009155273)
+shape = SubResource("BoxShape3D_2afwu")
+
 [node name="GameScreen" type="Area3D" parent="machine_hull" unique_id=406444261 node_paths=PackedStringArray("screen")]
 transform = Transform3D(-2.1855695e-09, 0, 0.05, 0, 0.05, 0, -0.05, 0, -2.1855695e-09, 0.24460134, 1.4846987, 0.0009649098)
 script = ExtResource("2_wx3mw")
@@ -88,6 +114,7 @@ render_target_update_mode = 4
 [node name="GameRegion" type="Area3D" parent="machine_hull/GameScreen" unique_id=492434407 node_paths=PackedStringArray("hover_set_visible_component", "marker")]
 transform = Transform3D(1, 0, 2.842171e-15, 0, 1, 0, -2.842171e-15, 0, 1, 0, 0, 0)
 script = ExtResource("6_2eniu")
+region = &"game"
 hover_set_visible_component = NodePath("HoverSetVisibleComponent")
 marker = NodePath("GameCameraAnchor")
 

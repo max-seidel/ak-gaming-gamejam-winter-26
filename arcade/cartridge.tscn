@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://ccvg8ugopekeo" path="res://arcade/cartridge.gd" id="1_gdl5s"]
 [ext_resource type="PackedScene" uid="uid://cj070107xs2jh" path="res://assets/machine/cartridge.blend" id="1_vlfx1"]
 [ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="2_xdg71"]
+[ext_resource type="Material" uid="uid://cftirytxcen01" path="res://assets/shader/sticker.tres" id="3_f58u6"]
 [ext_resource type="Script" uid="uid://6ewhegupi413" path="res://util/component/follow_mouse_component.gd" id="4_704n3"]
-[ext_resource type="Texture2D" uid="uid://dkjy6il8eiolh" path="res://assets/textures/cartridge_thumbnail_color_display.png" id="5_f58u6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e41nt"]
 margin = 0.01
@@ -13,12 +13,7 @@ size = Vector3(0.038, 0.107, 0.138)
 [sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
 size = Vector2(0.01, 0.01)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v2ds7"]
-transparency = 1
-albedo_texture = ExtResource("5_f58u6")
-emission = Color(1, 1, 1, 1)
-
-[node name="Cartridge" type="RigidBody3D" unique_id=1731266796 node_paths=PackedStringArray("follow_mouse_component")]
+[node name="Cartridge" type="RigidBody3D" unique_id=1731266796 node_paths=PackedStringArray("follow_mouse_component", "cartridge_sticker_mesh")]
 collision_layer = 3
 mass = 0.2
 can_sleep = false
@@ -26,6 +21,7 @@ lock_rotation = true
 continuous_cd = true
 script = ExtResource("1_gdl5s")
 follow_mouse_component = NodePath("FollowMouseComponent")
+cartridge_sticker_mesh = NodePath("CartridgeGeometry/Sticker")
 
 [node name="CartridgeCollisionShape" type="CollisionShape3D" parent="." unique_id=1827624952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00038671494, 0.04305808, 0)
@@ -34,10 +30,10 @@ shape = SubResource("BoxShape3D_e41nt")
 [node name="CartridgeGeometry" parent="." unique_id=1187935538 instance=ExtResource("1_vlfx1")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CartridgeGeometry" unique_id=1774527009]
+[node name="Sticker" type="MeshInstance3D" parent="CartridgeGeometry" unique_id=1774527009]
 transform = Transform3D(-2.5155904e-07, 0, 9.587, 0, 3.2, 0, -5.755, 0, -4.1906108e-07, 0.0046603233, 0.025321035, -2.0370919e-10)
 mesh = SubResource("QuadMesh_v2ds7")
-surface_material_override/0 = SubResource("StandardMaterial3D_v2ds7")
+surface_material_override/0 = ExtResource("3_f58u6")
 
 [node name="PickUpOnClick" type="Node" parent="." unique_id=102694659]
 script = ExtResource("2_xdg71")

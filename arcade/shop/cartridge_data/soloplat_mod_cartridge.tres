@@ -6,8 +6,10 @@
 
 [resource]
 script = ExtResource("1_bby14")
-name = "Soloplat"
-description = "Small chance for a platform sonsored by Soloplan to spawn."
+name = "soloplat_cartridge"
+description = "[b]Soloplat[/b]
+Adds a small chance for wide platforms, sponsored by Soloplan to spawn."
+price = 50
 thumbnail = ExtResource("3_bjpfp")
 modifier = ExtResource("1_yxiyl")
 metadata/_custom_type_script = "uid://c8mt5mynqegnh"

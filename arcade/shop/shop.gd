@@ -22,6 +22,7 @@ func _enter_tree() -> void:
 #region help functions
 
 func _connect_reload_coin_balance()-> void:
+	coin_label.text = str(Game.get_coin_count())
 	Game.coin_count_changed.connect(func(new_count: int) -> void: coin_label.text = str(new_count))
 
 #endregion

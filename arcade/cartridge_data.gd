@@ -7,7 +7,6 @@ class_name CartridgeData
 @export_multiline var description: String
 @export var price: int
 @export var thumbnail: Texture2D
-@export var texture3D: Texture2D
 @export var modifier: GameMod
 	
 	

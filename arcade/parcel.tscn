@@ -4,10 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://qqewhp0hyktc" path="res://assets/table/Parcel.blend" id="2_x77f2"]
 [ext_resource type="Texture2D" uid="uid://38nilt2l1kd1" path="res://assets/table/Rainforest.png" id="3_gf41t"]
 [ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="4_3v407"]
-[ext_resource type="Script" uid="uid://i81o0gkc43l5" path="res://util/component/hover_modulate_component.gd" id="5_x77f2"]
+[ext_resource type="Script" uid="uid://b3jb1fx771oi8" path="res://util/component/hover_set_visible_component.gd" id="6_gf41t"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4u8t0"]
 size = Vector3(0.15008545, 0.099868774, 0.19915771)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3v407"]
+size = Vector3(0.16894531, 0.12133789, 0.22436523)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6j01g"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.24705882)
 
 [node name="Parcel" type="RigidBody3D" unique_id=779539953]
 script = ExtResource("1_043a3")
@@ -31,9 +39,12 @@ forward_on_released = true
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://cy8t677p74uul"
 
-[node name="HoverModulateComponent" type="Node" parent="." unique_id=1059574485 node_paths=PackedStringArray("search_nodes")]
-script = ExtResource("5_x77f2")
-modulate_color = Color(1, 0, 1, 1)
-search_nodes = [NodePath("../ParcelGeometry")]
+[node name="HoverSetVisibleComponent" type="Node" parent="." unique_id=343499189 node_paths=PackedStringArray("affected_nodes")]
+script = ExtResource("6_gf41t")
+affected_nodes = [NodePath("../HoverMarker")]
 parent_path = NodePath("..")
-metadata/_custom_type_script = "uid://i81o0gkc43l5"
+metadata/_custom_type_script = "uid://b3jb1fx771oi8"
+
+[node name="HoverMarker" type="MeshInstance3D" parent="." unique_id=1462537429]
+mesh = SubResource("BoxMesh_3v407")
+surface_material_override/0 = SubResource("StandardMaterial3D_6j01g")

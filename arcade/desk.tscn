@@ -23,6 +23,12 @@ size = Vector3(0.6, 0.8106445, 1.1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ieokh"]
 size = Vector3(0.6, 0.8106445, 0.5185547)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_jns76"]
+size = Vector3(1.6808593, 0.8106445, 0.6413086)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iuufe"]
+size = Vector3(0.8616455, 0.8106445, 1.1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_ttfp2"]
 size = Vector3(0.51464844, 0.20214844, 0.42163086)
 
@@ -66,6 +72,19 @@ shape = SubResource("BoxShape3D_5vp86")
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0.5062473, 0.40532225, 0.49860224)
 shape = SubResource("BoxShape3D_ieokh")
 
+[node name="FollowObjectCollision" type="StaticBody3D" parent="." unique_id=1780862477]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 0)
+collision_layer = 64
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FollowObjectCollision" unique_id=2094526279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84042966, 0.40532225, 0.3206543)
+shape = SubResource("BoxShape3D_jns76")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="FollowObjectCollision" unique_id=140879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43082285, 0.40532225, 0.55)
+shape = SubResource("BoxShape3D_iuufe")
+
 [node name="Computer" parent="." unique_id=1512573473 instance=ExtResource("2_ja8jf")]
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 1.2336603, 0.8265025, 0.37778825)
 
@@ -81,6 +100,7 @@ transform = Transform3D(1.4368523, 0, 0.43064538, 0, 1.5, 0, -0.43064538, 0, 1.4
 [node name="ParcelCartridgeRegion" type="Area3D" parent="." unique_id=1961972587 node_paths=PackedStringArray("hover_set_visible_component")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.367, 0.917, 0.301)
 script = ExtResource("1_t025a")
+region = &"parcel_cartridge"
 hover_set_visible_component = NodePath("HoverSetVisibleComponent")
 
 [node name="ParcelMeshInstance3D2" type="MeshInstance3D" parent="ParcelCartridgeRegion" unique_id=1054946872]

@@ -37,6 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://1eq0s0dfuky2" path="res://ui/theme/Classic95/Styles/Bars/Left.png" id="35"]
 [ext_resource type="Texture2D" uid="uid://dk2vibvbj7gq6" path="res://ui/theme/Classic95/Styles/Bars/LeftPressed.png" id="36"]
 [ext_resource type="Texture2D" uid="uid://dj203sei7n3t0" path="res://ui/theme/Classic95/Styles/Bars/Right.png" id="37"]
+[ext_resource type="FontFile" uid="uid://buglclhyg8x" path="res://ui/theme/Classic95/font/ari-w9500-bold.ttf" id="37_nv41s"]
 [ext_resource type="Texture2D" uid="uid://f14vdddmi2r5" path="res://ui/theme/Classic95/Styles/Bars/RightPressed.png" id="38"]
 [ext_resource type="StyleBox" uid="uid://cdry8rppufl83" path="res://ui/theme/Classic95/Styles/Bars/HGrabber.tres" id="40"]
 [ext_resource type="Texture2D" uid="uid://7c8ooubhqfjr" path="res://ui/theme/Classic95/Styles/Bars/UpPressed.png" id="41"]
@@ -296,7 +297,7 @@ ProgressBar/fonts/font = ExtResource("1_y5f34")
 ProgressBar/styles/background = SubResource("6")
 ProgressBar/styles/fill = SubResource("5")
 RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
-RichTextLabel/fonts/bold_font = ExtResource("1_y5f34")
+RichTextLabel/fonts/bold_font = ExtResource("37_nv41s")
 RichTextLabel/fonts/bold_italics_font = ExtResource("1_y5f34")
 RichTextLabel/fonts/italics_font = ExtResource("1_y5f34")
 RichTextLabel/fonts/mono_font = ExtResource("1_y5f34")

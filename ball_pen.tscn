@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bodla65s3ulc1"]
+
+[ext_resource type="PackedScene" uid="uid://b1ixn7lukxjfy" path="res://assets/table/Container_fragezeichen.blend" id="1_tca8x"]
+
+[node name="Node3D" type="Node3D" unique_id=1521200275]
+
+[node name="Container_fragezeichen" parent="." unique_id=80489018 instance=ExtResource("1_tca8x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.062127635, 0.02817566, 0.005645871)

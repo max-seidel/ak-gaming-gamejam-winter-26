@@ -31,6 +31,7 @@ func _process(_delta: float) -> void:
 
 ## Connects score and coin changed signals to functions for updating labels
 func _connect_signals() -> void:
+	coin_label.text = str(Game.get_coin_count())
 	Game.score_changed.connect(_update_score_label)
 	Game.coin_count_changed.connect(_update_coin_label)
 	
