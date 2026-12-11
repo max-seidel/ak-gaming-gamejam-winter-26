@@ -17,6 +17,7 @@
 script = ExtResource("1_30dsw")
 
 [node name="Character" parent="." unique_id=1032260719 node_paths=PackedStringArray("kill_zone") instance=ExtResource("1_epi7u")]
+z_index = 1
 kill_zone = NodePath("../Killzone/KillzoneMarker")
 
 [node name="WrapPositionComponent" type="Node" parent="Character" unique_id=1641204741]

@@ -26,7 +26,6 @@ func _process(_delta: float) -> void:
 
 # takes a cartridge object to display its offer
 func _load_data() -> void:
-	print(cartridge)
 	cartridge_thumbnail.texture = cartridge.thumbnail
 	mod_description.text = cartridge.description
 	price_label.text = str(cartridge.price)

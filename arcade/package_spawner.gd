@@ -28,7 +28,7 @@ static var _instance: PackageSpawner
 
 func _enter_tree() -> void:
 	_instance = self
-	empty_cartridge_queue() # For debugging spawn on start
+	empty_cartridge_queue()  # For debugging spawn on start
 	_connect_signals()
 
 #endregion
@@ -65,7 +65,7 @@ func _spawn_package() -> void:
 func _connect_signals() -> void:
 	spawn_blocking_area.body_entered.connect(_on_spawn_blocking_area_body_entered)
 	spawn_blocking_area.body_exited.connect(_on_spawn_blocking_area_body_exited)
-	
+
 	GlobalEventBus.shop_closed.connect(empty_cartridge_queue)
 
 

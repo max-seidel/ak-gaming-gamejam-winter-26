@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ylgugm5a2tac" path="res://jump_game/jump_game.tscn" id="1_fo7y3"]
 [ext_resource type="PackedScene" uid="uid://dn6dj50pcx7ox" path="res://arcade/cartridge_slot.tscn" id="2_0iquj"]
 [ext_resource type="Script" uid="uid://cfh4bljjxp4mg" path="res://arcade/game_screen.gd" id="2_wx3mw"]
-[ext_resource type="Material" uid="uid://ck5813lcnh2en" path="res://assets/shader/grayscale_material.tres" id="3_jcrdw"]
+[ext_resource type="Shader" uid="uid://dydkpani3n3cn" path="res://assets/shader/black_and_white.gdshader" id="5_cory7"]
 [ext_resource type="PackedScene" uid="uid://b0b6lf3qoi828" path="res://assets/machine/machine_hull.blend" id="5_wx3mw"]
 [ext_resource type="Script" uid="uid://d1eb6eejaatb0" path="res://arcade/arcade_region.gd" id="6_2eniu"]
 [ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="7_cory7"]
@@ -26,13 +26,14 @@ size = Vector3(16, 9, 0.5)
 [sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
 size = Vector2(16, 9)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_fo7y3"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_o8bn5"]
 viewport_path = NodePath("machine_hull/GameScreen/JumpGameViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v66nj"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8bmx8"]
 resource_local_to_scene = true
-shading_mode = 0
-albedo_texture = SubResource("ViewportTexture_fo7y3")
+render_priority = 0
+shader = ExtResource("5_cory7")
+shader_parameter/screen_tex = SubResource("ViewportTexture_o8bn5")
 
 [sub_resource type="BoxMesh" id="BoxMesh_2afwu"]
 size = Vector3(16, 9, 1)
@@ -82,10 +83,11 @@ shape = SubResource("BoxShape3D_cory7")
 transform = Transform3D(0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0, 1, 0.53052205, 0.36560297, -0.009155273)
 shape = SubResource("BoxShape3D_2afwu")
 
-[node name="GameScreen" type="Area3D" parent="machine_hull" unique_id=406444261 node_paths=PackedStringArray("screen")]
+[node name="GameScreen" type="Area3D" parent="machine_hull" unique_id=406444261 node_paths=PackedStringArray("screen", "viewport")]
 transform = Transform3D(-2.1855695e-09, 0, 0.05, 0, 0.05, 0, -0.05, 0, -2.1855695e-09, 0.24460134, 1.4846987, 0.0009649098)
 script = ExtResource("2_wx3mw")
 screen = NodePath("ScreenMesh")
+viewport = NodePath("JumpGameViewport")
 
 [node name="PushInputToViewportComponent" type="Node" parent="machine_hull/GameScreen" unique_id=2021229362 node_paths=PackedStringArray("sub_viewport", "mesh_instance")]
 script = ExtResource("1_bhm56")
@@ -100,9 +102,8 @@ shape = SubResource("BoxShape3D_uegmi")
 debug_fill = false
 
 [node name="ScreenMesh" type="MeshInstance3D" parent="machine_hull/GameScreen" unique_id=1210410682]
-material_overlay = ExtResource("3_jcrdw")
 mesh = SubResource("QuadMesh_v2ds7")
-surface_material_override/0 = SubResource("StandardMaterial3D_v66nj")
+surface_material_override/0 = SubResource("ShaderMaterial_8bmx8")
 
 [node name="JumpGameViewport" type="SubViewport" parent="machine_hull/GameScreen" unique_id=398370852]
 disable_3d = true
@@ -111,12 +112,13 @@ render_target_update_mode = 4
 
 [node name="JumpGame" parent="machine_hull/GameScreen/JumpGameViewport" unique_id=148837836 instance=ExtResource("1_fo7y3")]
 
-[node name="GameRegion" type="Area3D" parent="machine_hull/GameScreen" unique_id=492434407 node_paths=PackedStringArray("hover_set_visible_component", "marker")]
+[node name="GameRegion" type="Area3D" parent="machine_hull/GameScreen" unique_id=492434407 node_paths=PackedStringArray("hover_set_visible_component", "marker", "push_input_component")]
 transform = Transform3D(1, 0, 2.842171e-15, 0, 1, 0, -2.842171e-15, 0, 1, 0, 0, 0)
 script = ExtResource("6_2eniu")
 region = &"game"
 hover_set_visible_component = NodePath("HoverSetVisibleComponent")
 marker = NodePath("GameCameraAnchor")
+push_input_component = NodePath("../PushInputToViewportComponent")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="machine_hull/GameScreen/GameRegion" unique_id=222503802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.55)

@@ -56,6 +56,7 @@ func _reload_mods() -> void:
     is_color_screen = DEFAULT_IS_COLOR_SCREEN
     platform_pool = DEFAULT_PLATFORM_POOL.duplicate()
     platform_pool_weight = DEFAULT_PLATFORM_POOL_WEIGHTS.duplicate()
+    jump_velocity = DEFAULT_JUMP_VELOCITY
 
     load_mods()
 
@@ -160,5 +161,15 @@ func remove_platform_from_pool(platform: PackedScene) -> void:
     var platform_index: int = platform_pool.find(platform)
     platform_pool.pop_at(platform_index)
     platform_pool_weight.pop_at(platform_index)
+
+#endregion
+
+#region Character
+
+const DEFAULT_JUMP_VELOCITY: float = 900.0
+var jump_velocity: float
+
+func get_current_jump_velocity() -> float:
+    return jump_velocity
 
 #endregion

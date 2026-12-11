@@ -6,6 +6,8 @@ class_name ArcadeRegion
 
 ## Emitted when region is left
 signal region_left()
+## Emitted when region is entered
+signal region_entered()
 
 ## The fallback region, which other regions are selectable from. Only when the camera is here, other Regions are clickable
 @export var is_main_region: bool = false
@@ -21,11 +23,15 @@ static var current_region: ArcadeRegion:
 		if current_region:
 			current_region.region_left.emit()
 		current_region = new_current_region
+		if current_region:
+			current_region.region_entered.emit()
 		GlobalEventBus.current_region_changed.emit()
 
 @export var hover_set_visible_component: HoverSetVisibleComponent
 
 @export var marker: Marker3D
+
+@export var push_input_component: PushInputToViewportComponent
 
 #region Node Notifications
 
@@ -56,6 +62,7 @@ func update_hover_component_enabled() -> void:
 	if is_main_region:
 		return
 	hover_set_visible_component.is_enabled = current_region.marker != self.marker
+	_activate_push_input()
 
 
 func region_clicked() -> void:
@@ -70,5 +77,12 @@ static func back_to_overview() -> void:
 	current_region = overview_region
 
 	GlobalEventBus.updated_camera_anchor.emit(current_region.marker)
+	
+	
+func _activate_push_input() -> void:
+	if not push_input_component:
+		return
+	
+	push_input_component.enabled = current_region.marker == self.marker
 
 #endregion

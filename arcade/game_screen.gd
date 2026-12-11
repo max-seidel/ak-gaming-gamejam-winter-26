@@ -11,6 +11,8 @@ const GRAYSCALE_MATERIAL: Material = preload("uid://ck5813lcnh2en")
 
 @export var screen: MeshInstance3D
 
+@export var viewport: Viewport
+
 #endregion
 
 #region Node Notifications
@@ -31,6 +33,7 @@ func _process(_delta: float) -> void:
 #region Connect Signals
 
 func _connect_signals() -> void:
+	_update_screen_color()
 	JumpGameDifficulty.reloaded_mods.connect(_update_screen_color)
 
 #endregion
@@ -38,6 +41,6 @@ func _connect_signals() -> void:
 #region Update Screen color
 
 func _update_screen_color() -> void:
-	screen.set_material_overlay(null if JumpGameDifficulty.is_color_screen else GRAYSCALE_MATERIAL)
+	screen.set_instance_shader_parameter("color_enabled", JumpGameDifficulty.is_color_screen)
 	
 #endregion

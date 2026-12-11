@@ -48,8 +48,8 @@ func _physics_process(delta: float) -> void:
 ## Called every time the character touches the floor. Jumps back up.
 func jump() -> void:
 	if Input.is_action_pressed("high_jump_cheat"):
-		velocity += jump_velocity * up_direction * 2.0
-	velocity += jump_velocity * up_direction
+		velocity += JumpGameDifficulty.get_current_jump_velocity() * up_direction * 2.0
+	velocity += JumpGameDifficulty.get_current_jump_velocity() * up_direction
 
 
 ## Called every physics frame, moving the character sideways depending on the inputs

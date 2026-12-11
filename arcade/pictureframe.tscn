@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bf51du257phb3"]
+
+[ext_resource type="PackedScene" uid="uid://bfpkek2m8mu1q" path="res://assets/table/pictureframe.blend" id="1_aydc7"]
+[ext_resource type="Texture2D" uid="uid://efwghea3syum" path="res://assets/textures/picture_frame_image.png" id="2_tjd21"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
+size = Vector2(0.3, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uegmi"]
+albedo_texture = ExtResource("2_tjd21")
+
+[node name="pictureframe" unique_id=2027375732 instance=ExtResource("1_aydc7")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="4" unique_id=1702971113]
+transform = Transform3D(-1.5954656e-08, -0.09015464, 0.35369074, 0, 0.35369074, 0.09015464, -0.365, 3.9407846e-09, -1.5460314e-08, -0.0002836585, 0.093901806, -0.065377146)
+mesh = SubResource("QuadMesh_v2ds7")
+surface_material_override/0 = SubResource("StandardMaterial3D_uegmi")

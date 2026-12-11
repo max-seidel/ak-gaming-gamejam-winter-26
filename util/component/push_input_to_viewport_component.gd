@@ -5,6 +5,9 @@ class_name PushInputToViewportComponent
 
 #region Member
 
+## If false, the Inputs are not forwarded
+@export var enabled: bool = false
+
 @export var sub_viewport: SubViewport
 @export var mesh_instance: MeshInstance3D
 
@@ -36,6 +39,8 @@ func _process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if not enabled:
+		return
 	_push_input(event)
 		
 

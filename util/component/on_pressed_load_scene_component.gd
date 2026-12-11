@@ -1,6 +1,7 @@
 @tool
 extends OnPressedActionComponent
 class_name OnPressedLoadSceneComponent
+
 ## A [OnPressedActionComponent] that loads a scene when the [BaseButton] is pressed.
 
 #region Members
@@ -13,18 +14,18 @@ class_name OnPressedLoadSceneComponent
 #region Node Notifications
 
 func _enter_tree() -> void:
-		super._enter_tree()
-		pass
+	super._enter_tree()
+	pass
 
 
 func _ready() -> void:
-		super._ready()
-		pass
+	super._ready()
+	pass
 
 
 func _process(_delta: float) -> void:
-		super._process(_delta)
-		pass
+	super._process(_delta)
+	pass
 
 #endregion
 
@@ -32,7 +33,7 @@ func _process(_delta: float) -> void:
 
 ## Called when the [BaseButton] is pressed. Loads the scene defined in [member scene].
 func on_button_pressed() -> void:
-		load_scene()
+	load_scene()
 
 #endregion
 
@@ -40,9 +41,9 @@ func on_button_pressed() -> void:
 
 ## Loads the scene defined in [member scene] after a delay defined in [member delay].
 func load_scene() -> void:
-		if not scene.is_empty():
-				print("Loading scene: {0}".format([scene]))
-				get_tree().change_scene_to_file(scene)
+	if not scene.is_empty():
+		print("Loading scene: {0}".format([scene]))
+		get_tree().change_scene_to_file(scene)
 
 #endregion
 
@@ -50,10 +51,10 @@ func load_scene() -> void:
 
 ## Issues a warning for the Scene Tree if the [OnPressedLoadSceneComponent] has not [member scene] assigned
 func _get_configuration_warnings() -> PackedStringArray:
-		var warnings: PackedStringArray
-		if not scene:
-				warnings.append("scene is null")
-		return warnings
+	var warnings: PackedStringArray
+	if not scene:
+		warnings.append("scene is null")
+	return warnings
 
 #endregion
 
