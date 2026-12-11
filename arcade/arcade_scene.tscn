@@ -92,7 +92,7 @@ metadata/_custom_type_script = "uid://cs6iy1hbnjcx1"
 [node name="Regions" type="Node3D" parent="." unique_id=790439270]
 
 [node name="Camera3D" type="Camera3D" parent="Regions" unique_id=912022938]
-transform = Transform3D(0.99949044, -0.0055430084, 0.031435933, 3.4972107e-09, 0.9848078, 0.17364824, -0.031920884, -0.17355974, 0.9843059, 1.4499692, 1.2436157, 2.078155)
+transform = Transform3D(0.99949044, -0.0055430084, 0.031435933, 3.4972107e-09, 0.9848078, 0.17364824, -0.031920884, -0.17355974, 0.9843059, 1.4499692, 1.2904934, 2.078155)
 
 [node name="AnchorSnapComponent" type="Node" parent="Regions/Camera3D" unique_id=2075381926]
 script = ExtResource("2_sl6cf")
@@ -109,7 +109,7 @@ marker = NodePath("OverviewCameraAnchor")
 metadata/_custom_type_script = "uid://d1eb6eejaatb0"
 
 [node name="OverviewCameraAnchor" type="Marker3D" parent="Regions/ArcadeRegion" unique_id=1054101336]
-transform = Transform3D(0.9994904, -0.005543008, 0.03143593, 3.4972105e-09, 0.98480767, 0.17364824, -0.03192088, -0.17355973, 0.98430586, 1.4499692, 1.2436157, 2.078155)
+transform = Transform3D(0.9994904, -0.005543008, 0.03143593, 3.4972105e-09, 0.98480767, 0.17364824, -0.03192088, -0.17355973, 0.98430586, 1.4499692, 1.2904934, 2.078155)
 
 [node name="ParcelCartridgeCameraAnchor" type="Marker3D" parent="Regions" unique_id=973132926]
 transform = Transform3D(0.97317886, -0.0634103, 0.22113799, 0, 0.9612617, 0.27563736, -0.23004973, -0.26824445, 0.9354796, 1.0130367, 0.93228614, 1.148323)

@@ -35,10 +35,13 @@ text = "Credits"
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=505300477]
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
+alignment = 1
 
 [node name="TeamMembersVBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=184084269]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Header" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TeamMembersVBoxContainer" unique_id=1231818791]
 layout_mode = 2
@@ -46,16 +49,31 @@ size_flags_horizontal = 4
 theme_type_variation = &"HeaderSmall"
 text = "Team members"
 
-[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TeamMembersVBoxContainer" unique_id=46789869]
+[node name="Label" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TeamMembersVBoxContainer" unique_id=2096561165]
 layout_mode = 2
-size_flags_horizontal = 4
-text = "Max Seidel – Programming"
+bbcode_enabled = true
+text = "[b]Max Seidel[/b] – Programming"
+fit_content = true
+
+[node name="Label2" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TeamMembersVBoxContainer" unique_id=1896930156]
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Philipp Schilling[/b] – 3D Art & SFX"
+fit_content = true
+
+[node name="Label3" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TeamMembersVBoxContainer" unique_id=1162386290]
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Rain[/b] – Programming & 2D Art"
+fit_content = true
 
 [node name="VSeparator" type="VSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1430544367]
 layout_mode = 2
 
 [node name="SoftwareUsedVBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1653765843]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
 
 [node name="Header" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/SoftwareUsedVBoxContainer" unique_id=1701587354]
 layout_mode = 2
@@ -67,6 +85,36 @@ text = "Software used"
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Godot 4"
+
+[node name="Label2" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/SoftwareUsedVBoxContainer" unique_id=45942298]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Blender"
+
+[node name="Label3" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/SoftwareUsedVBoxContainer" unique_id=1605285752]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Krita"
+
+[node name="Label4" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/SoftwareUsedVBoxContainer" unique_id=2075181688]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Inkscape"
+
+[node name="Label5" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/SoftwareUsedVBoxContainer" unique_id=131130671]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "GIMP"
+
+[node name="Label6" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/SoftwareUsedVBoxContainer" unique_id=1846572012]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Backstitch"
+
+[node name="Label7" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/SoftwareUsedVBoxContainer" unique_id=1795787778]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "git <3"
 
 [node name="HSeparator2" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=493215758]
 layout_mode = 2
