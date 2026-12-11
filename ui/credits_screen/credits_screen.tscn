@@ -51,20 +51,26 @@ text = "Team members"
 
 [node name="Label" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TeamMembersVBoxContainer" unique_id=2096561165]
 layout_mode = 2
+size_flags_vertical = 3
 bbcode_enabled = true
-text = "[b]Max Seidel[/b] – Programming"
+text = "[b]Max Seidel[/b]
+	Programming & Team Lead"
 fit_content = true
 
 [node name="Label2" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TeamMembersVBoxContainer" unique_id=1896930156]
 layout_mode = 2
+size_flags_vertical = 3
 bbcode_enabled = true
-text = "[b]Philipp Schilling[/b] – 3D Art & SFX"
+text = "[b]Philipp Schilling[/b]
+	3D Art & SFX"
 fit_content = true
 
 [node name="Label3" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TeamMembersVBoxContainer" unique_id=1162386290]
 layout_mode = 2
+size_flags_vertical = 3
 bbcode_enabled = true
-text = "[b]Rain[/b] – Programming & 2D Art"
+text = "[b]Rita Dörner[/b]
+	Programming & 2D Art"
 fit_content = true
 
 [node name="VSeparator" type="VSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1430544367]
