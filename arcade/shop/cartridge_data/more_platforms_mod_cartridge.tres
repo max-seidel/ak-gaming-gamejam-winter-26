@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CartridgeData" format=3 uid="uid://bj7odahl6ttgc"]
+
+[ext_resource type="Resource" uid="uid://ckv8r3gdxkkov" path="res://jump_game/game_mods/more_platforms_mod.tres" id="1_kcq2s"]
+[ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="2_g1hia"]
+[ext_resource type="Texture2D" uid="uid://bqnho7jasf7nf" path="res://assets/textures/more_platforms_cartridge.png" id="3_kcq2s"]
+
+[resource]
+script = ExtResource("2_g1hia")
+name = "more_platforms"
+description = "[b]Steady feet[/b]
+Increases the amount of platforms spawning throughout the game."
+price = 250
+thumbnail = ExtResource("3_kcq2s")
+modifier = ExtResource("1_kcq2s")
+metadata/_custom_type_script = "uid://c8mt5mynqegnh"

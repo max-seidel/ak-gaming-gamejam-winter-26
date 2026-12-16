@@ -6,9 +6,9 @@ class_name OnPressedSetVisibleComponent
 #region Constants
 
 enum VisibilitySetMode {
-    SHOW, ## SHOW: Sets the visibility of the [member nodes_to_set_visibility] to true.
-    HIDE, ## HIDE: Sets the visibility of the [member nodes_to_set_visibility] to false.
-    TOGGLE, ## TOGGLE: Toggles the visibility of the [member nodes_to_set_visibility], reading the first node's visibility and setting the rest accordingly.
+	SHOW, ## SHOW: Sets the visibility of the [member nodes_to_set_visibility] to true.
+	HIDE, ## HIDE: Sets the visibility of the [member nodes_to_set_visibility] to false.
+	TOGGLE, ## TOGGLE: Toggles the visibility of the [member nodes_to_set_visibility], reading the first node's visibility and setting the rest accordingly.
 }
 
 #endregion
@@ -26,18 +26,18 @@ enum VisibilitySetMode {
 #region Node Notifications
 
 func _enter_tree() -> void:
-    super._enter_tree()
-    pass
+	super._enter_tree()
+	pass
 
 
 func _ready() -> void:
-    super._ready()
-    pass
+	super._ready()
+	pass
 
 
 func _process(_delta: float) -> void:
-    super._process(_delta)
-    pass
+	super._process(_delta)
+	pass
 
 #endregion
 
@@ -45,7 +45,7 @@ func _process(_delta: float) -> void:
 
 ## Called when the [BaseButton] is pressed. Sets the visibility of the defined [Node]s.
 func on_button_pressed() -> void:
-    set_visibility()
+	set_visibility()
 
 #endregion
 
@@ -53,20 +53,20 @@ func on_button_pressed() -> void:
 
 ## Sets the visibility of the defined [Node]s after a delay defined in [member delay].
 func set_visibility() -> void:
-    if nodes_to_set_visibility.size() == 0:
-        return
-    
-    var new_visibility: bool = false
+	if nodes_to_set_visibility.size() == 0:
+		return
+	
+	var new_visibility: bool = false
 
-    match mode:
-        VisibilitySetMode.SHOW:
-            new_visibility = true
-        VisibilitySetMode.HIDE:
-            new_visibility = false
-        VisibilitySetMode.TOGGLE:
-            new_visibility = not nodes_to_set_visibility[0].visible
-    
-    for node in nodes_to_set_visibility:
-        node.visible = new_visibility
+	match mode:
+		VisibilitySetMode.SHOW:
+			new_visibility = true
+		VisibilitySetMode.HIDE:
+			new_visibility = false
+		VisibilitySetMode.TOGGLE:
+			new_visibility = not nodes_to_set_visibility[0].visible
+	
+	for node in nodes_to_set_visibility:
+		node.visible = new_visibility
 
 #endregion

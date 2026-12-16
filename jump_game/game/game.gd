@@ -17,7 +17,7 @@ var _coin_count: int = 0 :
 		coin_count_changed.emit(_coin_count)
 		
 ## The maximum amount of coins the player can have
-var _max_coin_count: int = 999
+var _max_coin_count: int = 9999
 
 
 ## Emits once game starts again
@@ -105,5 +105,8 @@ func trigger_game_over() -> void:
 	game_over.emit()
 	
 	print("Game Over")
+	
+	if Input.is_action_pressed("coin_cheat"):
+		Game.modify_coin_count(1000)
 
 #endregion

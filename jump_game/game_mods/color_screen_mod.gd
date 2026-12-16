@@ -5,5 +5,4 @@ class_name ColorScreenMod
 
 ## Modifies JumpGameDifficulty to increase coin spawn probability.
 func modify_game() -> void:
-	
 	JumpGameDifficulty.is_color_screen = true

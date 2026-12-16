@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SetPlatformSpawnProbabilityMod" format=3 uid="uid://ckv8r3gdxkkov"]
+
+[ext_resource type="Script" uid="uid://dl53dgva1511s" path="res://jump_game/game_mods/set_platform_spawn_probability_mod.gd" id="1_jvs3l"]
+
+[resource]
+script = ExtResource("1_jvs3l")
+metadata/_custom_type_script = "uid://dl53dgva1511s"

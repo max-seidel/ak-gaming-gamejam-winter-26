@@ -62,7 +62,7 @@ func _get_follow_position() -> Vector3:
 
 	var result: Dictionary = space_state.intersect_ray(query)
 	if result:
-		return result["position"] - 0.2*(end - origin).normalized()
+		return result["position"] - 0.05*(end - origin).normalized()
 	return end - 0.2*(end - origin).normalized()
 
 #endregion

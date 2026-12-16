@@ -429,3 +429,12 @@ one_shot = true
 
 [node name="Timer" type="Timer" parent="DefaultThemePreview/HBoxContainer/VBoxContainer3/Tree" unique_id=1649503670]
 one_shot = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DefaultThemePreview/HBoxContainer/VBoxContainer3" unique_id=411621130]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[b]Bold text[/b]
+[i]Italic text[/i]
+[u]Underlined text[/u]
+[s]Strikethrough text[/s]"

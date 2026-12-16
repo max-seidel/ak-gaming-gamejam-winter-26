@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cftirytxcen01"]
+
+[ext_resource type="Shader" uid="uid://b8x46koawgedd" path="res://assets/shader/sticker.gdshader" id="1_0f63o"]
+[ext_resource type="Texture2D" uid="uid://bitab4ne4pbqa" path="res://assets/cartridge_sticker_blank.png" id="2_rhc4a"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0f63o")
+shader_parameter/texture_albedo = ExtResource("2_rhc4a")
+shader_parameter/alpha_scissor_threshold = 0.50000002375
+shader_parameter/roughness = 0.150000007125
+shader_parameter/specular = 0.6999999843536
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)

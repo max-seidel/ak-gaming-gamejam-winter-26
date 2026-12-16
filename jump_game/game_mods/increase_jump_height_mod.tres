@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="IncreaseJumpHeightMod" format=3 uid="uid://g3pj6m40cgys"]
+
+[ext_resource type="Script" uid="uid://5w57vu4flp8b" path="res://jump_game/game_mods/increase_jump_height_mod.gd" id="1_f431w"]
+
+[resource]
+script = ExtResource("1_f431w")
+jump_velocity_factor = 1.15
+metadata/_custom_type_script = "uid://5w57vu4flp8b"

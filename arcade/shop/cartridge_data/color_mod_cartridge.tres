@@ -2,10 +2,14 @@
 
 [ext_resource type="Resource" uid="uid://dgklrhwoemvi6" path="res://jump_game/game_mods/color_screen_mod.tres" id="1_aqgd0"]
 [ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="2_1sg0r"]
+[ext_resource type="Texture2D" uid="uid://dkjy6il8eiolh" path="res://assets/textures/cartridge_thumbnail_color_display.png" id="3_qwri0"]
 
 [resource]
 script = ExtResource("2_1sg0r")
-name = "ColorScreen"
-price = 1234
+name = "color_screen_cartridge"
+description = "[b]Now with colors[/b]
+Upgrade your arcade machine with a graphics card and enjoy the game in stunning new colors."
+price = 30
+thumbnail = ExtResource("3_qwri0")
 modifier = ExtResource("1_aqgd0")
 metadata/_custom_type_script = "uid://c8mt5mynqegnh"

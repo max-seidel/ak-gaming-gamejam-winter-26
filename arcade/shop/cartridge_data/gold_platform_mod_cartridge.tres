@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CartridgeData" format=3 uid="uid://c018x2skllsmg"]
+
+[ext_resource type="Resource" uid="uid://ckljfagskvd7e" path="res://jump_game/game_mods/gold_plat_mod.tres" id="1_if6gb"]
+[ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="2_7gvff"]
+[ext_resource type="Texture2D" uid="uid://bhdys8ppyed4r" path="res://assets/textures/gold_platform_cartridge.png" id="3_7gvff"]
+
+[resource]
+script = ExtResource("2_7gvff")
+name = "gold_platform_cartridge"
+description = "[b]I like money.[/b]
+For a small cost you can whitness platforms made of gold spawn, each with their own, personal coin on top."
+price = 150
+thumbnail = ExtResource("3_7gvff")
+modifier = ExtResource("1_if6gb")
+metadata/_custom_type_script = "uid://c8mt5mynqegnh"

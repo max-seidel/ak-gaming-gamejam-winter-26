@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dbe82kpf0hd8v"]
+
+[ext_resource type="Shader" uid="uid://w3ykafxy5xmo" path="res://assets/shader/albedo_normal_independent_shader.gdshader" id="1_hcj42"]
+[ext_resource type="Texture2D" uid="uid://dqlim08jsl4s7" path="res://assets/textures/sky_full_of_stars.png" id="1_lwrjc"]
+[ext_resource type="Texture2D" uid="uid://cgq65p5eok545" path="res://assets/textures/wallpaper_normal.png" id="2_r6b7u"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hcj42")
+shader_parameter/albedo_tex = ExtResource("1_lwrjc")
+shader_parameter/normal_tex = ExtResource("2_r6b7u")
+shader_parameter/albedo_uv_scale = Vector2(5, 1)
+shader_parameter/normal_uv_scale = Vector2(15, 3)
+shader_parameter/normal_strength = 2.0
+shader_parameter/roughness = 0.8

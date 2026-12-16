@@ -1,15 +1,24 @@
 [gd_scene format=3 uid="uid://de1vxpxghqlv8"]
 
 [ext_resource type="Script" uid="uid://ccvg8ugopekeo" path="res://arcade/cartridge.gd" id="1_gdl5s"]
-[ext_resource type="PackedScene" uid="uid://d2i2xdcayargb" path="res://assets/machine/cartridge.blend" id="1_vlfx1"]
+[ext_resource type="PackedScene" uid="uid://cj070107xs2jh" path="res://assets/machine/cartridge.blend" id="1_vlfx1"]
 [ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="2_xdg71"]
+[ext_resource type="Material" uid="uid://cftirytxcen01" path="res://assets/shader/sticker.tres" id="3_f58u6"]
 [ext_resource type="Script" uid="uid://6ewhegupi413" path="res://util/component/follow_mouse_component.gd" id="4_704n3"]
+[ext_resource type="AudioStream" uid="uid://elaxeyuyr4hs" path="res://sounds/cartridge.wav" id="6_jsyx2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e41nt"]
 margin = 0.01
-size = Vector3(0.038, 0.116, 0.162)
+size = Vector3(0.038, 0.107, 0.138)
 
-[node name="Cartridge" type="RigidBody3D" unique_id=1731266796 node_paths=PackedStringArray("follow_mouse_component")]
+[sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
+size = Vector2(0.01, 0.01)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_v2ds7"]
+streams_count = 1
+stream_0/stream = ExtResource("6_jsyx2")
+
+[node name="Cartridge" type="RigidBody3D" unique_id=1731266796 node_paths=PackedStringArray("follow_mouse_component", "cartridge_sticker_mesh", "cart_insert")]
 collision_layer = 3
 mass = 0.2
 can_sleep = false
@@ -17,13 +26,20 @@ lock_rotation = true
 continuous_cd = true
 script = ExtResource("1_gdl5s")
 follow_mouse_component = NodePath("FollowMouseComponent")
+cartridge_sticker_mesh = NodePath("CartridgeGeometry/Sticker")
+cart_insert = NodePath("CartridgeInser")
 
 [node name="CartridgeCollisionShape" type="CollisionShape3D" parent="." unique_id=1827624952]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.002105713, 0.052638225, -0.0020751953)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00038671494, 0.04305808, 0)
 shape = SubResource("BoxShape3D_e41nt")
 
 [node name="CartridgeGeometry" parent="." unique_id=1187935538 instance=ExtResource("1_vlfx1")]
-transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -0.0020751953, 0.057574444, 0.002105713)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Sticker" type="MeshInstance3D" parent="CartridgeGeometry" unique_id=1774527009]
+transform = Transform3D(-2.5155904e-07, 0, 9.587, 0, 3.2, 0, -5.755, 0, -4.1906108e-07, 0.0046603233, 0.025321035, -2.0370919e-10)
+mesh = SubResource("QuadMesh_v2ds7")
+surface_material_override/0 = ExtResource("3_f58u6")
 
 [node name="PickUpOnClick" type="Node" parent="." unique_id=102694659]
 script = ExtResource("2_xdg71")
@@ -34,6 +50,10 @@ metadata/_custom_type_script = "uid://cy8t677p74uul"
 
 [node name="FollowMouseComponent" type="Node" parent="." unique_id=1927497980]
 script = ExtResource("4_704n3")
-ray_collision_mask = 65
+ray_collision_mask = 64
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://6ewhegupi413"
+
+[node name="CartridgeInser" type="AudioStreamPlayer" parent="." unique_id=748540216]
+stream = SubResource("AudioStreamRandomizer_v2ds7")
+volume_db = -4.0

@@ -5,6 +5,7 @@ extends Node
 #region Node Notifications
 
 func _enter_tree() -> void:
+    DEFAULT_PLATFORM_POOL = [load("uid://cis45yloimbc5")]
     _connect_signals()
     _reload_mods()
 
@@ -56,6 +57,8 @@ func _reload_mods() -> void:
     is_color_screen = DEFAULT_IS_COLOR_SCREEN
     platform_pool = DEFAULT_PLATFORM_POOL.duplicate()
     platform_pool_weight = DEFAULT_PLATFORM_POOL_WEIGHTS.duplicate()
+    jump_velocity = DEFAULT_JUMP_VELOCITY
+    sides_blocked = DEFAULT_SIDES_BLOCKED
 
     load_mods()
 
@@ -141,7 +144,7 @@ var is_color_screen: bool = false
 #region Platforms
 
 ## The platforms spawned by [PlatformSpawner]
-const DEFAULT_PLATFORM_POOL: Array[PackedScene] = [preload("uid://cis45yloimbc5")]
+var DEFAULT_PLATFORM_POOL: Array[PackedScene] = []
 var platform_pool: Array[PackedScene]
 
 ## The relative weight of spawning per attempt for each platform
@@ -160,5 +163,22 @@ func remove_platform_from_pool(platform: PackedScene) -> void:
     var platform_index: int = platform_pool.find(platform)
     platform_pool.pop_at(platform_index)
     platform_pool_weight.pop_at(platform_index)
+
+#endregion
+
+#region Character
+
+const DEFAULT_JUMP_VELOCITY: float = 900.0
+var jump_velocity: float
+
+func get_current_jump_velocity() -> float:
+    return jump_velocity
+
+
+const DEFAULT_SIDES_BLOCKED: bool = true
+var sides_blocked: bool
+
+func get_sides_blocked() -> bool:
+    return sides_blocked
 
 #endregion
