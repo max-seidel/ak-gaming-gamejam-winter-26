@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cp1iaacll03u8" path="res://assets/textures/coin.png" id="4_840io"]
 
 [node name="Shop" type="Control" unique_id=2058152784 node_paths=PackedStringArray("coin_label", "offers_container")]
+texture_filter = 1
 custom_maximum_size = Vector2(700, 600)
 layout_mode = 3
 anchors_preset = 15
