@@ -9,7 +9,7 @@ script = ExtResource("2_7gvff")
 name = "gold_platform_cartridge"
 description = "[b]I like money.[/b]
 For a small cost you can whitness platforms made of gold spawn, each with their own, personal coin on top."
-price = 150
+price = 120
 thumbnail = ExtResource("3_7gvff")
 modifier = ExtResource("1_if6gb")
 metadata/_custom_type_script = "uid://c8mt5mynqegnh"

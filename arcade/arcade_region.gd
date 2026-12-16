@@ -20,8 +20,8 @@ static var current_region: ArcadeRegion:
     set(new_current_region):
         if current_region == new_current_region:
             return
-        if current_region == null:
-            print("hiiiii")
+        if current_region != null and current_region.marker == new_current_region.marker:
+            return
         if current_region:
             current_region.region_left.emit()
         current_region = new_current_region

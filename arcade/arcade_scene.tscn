@@ -36,6 +36,8 @@ size = Vector3(10.052261, 5.222595, 0.2553711)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_v2ds7"]
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_7awwi"]
+
 [sub_resource type="QuadMesh" id="QuadMesh_v2ds7"]
 material = ExtResource("7_jcs8t")
 
@@ -56,7 +58,7 @@ stream_0/stream = ExtResource("12_4ll85")
 environment = SubResource("Environment_dubd4")
 
 [node name="ArcadeMachine" parent="." unique_id=637070589 node_paths=PackedStringArray("cartridge_region_camera_anchor") instance=ExtResource("1_jcs8t")]
-transform = Transform3D(0.29088524, 0, -0.95675796, 0, 1, 0, 0.95675796, 0, 0.29088524, -0.0926584, 0, -0.467335)
+transform = Transform3D(0.16376016, 0, -0.9865002, 0, 1, 0, 0.9865002, 0, 0.16376016, 0.028645158, 0, -0.5806551)
 cartridge_region_camera_anchor = NodePath("../Regions/ParcelCartridgeCameraAnchor")
 
 [node name="Desk" parent="." unique_id=2089591229 node_paths=PackedStringArray("parcel_region_camera_anchor") instance=ExtResource("2_4rrid")]
@@ -136,6 +138,11 @@ shape = SubResource("BoxShape3D_gtlb0")
 shape = SubResource("WorldBoundaryShape3D_v2ds7")
 
 [node name="Room" type="Node3D" parent="." unique_id=1954333820]
+
+[node name="RoomCollision" type="StaticBody3D" parent="Room" unique_id=1537448008]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/RoomCollision" unique_id=1431974752]
+shape = SubResource("WorldBoundaryShape3D_7awwi")
 
 [node name="WallBack" type="MeshInstance3D" parent="Room" unique_id=1400844530]
 transform = Transform3D(7.4203153, 0, 0, 0, 3.3272047, 0, 0, 0, 1, -0.70303345, 1.663166, -0.91877806)

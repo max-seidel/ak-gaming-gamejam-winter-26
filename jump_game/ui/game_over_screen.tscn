@@ -4,6 +4,12 @@
 [ext_resource type="Script" uid="uid://coitrbtk2fi1s" path="res://jump_game/ui/game_over_screen.gd" id="2_brx5k"]
 [ext_resource type="Script" uid="uid://cs6iy1hbnjcx1" path="res://util/component/forward_emit_component.gd" id="3_il1ov"]
 
+[sub_resource type="InputEventAction" id="InputEventAction_il1ov"]
+action = &"restart_game"
+
+[sub_resource type="Shortcut" id="Shortcut_on1yx"]
+events = [SubResource("InputEventAction_il1ov")]
+
 [node name="GameOverScreen" type="CenterContainer" unique_id=1228114856 node_paths=PackedStringArray("score_label")]
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,6 +47,7 @@ text = "0"
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"LargeButton"
+shortcut = SubResource("Shortcut_on1yx")
 text = "Try again"
 
 [node name="ReloadGameForward" type="Node" parent="VBoxContainer/ReloadGameButton" unique_id=1253476804]

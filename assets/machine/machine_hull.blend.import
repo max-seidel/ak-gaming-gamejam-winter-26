@@ -86,6 +86,11 @@ _subresources={
 "use_external/fallback_path": "res://assets/material/machine_inside.tres",
 "use_external/path": "uid://dy0wta16f7ptp"
 },
+"machine_painted_sides": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/material/painted_machine_hull.tres",
+"use_external/path": "uid://d1owukmk7n3qw"
+},
 "machine_rim": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/material/machine_rim.tres",

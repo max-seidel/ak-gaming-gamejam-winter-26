@@ -10,7 +10,7 @@ name = "jump_height_cartridge"
 description = "[b]Bouncy Boi[/b]
 Increases the jump height slightly.
 [u]Note:[/u]: This upgrade stacks with simmilar upgrades."
-price = 40
+price = 30
 thumbnail = ExtResource("3_s5olq")
 modifier = ExtResource("1_jxa48")
 metadata/_custom_type_script = "uid://c8mt5mynqegnh"

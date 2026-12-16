@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_f431w")
-jump_velocity_factor = 1.15
+jump_velocity_factor = 1.225
 metadata/_custom_type_script = "uid://5w57vu4flp8b"

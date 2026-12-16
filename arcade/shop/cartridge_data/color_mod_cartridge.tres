@@ -9,7 +9,7 @@ script = ExtResource("2_1sg0r")
 name = "color_screen_cartridge"
 description = "[b]Now with colors[/b]
 Upgrade your arcade machine with a graphics card and enjoy the game in stunning new colors."
-price = 30
+price = 15
 thumbnail = ExtResource("3_qwri0")
 modifier = ExtResource("1_aqgd0")
 metadata/_custom_type_script = "uid://c8mt5mynqegnh"

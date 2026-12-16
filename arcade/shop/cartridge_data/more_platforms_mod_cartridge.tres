@@ -9,7 +9,7 @@ script = ExtResource("2_g1hia")
 name = "more_platforms"
 description = "[b]Steady feet[/b]
 Increases the amount of platforms spawning throughout the game."
-price = 250
+price = 200
 thumbnail = ExtResource("3_kcq2s")
 modifier = ExtResource("1_kcq2s")
 metadata/_custom_type_script = "uid://c8mt5mynqegnh"
