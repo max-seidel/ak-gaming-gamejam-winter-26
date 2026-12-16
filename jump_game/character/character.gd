@@ -18,6 +18,9 @@ extends CharacterBody2D
 ## If true this character no longer executes physics process
 var _is_dead: bool = false
 
+## The spring the character is currently inside or null
+var current_spring: Spring = null
+
 #endregion
 
 #region Node Notifications
@@ -56,11 +59,19 @@ func _physics_process(delta: float) -> void:
 
 ## Called every time the character touches the floor. Jumps back up.
 func jump() -> void:
-    if Input.is_action_pressed("high_jump_cheat"):
-        velocity += JumpGameDifficulty.get_current_jump_velocity() * up_direction * 2.0
-    velocity += JumpGameDifficulty.get_current_jump_velocity() * up_direction
+    velocity = get_current_jump_strength() * up_direction
     jump_player_stream.play()
 
+
+## Aggregates all jump strength attributes and returns the current jump strength
+func get_current_jump_strength() -> float:
+    var jump_strength: float = JumpGameDifficulty.get_current_jump_velocity()
+    if Input.is_action_pressed("high_jump_cheat"):
+        jump_strength *= 3.0
+    if current_spring:
+        jump_strength *= current_spring.jump_velocity_factor
+
+    return jump_strength
 
 ## Called every physics frame, moving the character sideways depending on the inputs
 func move_sideways() -> void:

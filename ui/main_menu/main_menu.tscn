@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://brpbu1628emdc" path="res://ui/credits_screen/credits_screen.tscn" id="5_3c04x"]
 
 [node name="MainMenu" type="Control" unique_id=2058152784]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

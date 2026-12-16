@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CartridgeData" format=3 uid="uid://bmxbgvcycnuc3"]
+
+[ext_resource type="Resource" uid="uid://ceauvukn74rao" path="res://jump_game/game_mods/spring_platform_mod.tres" id="1_nqvly"]
+[ext_resource type="Script" uid="uid://c8mt5mynqegnh" path="res://arcade/cartridge_data.gd" id="2_qk5sa"]
+[ext_resource type="Texture2D" uid="uid://5xlpcirowt2g" path="res://assets/textures/cartridge_thumbnail_spring_platform.png" id="3_qk5sa"]
+
+[resource]
+script = ExtResource("2_qk5sa")
+name = "gold_platform_cartridge"
+description = "[b]Even bouncier boiiiiiii[/b]
+Jump even higher with new spring platforms that launch you high into the air!"
+price = 110
+thumbnail = ExtResource("3_qk5sa")
+modifier = ExtResource("1_nqvly")
+metadata/_custom_type_script = "uid://c8mt5mynqegnh"

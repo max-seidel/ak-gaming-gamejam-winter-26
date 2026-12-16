@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AddPlatformMod" format=3 uid="uid://ceauvukn74rao"]
+
+[ext_resource type="PackedScene" uid="uid://dk554j2fyes1k" path="res://jump_game/platform/spring_platform.tscn" id="1_ohgwe"]
+[ext_resource type="Script" uid="uid://cqaifh54dqqlx" path="res://jump_game/game_mods/add_platform_mod.gd" id="2_wlsar"]
+
+[resource]
+script = ExtResource("2_wlsar")
+platform_scene = ExtResource("1_ohgwe")
+weight = 0.125
+metadata/_custom_type_script = "uid://cqaifh54dqqlx"

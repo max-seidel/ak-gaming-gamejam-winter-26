@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dk554j2fyes1k"]
+
+[ext_resource type="PackedScene" uid="uid://cis45yloimbc5" path="res://jump_game/platform/platform.tscn" id="1_nu8yp"]
+[ext_resource type="Script" uid="uid://c10d6ud8guci6" path="res://jump_game/platform/spring.gd" id="2_nwhjg"]
+[ext_resource type="Texture2D" uid="uid://bdj4v0xtby61a" path="res://assets/game/spring.png" id="2_rlub3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtlb0"]
+size = Vector2(23, 28.5)
+
+[node name="Platform" unique_id=191383686 instance=ExtResource("1_nu8yp")]
+
+[node name="Spring" type="Area2D" parent="." index="3" unique_id=1443107778]
+script = ExtResource("2_nwhjg")
+jump_velocity_factor = 2.5
+
+[node name="Sprite2D" type="Sprite2D" parent="Spring" index="0" unique_id=1246287460]
+self_modulate = Color(1.5565991, 1.5565991, 1.5565991, 1)
+position = Vector2(-0.9999995, -14)
+scale = Vector2(0.26123595, 0.26123595)
+texture = ExtResource("2_rlub3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spring" index="1" unique_id=914631683]
+position = Vector2(-1, -16.25)
+shape = SubResource("RectangleShape2D_gtlb0")
