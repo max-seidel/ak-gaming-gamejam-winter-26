@@ -35,6 +35,8 @@ func _process(_delta: float) -> void:
 
 ## Connect the [BaseButton] pressed signal, calling [on_button_pressed] when the signal is emitted.
 func connect_button_pressed_signal() -> void:
+    if Engine.is_editor_hint():
+        return
     if parent is BaseButton:
         var button: BaseButton = parent as BaseButton
         button.pressed.connect(on_button_pressed)

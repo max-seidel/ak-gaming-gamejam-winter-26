@@ -7,7 +7,8 @@ class_name Coin
 ## The amount of coins awarded when coin is collected
 var _count: int
 
-@export var asp: AudioStreamPlayer
+## Emitted when a coin is collected
+static var coin_collected: Signal = StaticSignal.make()
 
 # endregion
 
@@ -42,8 +43,7 @@ func _on_body_entered(body: Node2D) -> void:
     
 func _collect_coin() -> void:
     Game.modify_coin_count(_count)
-    asp.play()
-    
+    coin_collected.emit()
     queue_free()
 
 

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://byt3m6hnxxe1g"
-path="res://.godot/imported/gekauft_fragezeichen.wav-1b256d417765554d03af2c417819807d.sample"
+path="res://.godot/imported/buy.wav-0015a1e79dd3bf36272cbd7de735d478.sample"
 
 [deps]
 
-source_file="res://sounds/gekauft_fragezeichen.wav"
-dest_files=["res://.godot/imported/gekauft_fragezeichen.wav-1b256d417765554d03af2c417819807d.sample"]
+source_file="res://sounds/buy.wav"
+dest_files=["res://.godot/imported/buy.wav-0015a1e79dd3bf36272cbd7de735d478.sample"]
 
 [params]
 

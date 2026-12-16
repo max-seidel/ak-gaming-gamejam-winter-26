@@ -20,6 +20,9 @@ var _current_package: Parcel
 
 @export var _spawn_area_blocked_indicator: Node3D
 
+@export_group("AudioStreamPlayers")
+@export var parcel_destroyed_stream: AudioStreamPlayer
+
 static var _instance: PackageSpawner
 
 #endregion
@@ -54,7 +57,7 @@ func _spawn_package() -> void:
 	var parcel_cartridge_instance: ParcelWithCartridge = PARCEL_WITH_CARTRIDGE_SCENE.instantiate()
 	parcel_cartridge_instance.cartridge.data = cartridge_queue.pop_front()
 	_current_package = parcel_cartridge_instance.parcel
-	_current_package.parcel_destroyed.connect(_on_package_destroyed)
+	_current_package.parcel_destroyed.connect(_on_parcel_destroyed)
 	add_child(parcel_cartridge_instance)
 
 #endregion
@@ -107,9 +110,10 @@ func _erase_spawn_blocking_cartridge(cartridge: Cartridge) -> void:
 	_update_spawn_area_blocked_indicator_visibility()
 
 
-func _on_package_destroyed() -> void:
+func _on_parcel_destroyed() -> void:
 	_current_package = null
 	_update_spawn_area_blocked_indicator_visibility()
+	parcel_destroyed_stream.play()
 
 
 ## Called to update [member _is_spawn_blocked]

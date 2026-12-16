@@ -27,7 +27,7 @@ continuous_cd = true
 script = ExtResource("1_gdl5s")
 follow_mouse_component = NodePath("FollowMouseComponent")
 cartridge_sticker_mesh = NodePath("CartridgeGeometry/Sticker")
-cart_insert = NodePath("CartridgeInser")
+cart_insert = NodePath("CartridgeInsert")
 
 [node name="CartridgeCollisionShape" type="CollisionShape3D" parent="." unique_id=1827624952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00038671494, 0.04305808, 0)
@@ -54,6 +54,6 @@ ray_collision_mask = 64
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://6ewhegupi413"
 
-[node name="CartridgeInser" type="AudioStreamPlayer" parent="." unique_id=748540216]
+[node name="CartridgeInsert" type="AudioStreamPlayer" parent="." unique_id=748540216]
 stream = SubResource("AudioStreamRandomizer_v2ds7")
-volume_db = -4.0
+volume_db = -11.0

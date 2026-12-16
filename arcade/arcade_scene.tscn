@@ -10,6 +10,8 @@
 [ext_resource type="Material" uid="uid://dbe82kpf0hd8v" path="res://assets/material/stary_wallpaper.tres" id="7_jcs8t"]
 [ext_resource type="Material" uid="uid://bic5ksggitgh8" path="res://assets/material/shapes_carpet.tres" id="8_4rrid"]
 [ext_resource type="Script" uid="uid://d1eb6eejaatb0" path="res://arcade/arcade_region.gd" id="8_o8bn5"]
+[ext_resource type="Script" uid="uid://b0tgi32hei457" path="res://arcade/arcade_sound_manager.gd" id="11_on1yx"]
+[ext_resource type="AudioStream" uid="uid://cn7yrdk0usuov" path="res://sounds/camera_change.wav" id="12_4ll85"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uvxym"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -41,6 +43,12 @@ material = ExtResource("7_jcs8t")
 lightmap_size_hint = Vector2i(37, 37)
 size = Vector2(7, 7)
 orientation = 1
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_gtlb0"]
+random_pitch = 1.0293022
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("12_4ll85")
 
 [node name="ArcadeScene" type="Node3D" unique_id=707654231]
 
@@ -155,3 +163,11 @@ light_color = Color(1, 0.86800003, 0.78, 1)
 light_energy = 0.4
 shadow_enabled = true
 omni_range = 5.3841257
+
+[node name="ArcadeSoundManager" type="Node" parent="." unique_id=1263827971 node_paths=PackedStringArray("change_camera_anchor_steam")]
+script = ExtResource("11_on1yx")
+change_camera_anchor_steam = NodePath("AudioStreamPlayer")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="ArcadeSoundManager" unique_id=737185936]
+stream = SubResource("AudioStreamRandomizer_gtlb0")
+volume_db = -18.0

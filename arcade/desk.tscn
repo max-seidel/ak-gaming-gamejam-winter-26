@@ -6,11 +6,12 @@
 [ext_resource type="Script" uid="uid://cy8t677p74uul" path="res://util/component/forward_action_component.gd" id="2_qle0i"]
 [ext_resource type="PackedScene" uid="uid://hexcqv3qn7jh" path="res://assets/table/Keyboard.blend" id="3_2duch"]
 [ext_resource type="Script" uid="uid://b3jb1fx771oi8" path="res://util/component/hover_set_visible_component.gd" id="3_5vp86"]
-[ext_resource type="PackedScene" uid="uid://d0rsf2cm8sg5t" path="res://assets/table/Computermaus.blend" id="4_8fhs8"]
+[ext_resource type="PackedScene" uid="uid://d0rsf2cm8sg5t" path="res://assets/table/mouse.blend" id="4_8fhs8"]
 [ext_resource type="PackedScene" uid="uid://twbhgok85m0n" path="res://arcade/lamp.tscn" id="5_8fhs8"]
 [ext_resource type="PackedScene" uid="uid://cmp6u7oexo6ry" path="res://assets/table/Table.blend" id="7_qle0i"]
 [ext_resource type="Script" uid="uid://6r8cottqbj7n" path="res://arcade/package_spawner.gd" id="9_ieokh"]
 [ext_resource type="PackedScene" uid="uid://bf51du257phb3" path="res://arcade/pictureframe.tscn" id="11_3xvyh"]
+[ext_resource type="AudioStream" uid="uid://blw1o56hjhpbx" path="res://sounds/package.wav" id="11_m8tm1"]
 [ext_resource type="PackedScene" uid="uid://suqfip6dwevy" path="res://assets/table/Coffe_Mug.blend" id="12_t10f5"]
 [ext_resource type="PackedScene" uid="uid://b1ixn7lukxjfy" path="res://assets/table/Container_fragezeichen.blend" id="13_3xvyh"]
 
@@ -125,12 +126,13 @@ affected_nodes = [NodePath("../ParcelMeshInstance3D2")]
 parent_path = NodePath("..")
 metadata/_custom_type_script = "uid://b3jb1fx771oi8"
 
-[node name="PackageSpawner" type="Marker3D" parent="." unique_id=1711920304 node_paths=PackedStringArray("spawn_blocking_area", "_spawn_area_blocked_indicator")]
+[node name="PackageSpawner" type="Marker3D" parent="." unique_id=1711920304 node_paths=PackedStringArray("spawn_blocking_area", "_spawn_area_blocked_indicator", "parcel_destroyed_stream")]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.41453546, 1.2122868, 0.30618003)
 script = ExtResource("9_ieokh")
 cartridge_queue = []
 spawn_blocking_area = NodePath("ParcelSpawningBlockArea")
 _spawn_area_blocked_indicator = NodePath("ParcelSpawningBlockArea/SpawnAreaBlockedIndicator")
+parcel_destroyed_stream = NodePath("ParcelDestroyed")
 
 [node name="ParcelSpawningBlockArea" type="Area3D" parent="PackageSpawner" unique_id=1096829037]
 transform = Transform3D(-0.325, -4.440892e-16, -7.75117e-09, -4.4408916e-16, 0.32499996, 0, 7.751163e-09, 3.8823505e-23, -0.32499996, 0, -0.2398035, 0)
@@ -143,6 +145,10 @@ shape = SubResource("BoxShape3D_m8tm1")
 transform = Transform3D(1.1111112, 0, 0, 0, 1.1111112, 0, 0, 0, 1.1111112, 0, -0.42100692, 0)
 visible = false
 mesh = SubResource("BoxMesh_jns76")
+
+[node name="ParcelDestroyed" type="AudioStreamPlayer" parent="PackageSpawner" unique_id=1249350595]
+stream = ExtResource("11_m8tm1")
+volume_db = -12.0
 
 [node name="pictureframe" parent="." unique_id=2027375732 instance=ExtResource("11_3xvyh")]
 transform = Transform3D(-0.9984017, 0, -0.056515757, 0, 1, 0, 0.056515757, 0, -0.9984017, 1.4312134, 0.8134946, 0.8129593)

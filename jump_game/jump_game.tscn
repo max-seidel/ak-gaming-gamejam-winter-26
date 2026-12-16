@@ -44,7 +44,6 @@ follow = NodePath("../../Character")
 parent_path = NodePath("..")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1207027920]
-physics_interpolation_mode = 2
 script = ExtResource("6_ebfkt")
 
 [node name="BumpUpComponent" type="Node" parent="Camera2D" unique_id=124455398 node_paths=PackedStringArray("follow")]
@@ -59,7 +58,7 @@ position = Vector2(-1, 224)
 [node name="Killzone" type="Node2D" parent="." unique_id=2025440794]
 
 [node name="KillzoneMarker" type="Marker2D" parent="Killzone" unique_id=106932354]
-position = Vector2(0, 554)
+position = Vector2(0, 645)
 
 [node name="BumpUpComponent" type="Node" parent="Killzone" unique_id=1341372458 node_paths=PackedStringArray("follow")]
 script = ExtResource("4_epi7u")

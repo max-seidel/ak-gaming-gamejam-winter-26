@@ -17,15 +17,17 @@ static var overview_region: ArcadeRegion
 @export var region: StringName
 
 static var current_region: ArcadeRegion:
-	set(new_current_region):
-		if current_region == new_current_region:
-			return
-		if current_region:
-			current_region.region_left.emit()
-		current_region = new_current_region
-		if current_region:
-			current_region.region_entered.emit()
-		GlobalEventBus.current_region_changed.emit()
+    set(new_current_region):
+        if current_region == new_current_region:
+            return
+        if current_region == null:
+            print("hiiiii")
+        if current_region:
+            current_region.region_left.emit()
+        current_region = new_current_region
+        if current_region:
+            current_region.region_entered.emit()
+        GlobalEventBus.current_region_changed.emit()
 
 @export var hover_set_visible_component: HoverSetVisibleComponent
 
@@ -36,53 +38,52 @@ static var current_region: ArcadeRegion:
 #region Node Notifications
 
 func _enter_tree() -> void:
-	if is_main_region:
-		overview_region = self
-		GlobalEventBus.back_to_overview.connect(back_to_overview)
-	_connect_signals()
+    if is_main_region:
+        overview_region = self
+        GlobalEventBus.back_to_overview.connect(back_to_overview)
+    _connect_signals()
 
 
 func _ready() -> void:
-	if is_main_region:
-		back_to_overview()
+    pass
 
 
 func _process(_delta: float) -> void:
-	pass
+    pass
 
 #endregion
 
 #region Selection
 
 func _connect_signals() -> void:
-	GlobalEventBus.current_region_changed.connect(update_hover_component_enabled)
+    GlobalEventBus.current_region_changed.connect(update_hover_component_enabled)
 
 
 func update_hover_component_enabled() -> void:
-	if is_main_region:
-		return
-	hover_set_visible_component.is_enabled = current_region.marker != self.marker
-	_activate_push_input()
+    if is_main_region:
+        return
+    hover_set_visible_component.is_enabled = current_region.marker != self.marker
+    _activate_push_input()
 
 
 func region_clicked() -> void:
-	current_region = self
-	
-	GlobalEventBus.updated_camera_anchor.emit(current_region.marker)
-	
-	hover_set_visible_component.is_enabled = false
+    current_region = self
+    
+    GlobalEventBus.updated_camera_anchor.emit(current_region.marker)
+    
+    hover_set_visible_component.is_enabled = false
 
 
 static func back_to_overview() -> void:
-	current_region = overview_region
+    current_region = overview_region
 
-	GlobalEventBus.updated_camera_anchor.emit(current_region.marker)
-	
-	
+    GlobalEventBus.updated_camera_anchor.emit(current_region.marker)
+    
+    
 func _activate_push_input() -> void:
-	if not push_input_component:
-		return
-	
-	push_input_component.enabled = current_region.marker == self.marker
+    if not push_input_component:
+        return
+    
+    push_input_component.enabled = current_region.marker == self.marker
 
 #endregion

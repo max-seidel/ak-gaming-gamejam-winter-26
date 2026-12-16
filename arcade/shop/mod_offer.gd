@@ -8,6 +8,8 @@ class_name ModOffer
 var cartridge: CartridgeData
 var shop: Shop
 
+static var bought_mod_offer: Signal = StaticSignal.make()
+
 #region Node Notifications
 
 func _enter_tree() -> void:
@@ -42,7 +44,7 @@ func _attempt_buying() -> void:
 		return
 
 	PackageSpawner.add_cartridge_to_queue(cartridge)
-	shop.restock()
+	bought_mod_offer.emit()
 	_remove_mod_offer()
 		
 
@@ -57,6 +59,7 @@ func _remove_mod_offer() -> void:
 	mod_description.bbcode_enabled = false
 	tween.tween_method(_animate_text_destruction, 0.0, 1.0, 0.75)
 	tween.finished.connect(self.queue_free)
+	tween.finished.connect(func() -> void: shop.restock())
 	
 	
 func _animate_text_destruction(progress: float) -> void:

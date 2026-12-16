@@ -6,6 +6,9 @@ const OFFER_SCENE: PackedScene = preload("uid://ukrhpxuegroq")
 @export var coin_label : Label
 @export var offers_container : GridContainer
 
+@export_group("AudioStreamPlayers")
+@export var buy_sound: AudioStreamPlayer
+
 ## Cartridges not in the shop yet, sorted in increasing price order
 var cartridge_queue: Array[CartridgeData] = CartridgeCatalog.CARTRIDGES.duplicate()
 var availableCartridges: Array[CartridgeData]
@@ -14,6 +17,7 @@ var availableCartridges: Array[CartridgeData]
 
 func _enter_tree() -> void:
 	cartridge_queue.sort_custom(func(c1: CartridgeData, c2: CartridgeData) -> bool: return c1.price < c2.price)
+	ModOffer.bought_mod_offer.connect(_play_sound_buy_mod_offer)
 	_connect_reload_coin_balance()
 	_initial_load()
 
@@ -51,5 +55,12 @@ func restock() -> void:
 	offer_instance.shop = self
 	offers_container.add_child(offer_instance)
 
+
+#endregion
+
+#region Sounds
+
+func _play_sound_buy_mod_offer() -> void:
+	buy_sound.play()
 
 #endregion
