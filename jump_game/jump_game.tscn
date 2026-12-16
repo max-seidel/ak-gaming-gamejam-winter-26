@@ -44,6 +44,7 @@ follow = NodePath("../../Character")
 parent_path = NodePath("..")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1207027920]
+physics_interpolation_mode = 2
 script = ExtResource("6_ebfkt")
 
 [node name="BumpUpComponent" type="Node" parent="Camera2D" unique_id=124455398 node_paths=PackedStringArray("follow")]

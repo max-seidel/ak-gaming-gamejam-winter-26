@@ -20,9 +20,6 @@ var _random: RandomNumberGenerator = RandomNumberGenerator.new()
 ## List of [Platform]s spawned and currently in scene
 var platforms: Array[Platform]
 
-## Records the position from last physics frame, used to determine [member _distance_traveled]
-var _last_y_position: float = 0.0
-
 #endregion Members
 
 #region Node Notifications
@@ -39,7 +36,7 @@ func _process(_delta: float) -> void:
 	pass
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	_attempt_platform_spawning()
 	_attempt_freeing_platform()
 

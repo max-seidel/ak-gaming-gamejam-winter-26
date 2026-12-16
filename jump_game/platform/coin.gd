@@ -37,7 +37,6 @@ func _on_body_entered(body: Node2D) -> void:
     if not body is Character:
         return
     
-    var character: Character = body as Character
     _collect_coin()
     
     

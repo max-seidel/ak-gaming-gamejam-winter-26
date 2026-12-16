@@ -24,7 +24,7 @@ func _enter_tree() -> void:
 	GlobalEventBus.reload_jump_game.connect(kill_player)
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 
